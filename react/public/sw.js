@@ -1,6 +1,6 @@
-// Service Worker — 離線 cache (PWA) v8
-// v8: bump cache 載入手動自選號碼（自定數量）與回測研究室
-const CACHE = 'marksix-v8';
+// Service Worker — 離線 cache (PWA) v9
+// v9: bump cache 載入自選號碼即時核對（單式/複式獎金）、保存心水飛與全站優化
+const CACHE = 'marksix-v9';
 const CORE = [
   './',
   './index.html',

@@ -113,6 +113,102 @@ export function totalWinProb(): number {
   return tiers.reduce((s, t) => s + t.combos, 0) / TOTAL_COMBOS;
 }
 
+// ── 官方 HKJC 單式 / 複式精確核對與獎級計算 ──
+// 適用於任何 k 個不重複號碼（1 ≤ k ≤ 20）：
+// - 無論 k 係幾多，都精確回傳中咗邊幾粒主號（0..6）同有冇中特別號
+// - 當 k ≥ 6 時，以超幾何組合精確計算複式 C(k,6) 注內每一級中獎注數與固定獎金總額
+export interface TicketTierHit {
+  name: string;
+  reqMain: number;
+  reqSpecial: boolean;
+  notes: number;                 // 中獎注數
+  fixedUnitPrize: number | null; // 每注固定獎金（頭/二/三獎為浮動彩池 → null）
+  fixedSubtotal: number;         // 該獎級固定獎金小計
+}
+
+export interface TicketCheckResult {
+  k: number;
+  draw: Draw;
+  unitPrice: 10 | 5;
+  matchedMain: number[];
+  mainHits: number;
+  specialHit: boolean;
+  totalMatched: number;          // mainHits + (specialHit ? 1 : 0)
+  totalTickets: number;          // C(k, 6) when k >= 6, else 0
+  totalCost: number;
+  winningTickets: number;
+  tiers: TicketTierHit[];
+  highestTier: string | null;
+  hasFloatingPrize: boolean;     // 有冇中頭／二／三獎（浮動彩池）
+  fixedPrizeTotal: number;       // 四至七獎固定獎金合計
+  netFixedProfit: number;        // fixedPrizeTotal - totalCost
+}
+
+export function checkTicketAgainstDraw(
+  picked: readonly number[],
+  draw: Draw,
+  unitPrice: 10 | 5 = 10,
+): TicketCheckResult {
+  const clean = [...new Set(picked.filter(n => Number.isInteger(n) && n >= 1 && n <= 49))].sort((a, b) => a - b);
+  const k = clean.length;
+  const mainSet = new Set(draw.main);
+  const matchedMain = clean.filter(n => mainSet.has(n));
+  const m = matchedMain.length;
+  const specialHit = clean.includes(draw.special);
+  const s = specialHit ? 1 : 0;
+  const u = Math.max(0, k - m - s);
+  const scale = unitPrice / 10;
+
+  const totalTickets = k >= 6 ? comb(k, 6) : 0;
+  const totalCost = totalTickets * unitPrice;
+
+  const specs: { name: string; reqMain: number; reqSpecial: boolean; notes: number; fixedBase: number | null }[] = [
+    { name: '頭獎', reqMain: 6, reqSpecial: false, notes: k >= 6 ? comb(m, 6) : 0, fixedBase: null },
+    { name: '二獎', reqMain: 5, reqSpecial: true,  notes: k >= 6 ? comb(m, 5) * s : 0, fixedBase: null },
+    { name: '三獎', reqMain: 5, reqSpecial: false, notes: k >= 6 ? comb(m, 5) * comb(u, 1) : 0, fixedBase: null },
+    { name: '四獎', reqMain: 4, reqSpecial: true,  notes: k >= 6 ? comb(m, 4) * s * comb(u, 1) : 0, fixedBase: 9600 },
+    { name: '五獎', reqMain: 4, reqSpecial: false, notes: k >= 6 ? comb(m, 4) * comb(u, 2) : 0, fixedBase: 640 },
+    { name: '六獎', reqMain: 3, reqSpecial: true,  notes: k >= 6 ? comb(m, 3) * s * comb(u, 2) : 0, fixedBase: 320 },
+    { name: '七獎', reqMain: 3, reqSpecial: false, notes: k >= 6 ? comb(m, 3) * comb(u, 3) : 0, fixedBase: 40 },
+  ];
+
+  const tiers: TicketTierHit[] = specs.map(sp => {
+    const fixedUnitPrize = sp.fixedBase === null ? null : sp.fixedBase * scale;
+    const fixedSubtotal = fixedUnitPrize === null ? 0 : sp.notes * fixedUnitPrize;
+    return {
+      name: sp.name,
+      reqMain: sp.reqMain,
+      reqSpecial: sp.reqSpecial,
+      notes: sp.notes,
+      fixedUnitPrize,
+      fixedSubtotal,
+    };
+  });
+
+  const winningTickets = tiers.reduce((acc, t) => acc + t.notes, 0);
+  const highest = tiers.find(t => t.notes > 0)?.name ?? null;
+  const hasFloatingPrize = tiers.some(t => t.notes > 0 && t.fixedUnitPrize === null);
+  const fixedPrizeTotal = tiers.reduce((acc, t) => acc + t.fixedSubtotal, 0);
+
+  return {
+    k,
+    draw,
+    unitPrice,
+    matchedMain,
+    mainHits: m,
+    specialHit,
+    totalMatched: m + s,
+    totalTickets,
+    totalCost,
+    winningTickets,
+    tiers,
+    highestTier: highest,
+    hasFloatingPrize,
+    fixedPrizeTotal,
+    netFixedProfit: fixedPrizeTotal - totalCost,
+  };
+}
+
 export function recentFreq(draws: Draw[], window = 50): { num: number; count: number }[] {
   const f: Record<number, number> = {};
   for (const d of draws.slice(0, window)) {

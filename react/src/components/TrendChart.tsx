@@ -51,7 +51,7 @@ export function TrendChart({ history }: Props) {
         ))}
       </div>
       <div className="gen-note">
-        💡 紅色點 = 該期開出號碼 {num}，灰色 = 冇開。可以睇到號碼嘅出沒節奏。
+        💡 翠綠點 = 該期開出號碼 {num}，灰色 = 冇開。可以睇到號碼嘅出沒節奏。
         <br />⚠️ 純觀察用 — 走勢圖唔會增加中獎機率（每期獨立隨機）。
       </div>
     </Card>

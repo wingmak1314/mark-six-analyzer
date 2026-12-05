@@ -195,13 +195,13 @@ export function ColorAnalysis({ history }: Props) {
         </div>
         <div className="color-table color-draw-table">
           <div className="color-table-row color-table-head"><span>期號</span><span>日期</span><span>6 個主號碼（按開出次序）</span><span>特別號</span><span>主號碼比例</span></div>
-          {visible.map(d => {
+          {visible.map((d, rowIdx) => {
             const counts = countWaveColors(d.main);
             return (
-              <div className="color-table-row" key={d.draw}>
+              <div className="color-table-row" key={`${d.draw}-${rowIdx}`}>
                 <b className="hist-draw">{d.draw}</b>
                 <span className="hist-date">{d.date}</span>
-                <span className="color-draw-balls">{d.main.map(n => <WaveBall key={n} n={n} />)}</span>
+                <span className="color-draw-balls">{d.main.map((n, idx) => <WaveBall key={`${idx}-${n}`} n={n} />)}</span>
                 <span className="color-special-cell"><WaveBall n={d.special} special /></span>
                 <span className="color-ratio"><b>紅 {counts.red}</b> · <b>藍 {counts.blue}</b> · <b>綠 {counts.green}</b></span>
               </div>

@@ -1,10 +1,9 @@
-// 自動核對 — 輸入飛（6 個號碼）→ 對比最新一期（6 主號 + 1 特別號）→ 計中獎
+// 自動核對 — 輸入飛（6 個號碼）→ 可選最新或過往期數（6 主號 + 1 特別號）→ 計中獎與獎金
 // 依香港賽馬會官方 $10 一注規則：只需揀 6 個號碼；特別號由攪珠開出，你揀嘅 6 個字中咗特別號即計中特別號
-// 附全獎項精確機率 (三變量超幾何: P(K=k,S=s) = C(6,k)C(1,s)C(42,6-k-s)/C(49,6))
-import { useState } from 'react';
-import { Ball } from './Ball';
+import { useMemo, useState } from 'react';
 import { Card } from './Card';
-import { prizeTiers, totalWinProb } from '../lib/analyzer';
+import { WaveBall } from './WaveBall';
+import { checkTicketAgainstDraw, prizeTiers, totalWinProb } from '../lib/analyzer';
 import type { Draw } from '../lib/analyzer';
 import { sampleWithoutReplacement } from '../lib/backtest';
 
@@ -24,14 +23,29 @@ function fmtOdds(odds: number): string {
 
 interface Props {
   latestDraw?: Draw;
+  draws?: Draw[];
 }
 
-export function TicketChecker({ latestDraw }: Props) {
+export function TicketChecker({ latestDraw, draws }: Props) {
   const [nums, setNums] = useState<string[]>(['', '', '', '', '', '']);
+  const [selectedDrawId, setSelectedDrawId] = useState<string>('');
   const [result, setResult] = useState<string | null>(null);
 
+  const availableDraws = useMemo(() => {
+    if (draws && draws.length > 0) return draws.slice(0, 60);
+    return latestDraw ? [latestDraw] : [];
+  }, [draws, latestDraw]);
+
+  const activeDraw = useMemo(() => {
+    if (selectedDrawId) {
+      const hit = availableDraws.find(d => d.draw === selectedDrawId);
+      if (hit) return hit;
+    }
+    return latestDraw || availableDraws[0];
+  }, [availableDraws, latestDraw, selectedDrawId]);
+
   const check = () => {
-    if (!latestDraw) { setResult('⚠️ 未有最新開獎數據'); return; }
+    if (!activeDraw) { setResult('⚠️ 未有最新開獎數據'); return; }
     const myNums = nums.map(n => Number(n.trim()));
     if (myNums.some(n => !Number.isInteger(n) || n < 1 || n > 49)) {
       setResult('⚠️ 請輸入 6 個有效號碼（1-49）');
@@ -41,24 +55,13 @@ export function TicketChecker({ latestDraw }: Props) {
       setResult('⚠️ 6 個號碼唔可以重複');
       return;
     }
-    const drawn = new Set(latestDraw.main);
-    const hits = myNums.filter(n => drawn.has(n)).length;
-    // 官方六合彩規則：你揀嘅 6 個號碼入面，有冇中到開出嘅特別號
-    const spHit = myNums.includes(latestDraw.special);
-
-    const tierKey = hits === 6 ? '頭獎'
-      : hits === 5 && spHit ? '二獎'
-      : hits === 5 ? '三獎'
-      : hits === 4 && spHit ? '四獎'
-      : hits === 4 ? '五獎'
-      : hits === 3 && spHit ? '六獎'
-      : hits === 3 ? '七獎'
-      : '';
+    const res = checkTicketAgainstDraw(myNums, activeDraw, 10);
+    const tierKey = res.highestTier ?? '';
     const tierEmoji: Record<string, string> = { '頭獎': '🎉', '二獎': '🏆', '三獎': '🥈', '四獎': '🥉', '五獎': '💰', '六獎': '💵', '七獎': '💷' };
     const tier = tierKey ? `${tierEmoji[tierKey]} ${tierKey}！` : '😢 冇中獎';
-
     const amount = tierKey ? PRIZE_AMOUNTS[tierKey] : '';
-    setResult(`中 ${hits} 個攪出號碼${spHit ? ' + 特別號' : ''} → ${tier}${amount ? `（${amount}）` : ''}`);
+    const hitList = res.matchedMain.length > 0 ? `（命中：${res.matchedMain.join('、')}${res.specialHit ? ` + 特 ${activeDraw.special}` : ''}）` : '';
+    setResult(`第 ${activeDraw.draw} 期：中 ${res.mainHits} 個攪出號碼${res.specialHit ? ' + 特別號' : ''} → ${tier}${amount ? `（${amount}）` : ''}${hitList}`);
   };
 
   const handleNum = (i: number, v: string) => {
@@ -67,14 +70,27 @@ export function TicketChecker({ latestDraw }: Props) {
     setNums(next);
   };
 
-  // 隨機填入 6 個不重複號碼（公平抽樣）
   const fillRandom = () => {
     const picked = sampleWithoutReplacement(6, Math.random, 49).sort((a, b) => a - b).map(String);
     setNums(picked);
     setResult(null);
   };
 
-  // 49 波點揀鍵盤: 撳波填入下一個空位 / 撳已揀波移除
+  // 從「自選」載入已保存嘅 6 個號碼（如自選咗超過 6 個則取頭 6 個並提示複式可喺自選頁直接核對）
+  const loadFromCustomPick = () => {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('ms-custom-pick-v1') : null;
+      if (!raw) { setResult('⚠️ 你未喺「自選」頁揀過號碼'); return; }
+      const parsed = JSON.parse(raw) as { selected?: number[] };
+      const sel = Array.isArray(parsed.selected) ? parsed.selected.filter(n => Number.isInteger(n) && n >= 1 && n <= 49) : [];
+      if (sel.length < 6) { setResult(`⚠️ 你喺「自選」頁暫時只揀咗 ${sel.length} 個號碼（單式核對需要 6 個）`); return; }
+      setNums(sel.slice(0, 6).map(String));
+      setResult(sel.length > 6 ? `已載入前 6 個號碼；你嘅 ${sel.length} 字複式可直接喺「自選」頁即時核對全部注數。` : null);
+    } catch {
+      setResult('⚠️ 未能讀取自選號碼');
+    }
+  };
+
   const pickMain = (n: number) => {
     const s = String(n);
     const idx = nums.indexOf(s);
@@ -85,7 +101,7 @@ export function TicketChecker({ latestDraw }: Props) {
       return;
     }
     const empty = nums.indexOf('');
-    if (empty < 0) return;  // 已滿 6 個
+    if (empty < 0) return;
     const next = [...nums];
     next[empty] = s;
     setNums(next);
@@ -98,10 +114,35 @@ export function TicketChecker({ latestDraw }: Props) {
   return (
     <Card title="🧾 自動核對 — 你買咗嘅飛中咗未？" icon="🧾">
       <div className="check-draw">
-        {latestDraw ? (
-          <>最新一期：<b>{latestDraw.draw}</b>（{latestDraw.date}）開出{' '}
-            {latestDraw.main.map(n => <Ball key={n} n={n} cls="red" />)}
-            <span className="plus">+</span><Ball n={latestDraw.special} cls="sp" />
+        {activeDraw ? (
+          <>
+            {availableDraws.length > 1 ? (
+              <select
+                value={activeDraw.draw}
+                aria-label="選擇核對期數"
+                onChange={e => { setSelectedDrawId(e.target.value); setResult(null); }}
+                style={{ width: 'auto' }}
+              >
+                {availableDraws.map((d, idx) => (
+                  <option key={d.draw} value={d.draw}>
+                    {idx === 0 ? `最新 ${d.draw}（${d.date}）` : `${d.draw}（${d.date}）`}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <span>最新一期：<b>{activeDraw.draw}</b>（{activeDraw.date}）開出</span>
+            )}
+            <span className="hist-balls">
+              {activeDraw.main.map(n => (
+                <span key={n} className={pickedSet.has(n) ? 'bt-ball-hit' : ''}>
+                  <WaveBall n={n} />
+                </span>
+              ))}
+              <span className="plus">+</span>
+              <span className={pickedSet.has(activeDraw.special) ? 'cp-hit-sp-sm' : ''}>
+                <WaveBall n={activeDraw.special} special />
+              </span>
+            </span>
           </>
         ) : <span>載入中…</span>}
       </div>
@@ -109,8 +150,9 @@ export function TicketChecker({ latestDraw }: Props) {
       {/* 快捷操作 */}
       <div className="check-actions">
         <button className="gen-btn" onClick={fillRandom}>隨機填入 6 字</button>
-        <button className="note-toggle" onClick={clearAll}>🗑️ 清空</button>
-        <span className="check-label">揀 6 個號碼（官方規則唔使另揀特別號，中特別號自動計）：</span>
+        <button className="dim-btn" onClick={loadFromCustomPick}>載入自選號碼</button>
+        <button className="note-toggle" onClick={clearAll}>清空</button>
+        <span className="check-label">單式揀 6 個號碼（7 字以上複式可直接喺「自選」頁即核對全部注數）：</span>
       </div>
 
       {/* 6 個號碼輸入 + 核對 */}
@@ -148,7 +190,7 @@ export function TicketChecker({ latestDraw }: Props) {
           </tbody>
         </table>
         <div className="check-note">
-          📊 單式一注總中獎機率（七獎或以上）：<b className="hitrate-good">{(totalWinProb() * 100).toFixed(4)}%</b>（約每 {(1 / totalWinProb()).toFixed(1)} 注中一注）· 四至七獎為馬會官方固定獎金（半注 $5 獎金減半）
+          單式一注總中獎機率（七獎或以上）：<b className="hitrate-good">{(totalWinProb() * 100).toFixed(4)}%</b>（約每 {(1 / totalWinProb()).toFixed(1)} 注中一注）· 四至七獎為馬會官方固定獎金（半注 $5 獎金減半）
         </div>
       </div>
     </Card>

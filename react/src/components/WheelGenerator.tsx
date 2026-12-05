@@ -2,6 +2,7 @@
 // 誠實警告: 縮水 = 注數大減 + 保證最低獎級, 但唔提高中獎機率 (中獎注數變少)
 import { useMemo, useState } from 'react';
 import { Ball } from './Ball';
+import { WaveBall } from './WaveBall';
 import { Card } from './Card';
 import { Note } from './Note';
 import { coveringWheel } from '../lib/quant';
@@ -81,7 +82,7 @@ export function WheelGenerator() {
             {result.tickets.map((t, i) => (
               <div className="hitrate-row" key={i}>
                 <span className="hist-draw">注{i + 1}</span>
-                <span className="hist-balls">{t.map(n => <Ball key={n} n={n} cls="red" />)}</span>
+                <span className="hist-balls">{t.map(n => <WaveBall key={n} n={n} />)}</span>
               </div>
             ))}
           </div>
@@ -89,7 +90,7 @@ export function WheelGenerator() {
       )}
 
       <Note label="⚠️ 誠實警告：縮水輪唔會提高中獎機率">
-        中獎注數由 C(N,6) 減到縮水注數，頭獎機會按比例跌。佢嘅價值係「保證最低獎級」：例如中4保3，即係你揀嘅 10 個號碼入面中咗 4 個，就保證至少一注中 3 個（七獎 $20 回本）。想衝大獎嘅話，複式先係最直接。📐 呢個係「貪婪啟發式」解，唔保證最優覆蓋（組合數學 NP-Hard），但實際覆蓋率極高。參考：10 碼「中4保3」經典縮水約 30 注，同複式 210 注比慳 85%。
+        中獎注數由 C(N,6) 減到縮水注數，頭獎機會按比例跌。佢嘅價值係「保證最低獎級」：例如中4保3，即係你揀嘅 10 個號碼入面中咗 4 個，就保證至少一注中 3 個（七獎全注 $40／半注 $20）。想衝大獎嘅話，複式先係最直接。📐 呢個係「貪婪啟發式」解，唔保證最優覆蓋（組合數學 NP-Hard），但實際覆蓋率極高。參考：10 碼「中4保3」經典縮水約 30 注，同複式 210 注比慳 85%。
       </Note>
     </Card>
   );

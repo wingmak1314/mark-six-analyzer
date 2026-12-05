@@ -384,7 +384,7 @@ function MainApp() {
 
         {tab === 'checker' && (
           <div className="page-shell">
-            <TicketChecker latestDraw={latestDraw} />
+            <TicketChecker latestDraw={latestDraw} draws={history.data || []} />
           </div>
         )}
       </main>
