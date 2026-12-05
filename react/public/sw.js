@@ -1,6 +1,6 @@
-// Service Worker — 離線 cache (PWA) v6
-// v6: bump cache 清走舊版 CSS/JS，載入全新 2026 Bento 視像化介面
-const CACHE = 'marksix-v6';
+// Service Worker — 離線 cache (PWA) v7
+// v7: bump cache 清走舊版快取，載入可重現選號回測研究室
+const CACHE = 'marksix-v7';
 const CORE = [
   './',
   './index.html',

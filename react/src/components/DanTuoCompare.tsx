@@ -1,10 +1,10 @@
-// 膽拖比較 — 用 AI 核心號碼, 自由比較 3膽/4膽/5膽 三種方案
-// 每種方案顯示: 注數 / 成本 / P(中3/4/5) / 頭獎 — 揀性價比最高
+// 膽拖比較 — 自由比較 3膽/4膽/5膽 三種方案嘅注數、成本與覆蓋機率
 import { useMemo, useState } from 'react';
 import { Ball } from './Ball';
 import { Card } from './Card';
-import { predictStatic, comb, systemProb } from '../lib/analyzer';
+import { comb, systemProb } from '../lib/analyzer';
 import type { DashboardData } from '../lib/analyzer';
+import { mulberry32, sampleWithoutReplacement } from '../lib/backtest';
 
 interface Props {
   data: DashboardData;
@@ -25,17 +25,15 @@ export function DanTuoCompare({ data }: Props) {
   const [trotterN, setTrotterN] = useState(13);
   const [reroll, setReroll] = useState(0);
 
-  // AI 核心號碼 (reasons 次序 = AI 優先次序, 由高到低) + 補夠 25 個 (由 freq_all 最高頻補入)
-  // ⚠️ predictStatic reasons 得 15 個, 但 4膽拖13尾要 17 個, 4膽拖20尾要 24 個 → 一定要補
+  // 預設按歷史頻率排序示範；點擊「隨機重排」改用確定性隨機洗牌，僅用於比較膽拖注數與覆蓋機率
   const core = useMemo(() => {
-    const p = predictStatic(data, 12, reroll);
-    const reasonNums = p.reasons.map(r => r.num);
-    const picked = new Set(reasonNums);
-    const extra = (data.freq_all || [])
-      .filter(x => !picked.has(x.num))
-      .sort((a, b) => b.count - a.count)
-      .map(x => x.num);
-    return [...reasonNums, ...extra].slice(0, 25);
+    if (reroll === 0) {
+      return [...(data.freq_all || data.freq_top)]
+        .sort((a, b) => (b.count !== a.count ? b.count - a.count : a.num - b.num))
+        .map(x => x.num)
+        .slice(0, 25);
+    }
+    return sampleWithoutReplacement(25, mulberry32(20261206 + reroll * 7919), 49);
   }, [data, reroll]);
 
   // 三個方案: 頭3/4/5 做膽, 其後 N 個做拖
@@ -75,9 +73,9 @@ export function DanTuoCompare({ data }: Props) {
   if (!core.length) return null;
 
   return (
-    <Card title="🎯 膽拖比較（AI 核心 · 自由 3/4/5 膽）" icon="🎯">
+    <Card title="🎯 膽拖比較（自由 3/4/5 膽 · 注數與覆蓋率）" icon="🎯">
       <div className="dantuo-intro">
-        <b>點用：</b>AI 按分數排好 49 個號碼嘅優先次序。揀「拖幾多個尾」，下面並排比較 <b>3 膽 / 4 膽 / 5 膽</b> 三種方案 — 睇邊個性價比（中5機率 ÷ 成本）最高。頭 3/4/5 個 = 最強 AI 信心號碼做膽。
+        <b>點用：</b>揀「拖幾多個尾」，並排比較 <b>3 膽 / 4 膽 / 5 膽</b> 三種方案嘅注數、成本同覆蓋機率。下方示範號碼{reroll === 0 ? '預設按歷史頻率排列' : `為隨機組合 #${reroll}`}，只係方便你對照注數與機率（唔代表較易中獎）。
       </div>
 
       <div className="stats-actions">
@@ -85,7 +83,7 @@ export function DanTuoCompare({ data }: Props) {
         {TROTTER_OPTIONS.map(n => (
           <button key={n} className={trotterN === n ? 'dim-btn active' : 'dim-btn'} onClick={() => setTrotterN(n)}>{n} 尾</button>
         ))}
-        <button className="gen-btn" style={{ marginLeft: 'auto' }} onClick={() => setReroll(r => r + 1)}>🎲 重新生成</button>
+        <button className="gen-btn" style={{ marginLeft: 'auto' }} onClick={() => setReroll(r => r + 1)}>隨機重排示範</button>
       </div>
 
       <div className="dtcmp-grid">

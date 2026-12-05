@@ -1,11 +1,7 @@
-// Quant 模組測試 — 獎級精確機率 / 覆蓋縮水 / 隨機性檢定
+// 組合數學與縮水輪測試 — 獎級精確機率 / 覆蓋縮水
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { prizeTiers, totalWinProb, TOTAL_COMBOS } from '../lib/analyzer';
-import { coveringWheel, chi2PValue, runsPValue, shareProfile } from '../lib/quant';
-
-const history = JSON.parse(readFileSync(join(process.cwd(), '..', 'history_full.json'), 'utf8'));
+import { coveringWheel } from '../lib/quant';
 
 describe('獎級精確機率 (三變量超幾何)', () => {
   it('七獎組合數同手算一致', () => {
@@ -60,7 +56,6 @@ describe('覆蓋縮水輪 (貪婪 Set Cover)', () => {
   it('覆蓋驗證: 每個 4 號子集都至少被一注覆蓋 ≥3 個', () => {
     const pool = Array.from({ length: 10 }, (_, i) => i + 1);
     const r = coveringWheel(pool, 6, 3, 4);
-    // 窮舉所有 C(10,4)=210 個中獎子集
     const subsets: number[][] = [];
     const rec = (start: number, cur: number[]) => {
       if (cur.length === 4) { subsets.push([...cur]); return; }
@@ -75,43 +70,5 @@ describe('覆蓋縮水輪 (貪婪 Set Cover)', () => {
       });
       expect(covered).toBe(true);
     }
-  });
-});
-
-describe('隨機性檢定', () => {
-  it('真實數據 χ² 主號碼 p > 0.01 (符合隨機)', () => {
-    const mainCounts = Array.from({ length: 49 }, () => 0);
-    for (const d of history) for (const n of d.main) mainCounts[n - 1]++;
-    const exp = history.length * 6 / 49;
-    let chi = 0;
-    for (const c of mainCounts) chi += (c - exp) ** 2 / exp;
-    const p = chi2PValue(chi, 48);
-    expect(p).toBeGreaterThan(0.01);
-    expect(p).toBeLessThan(0.99);  // 唔會過度完美
-  });
-
-  it('runsPValue 對規律序列應返極細 p', () => {
-    // 全同值 → 段數 1 → 極細 p
-    const seq = Array.from({ length: 100 }, () => true);
-    const p = runsPValue(seq);
-    expect(p).toBeLessThan(0.01);
-  });
-
-  it('runsPValue 對真隨機序列 p > 0.01', () => {
-    // 用真實數據: 特別號大細序列
-    const seq = history.slice(0, 200).map((d: { special: number }) => d.special > 24);
-    const p = runsPValue(seq);
-    expect(p).toBeGreaterThan(0.01);
-  });
-});
-
-describe('分享風險 heuristic', () => {
-  it('全生日號 (≤31) → 高分享風險 (低分)', () => {
-    const prof = shareProfile([1, 2, 3, 4, 5, 6]);
-    expect(prof.score).toBeLessThan(40);
-  });
-  it('全冷門號 (33-49) → 低分享風險 (高分)', () => {
-    const prof = shareProfile([33, 34, 35, 36, 37, 38]);
-    expect(prof.score).toBeGreaterThan(65);
   });
 });

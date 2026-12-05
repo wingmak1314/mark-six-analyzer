@@ -7,6 +7,7 @@ import App from '../App';
 
 const history = JSON.parse(readFileSync(join(process.cwd(), '..', 'history_full.json'), 'utf8'));
 const jdb = JSON.parse(readFileSync(join(process.cwd(), '..', 'jdb.json'), 'utf8'));
+const backtestReport = JSON.parse(readFileSync(join(process.cwd(), 'public', 'backtest_report.json'), 'utf8'));
 const payouts = {
   source: 'hkjc', updated: 'x', count: 5,
   payouts: [
@@ -21,7 +22,13 @@ const payouts = {
 beforeAll(() => {
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = String(input);
-    const data = url.includes('payouts.json') ? payouts : url.includes('jdb.json') ? jdb : history;
+    const data = url.includes('backtest_report.json')
+      ? backtestReport
+      : url.includes('payouts.json')
+        ? payouts
+        : url.includes('jdb.json')
+          ? jdb
+          : history;
     return { ok: true, json: async () => data } as Response;
   }) as unknown as typeof fetch;
   (globalThis as Record<string, unknown>).__jsErrors = [] as string[];
@@ -83,15 +90,16 @@ describe('全站渲染檢查 (精簡 6 分頁)', () => {
     assertClean();
   }, 20000);
 
-  it('選號 → AI 推薦', async () => {
-    await openTab('選號', 'AI 推薦', /AI 大數據推薦/);
+  it('回測 → 回測研究室（兩張科學圖表 + 數據表）', async () => {
+    await openTab('回測', '回測研究室', /可重現選號回測研究室/);
     assertClean();
-    expect(bodyText()).toContain('排除過去');
-    expect(document.querySelectorAll('.predict-hero .wave-ball:not(.wave-special)').length).toBe(6);
+    expect(bodyText()).toContain('圖 1：0–6 粒主號命中');
+    expect(bodyText()).toContain('圖 2：公平開獎全流程模擬分布圖');
+    expect(bodyText()).toContain('呢段測試未見優於隨機嘅證據');
   }, 20000);
 
-  it('選號 → 條件選號 (10組唔重複)', async () => {
-    await openTab('選號', '條件選號', /智能隨機選號器/);
+  it('回測 → 條件選號 (10組唔重複)', async () => {
+    await openTab('回測', '條件選號', /智能隨機選號器/);
     fireEvent.click(screen.getByText('🎯 生成號碼'));
     await new Promise(r => setTimeout(r, 300));
     const rows = [...document.querySelectorAll('.gen-set')];

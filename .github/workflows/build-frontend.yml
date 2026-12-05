@@ -29,10 +29,11 @@ jobs:
           cache: npm
           cache-dependency-path: react/package-lock.json
 
-      - name: Install, Test & Build
+      - name: Install, Backtest, Test & Build
         working-directory: react
         run: |
           npm ci
+          npm run backtest
           npm run lint
           npm run typecheck
           npm test
@@ -45,14 +46,15 @@ jobs:
           cp react/dist/index.html ./index.html
           cp react/dist/sw.js react/dist/manifest.webmanifest \
              react/dist/pwa-192.png react/dist/pwa-512.png \
-             react/dist/favicon.svg react/dist/icons.svg .
+             react/dist/favicon.svg react/dist/icons.svg \
+             react/dist/backtest_report.json .
 
       - name: Commit + Push (有變先 commit)
         run: |
           git config user.name "marksix-bot"
           git config user.email "marksix-bot@users.noreply.github.com"
-          if [ -n "$(git status --porcelain -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg)" ]; then
-            git add -A -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg
+          if [ -n "$(git status --porcelain -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg backtest_report.json)" ]; then
+            git add -A -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg backtest_report.json
             git commit -m "frontend: auto-build $(date -u +'%Y-%m-%d %H:%M UTC')"
             # 先 commit (working tree 乾淨) 再 rebase; 同 data bot 唔會撞檔案 (我哋改 assets, bot 改 history_full.json)
             # 唔加 || true — rebase 失敗要 job fail 有聲, 唔可以靜默卡住 (否則下次 run 會誤報「無變更」)

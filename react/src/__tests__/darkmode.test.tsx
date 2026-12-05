@@ -8,6 +8,7 @@ import App from '../App';
 import { SmartGenerator } from '../components/SmartGenerator';
 
 const realHistory = JSON.parse(readFileSync(join(process.cwd(), '..', 'history_full.json'), 'utf8'));
+const backtestReport = JSON.parse(readFileSync(join(process.cwd(), 'public', 'backtest_report.json'), 'utf8'));
 let history = realHistory;
 
 // 合成歷史 (唔用真實 history_full, 免得每次數據更新就 flaky):
@@ -24,9 +25,11 @@ const synthHistory = Array.from({ length: 12 }, (_, i) => ({
 beforeAll(() => {
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = String(input);
-    const data = url.includes('payouts.json')
-      ? { source: 'hkjc', updated: 'x', count: 1, payouts: [{ draw: '26/095', date: '29/08/2026', first: 8000000, second: 0, turnover: 18000000, total_fund: 25000000 }] }
-      : history;
+    const data = url.includes('backtest_report.json')
+      ? backtestReport
+      : url.includes('payouts.json')
+        ? { source: 'hkjc', updated: 'x', count: 1, payouts: [{ draw: '26/095', date: '29/08/2026', first: 8000000, second: 0, turnover: 18000000, total_fund: 25000000 }] }
+        : history;
     return { ok: true, json: async () => data } as Response;
   }) as unknown as typeof fetch;
 });

@@ -4,8 +4,9 @@
 import { useState } from 'react';
 import { Ball } from './Ball';
 import { Card } from './Card';
-import { prizeTiers, totalWinProb, predictStatic } from '../lib/analyzer';
-import type { DashboardData, Draw } from '../lib/analyzer';
+import { prizeTiers, totalWinProb } from '../lib/analyzer';
+import type { Draw } from '../lib/analyzer';
+import { sampleWithoutReplacement } from '../lib/backtest';
 
 const PRIZE_AMOUNTS: Record<string, string> = {
   '頭獎': '最低 $800萬（彩池分派）',
@@ -23,10 +24,9 @@ function fmtOdds(odds: number): string {
 
 interface Props {
   latestDraw?: Draw;
-  dash?: DashboardData;
 }
 
-export function TicketChecker({ latestDraw, dash }: Props) {
+export function TicketChecker({ latestDraw }: Props) {
   const [nums, setNums] = useState<string[]>(['', '', '', '', '', '']);
   const [result, setResult] = useState<string | null>(null);
 
@@ -67,12 +67,10 @@ export function TicketChecker({ latestDraw, dash }: Props) {
     setNums(next);
   };
 
-  // 一撳代入 AI 推薦頭 6 個主打號碼
-  const fillAI = () => {
-    if (!dash) return;
-    const p = predictStatic(dash, 0);
-    const main6 = p.reasons.slice(0, 6).map(r => String(r.num)).sort((a, b) => Number(a) - Number(b));
-    setNums(main6);
+  // 隨機填入 6 個不重複號碼（公平抽樣）
+  const fillRandom = () => {
+    const picked = sampleWithoutReplacement(6, Math.random, 49).sort((a, b) => a - b).map(String);
+    setNums(picked);
     setResult(null);
   };
 
@@ -110,7 +108,7 @@ export function TicketChecker({ latestDraw, dash }: Props) {
 
       {/* 快捷操作 */}
       <div className="check-actions">
-        <button className="gen-btn" onClick={fillAI} disabled={!dash}>✨ 代入 AI 推薦（6 字主打）</button>
+        <button className="gen-btn" onClick={fillRandom}>隨機填入 6 字</button>
         <button className="note-toggle" onClick={clearAll}>🗑️ 清空</button>
         <span className="check-label">揀 6 個號碼（官方規則唔使另揀特別號，中特別號自動計）：</span>
       </div>

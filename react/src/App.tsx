@@ -1,15 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
-  LayoutGrid, CalendarDays, BarChart3, Sparkles, Calculator, CheckCircle2,
+  LayoutGrid, CalendarDays, BarChart3, FlaskConical, Calculator, CheckCircle2,
   Sun, Moon, Flame, Star, Clock, Snowflake, Users, Link2, Layers, Hash,
-  Palette, Coins, Trophy, Shuffle, Grid3X3, ArrowRight, RefreshCw, Brain,
+  Palette, Coins, Trophy, Shuffle, Grid3X3, ArrowRight, ShieldCheck, AlertTriangle,
 } from 'lucide-react';
-import { useDashboard, usePrediction, useHistory } from './hooks/useMarksix';
-import { predictStatic, countConsec } from './lib/analyzer';
+import { useDashboard, useHistory, useBacktestReport } from './hooks/useMarksix';
 import type { Draw } from './lib/analyzer';
-import { waveColor, waveLabel, waveCombo } from './lib/colors';
+import type { BacktestReport } from './lib/backtest';
 import { WaveBall } from './components/WaveBall';
 import { Ball } from './components/Ball';
 import { Card } from './components/Card';
@@ -19,22 +18,21 @@ import { Heatmap } from './components/Heatmap';
 import { SmartGenerator } from './components/SmartGenerator';
 import { TicketChecker } from './components/TicketChecker';
 import { Countdown } from './components/Countdown';
-import { HitRate } from './components/HitRate';
 import { PayoutTrend } from './components/PayoutTrend';
 import { TrendChart } from './components/TrendChart';
 import { BetCalc } from './components/BetCalc';
 import { ColorAnalysis } from './components/ColorAnalysis';
-import { Note } from './components/Note';
 import { JdbHistory } from './components/JdbHistory';
+import { BacktestLab } from './components/BacktestLab';
 import './App.css';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1 } },
 });
 
-type Tab = 'dashboard' | 'history' | 'stats' | 'pick' | 'calc' | 'checker';
+type Tab = 'dashboard' | 'history' | 'stats' | 'backtest' | 'calc' | 'checker';
 type StatsSub = 'freq' | 'color' | 'payout' | 'jdb';
-type PickSub = 'ai' | 'gen';
+type BacktestSub = 'lab' | 'gen';
 
 // ── 頻率與冷熱統計 ──
 function StatsTable({ title, icon, headers, rows, renderRow }: {
@@ -129,20 +127,17 @@ function TongjiView({ data }: { data: NonNullable<ReturnType<typeof useDashboard
   );
 }
 
-// ── 2026 Bento 首頁總覽（焦點明確、零重複）──
-function DashboardView({ data, history, onGoPick, onGoHistory }: {
+// ── 2026 Bento 首頁總覽（開獎焦點 + 可重現回測結論速覽 + 最近 5 期 + 49 號互動熱力圖）──
+function DashboardView({ data, history, report, onGoBacktest, onGoHistory }: {
   data: ReturnType<typeof useDashboard>['data'];
   history: Draw[];
-  onGoPick: () => void;
+  report?: BacktestReport;
+  onGoBacktest: () => void;
   onGoHistory: () => void;
 }) {
-  const top7 = useMemo(() => {
-    if (!data) return null;
-    const p = predictStatic(data, 0);
-    const main6 = p.reasons.slice(0, 6).map(r => r.num).sort((a, b) => a - b);
-    return { main6, special: p.special, target: p.target_draw };
-  }, [data]);
-  if (!data || !top7) return null;
+  if (!data) return null;
+  const primary = report?.primary;
+  const isNoEvidence = !primary || primary.conclusion.verdictCode === 'no_evidence';
 
   return (
     <div className="page-shell">
@@ -150,21 +145,38 @@ function DashboardView({ data, history, onGoPick, onGoHistory }: {
 
       <div className="bento-grid">
         <div className="bento-stack">
-          <Card
-            title={`AI 7 字主打（目標 ${top7.target}）`}
-            icon={<Sparkles size={16} />}
-          >
-            <div className="hero-balls dashboard-7balls">
-              {top7.main6.map(n => <WaveBall key={n} n={n} size="md" />)}
-              <span className="plus" aria-hidden="true">+</span>
-              <WaveBall n={top7.special} size="md" special />
-            </div>
-            <div className="pill-row">
-              <span className="meta-pill">波色：{waveCombo(top7.main6)}</span>
-              <span className="meta-pill">特別號 {waveLabel(waveColor(top7.special))}</span>
-            </div>
-            <button className="gen-btn gen-btn-full" onClick={onGoPick}>
-              <Sparkles size={15} aria-hidden="true" /> 查看推薦理由與條件選號
+          <Card title="可重現回測結論速覽（主比較 k=7）" icon={<FlaskConical size={16} />}>
+            {primary ? (
+              <div className="dash-bt-body">
+                <div className={`dash-bt-verdict ${isNoEvidence ? 'neutral' : 'warn'}`}>
+                  {isNoEvidence ? <ShieldCheck size={15} aria-hidden="true" /> : <AlertTriangle size={15} aria-hidden="true" />}
+                  <span>{primary.conclusion.headline}</span>
+                </div>
+                <div className="dash-bt-metrics">
+                  <div className="dash-bt-metric">
+                    <span>測試期實測（{primary.winner.test.draws}期）</span>
+                    <b>{primary.winner.test.meanMainHits.toFixed(3)} 粒</b>
+                  </div>
+                  <div className="dash-bt-metric">
+                    <span>超幾何基準（6×7/49）</span>
+                    <b>{primary.theory.mean.toFixed(3)} 粒</b>
+                  </div>
+                  <div className="dash-bt-metric">
+                    <span>全流程公平模擬</span>
+                    <b>p = {primary.nullSimulation.empiricalPValue.toFixed(3)}</b>
+                  </div>
+                </div>
+                <div className="dash-bt-caption">
+                  離線預先執行 S={primary.nullSimulation.simulations} 次公平開獎全流程模擬，唔阻住首頁載入。
+                </div>
+              </div>
+            ) : (
+              <div className="dash-bt-caption">
+                點擊下方進入回測研究室，查看兩層隨機基準（超幾何分布 + 全流程公平模擬）。
+              </div>
+            )}
+            <button className="gen-btn gen-btn-full" onClick={onGoBacktest}>
+              <FlaskConical size={15} aria-hidden="true" /> 進入回測研究室與公平模擬圖
             </button>
           </Card>
 
@@ -201,110 +213,10 @@ function DashboardView({ data, history, onGoPick, onGoHistory }: {
   );
 }
 
-function PredictView({ data, dash, reroll, onReroll, excludeWeeks, onExcludeWeeks }: {
-  data: ReturnType<typeof usePrediction>['data'];
-  dash: ReturnType<typeof useDashboard>['data'];
-  reroll: number;
-  onReroll: () => void;
-  excludeWeeks: number;
-  onExcludeWeeks: (n: number) => void;
-}) {
-  const [count, setCount] = useState<10 | 15>(10);
-  const gen = useMemo(() => {
-    if (!dash) return data;
-    return predictStatic(dash, 12, reroll, excludeWeeks);
-  }, [dash, data, reroll, excludeWeeks]);
-  const shown = gen || data;
-  const tickets = count === 15 ? 5005 : 210;
-  const cost = tickets * 10;
-
-  const main6 = useMemo(() => {
-    if (!shown) return [];
-    const top = shown.reasons.slice(0, 6).map(r => r.num);
-    return top.sort((a, b) => a - b);
-  }, [shown]);
-
-  if (!shown) return null;
-
-  return (
-    <div className="section-stack">
-      <section className="hero-stage predict-hero">
-        <div className="hero-stage-inner">
-          <div className="hero-stage-top">
-            <span className="hero-badge">AI 大數據推薦</span>
-            <span className="hero-draw">目標 {shown.target_draw}</span>
-            <span className="hero-date">基於 {shown.based_on}</span>
-          </div>
-          <div className="hero-balls hero-stage-balls">
-            {main6.map(n => <WaveBall key={n} n={n} size="xl" />)}
-            <span className="plus hero-plus" aria-hidden="true">+</span>
-            <WaveBall n={shown.special} size="xl" special />
-          </div>
-          <div className="hero-wave-summary">
-            波色：{waveCombo(main6)} · 特別號 {waveLabel(waveColor(shown.special))}（{shown.special_reason}）
-          </div>
-          <div className="hero-kpis">
-            <div className="hero-kpi">
-              <span>進階 {count} 字複式：<b>{tickets.toLocaleString()} 注（${cost.toLocaleString()}）</b></span>
-            </div>
-            {(() => {
-              const sorted = [...main6].sort((a, b) => a - b);
-              const odd = main6.filter(n => n % 2 === 1).length;
-              const small = main6.filter(n => n <= 24).length;
-              const cons = countConsec(sorted);
-              return (
-                <div className="hero-kpi">
-                  <span>結構：<b>{odd}奇{6 - odd}偶 · {small}細{6 - small}大 · 連號{cons}對</b></span>
-                </div>
-              );
-            })()}
-          </div>
-        </div>
-      </section>
-
-      <div className="toolbar-strip">
-        <button className="gen-btn" onClick={() => onReroll()}>
-          <RefreshCw size={15} aria-hidden="true" /> 重新生成
-        </button>
-        <span className="stats-hint">第 {reroll + 1} 次</span>
-        <div className="dim-tabs">
-          <button className={count === 10 ? 'dim-btn active' : 'dim-btn'} onClick={() => setCount(10)}>10 個字</button>
-          <button className={count === 15 ? 'dim-btn active' : 'dim-btn'} onClick={() => setCount(15)}>15 個字</button>
-        </div>
-        <div className="dim-tabs">
-          <span className="check-label" style={{ padding: '0 8px' }}>排除過去：</span>
-          {[1, 3, 5, 10].map(w => (
-            <button key={w} className={excludeWeeks === w ? 'dim-btn active' : 'dim-btn'} onClick={() => onExcludeWeeks(w)}>{w} 期</button>
-          ))}
-        </div>
-      </div>
-
-      {excludeWeeks > 1 && shown?.excluded?.length ? (
-        <Note label="已排除號碼">
-          已排除過去 {shown.excludeWeeksUsed ?? excludeWeeks} 期開過嘅 {shown.excluded.length} 個號碼（{shown.excluded.join('、')}）{excludeWeeks !== (shown.excludeWeeksUsed ?? excludeWeeks) ? `（候選池唔夠，自動收縮到 ${shown.excludeWeeksUsed} 期）` : ''}。
-        </Note>
-      ) : null}
-
-      <Card title={`推薦理由（頭 6 個為 7 字主打主號，共 ${count} 個）`} icon={<Brain size={16} />}>
-        <div className="reason-grid">
-          {shown.reasons.slice(0, count).map((r, idx) => (
-            <div className={`reason-item${idx < 6 ? ' reason-core' : ''}`} key={r.num}>
-              <WaveBall n={r.num} />
-              <span className="reason-why"><b className="reason-wave">{waveLabel(waveColor(r.num))}</b> · {r.why}</span>
-            </div>
-          ))}
-        </div>
-      </Card>
-    </div>
-  );
-}
-
 function MainApp() {
   const [tab, setTab] = useState<Tab>('dashboard');
   const [statsSub, setStatsSub] = useState<StatsSub>('freq');
-  const [pickSub, setPickSub] = useState<PickSub>('ai');
-  const [predictReroll, setPredictReroll] = useState(0);
-  const [predictExcludeWeeks, setPredictExcludeWeeks] = useState(1);
+  const [backtestSub, setBacktestSub] = useState<BacktestSub>('lab');
   const [dark, setDark] = useState<boolean>(() => {
     try {
       const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('ms-theme') : null;
@@ -313,8 +225,8 @@ function MainApp() {
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   });
   const dashboard = useDashboard();
-  const prediction = usePrediction();
   const history = useHistory();
+  const backtestReport = useBacktestReport();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -339,7 +251,7 @@ function MainApp() {
     { id: 'dashboard', label: '總覽', icon: <LayoutGrid size={15} aria-hidden="true" /> },
     { id: 'history',   label: '開獎', icon: <CalendarDays size={15} aria-hidden="true" /> },
     { id: 'stats',     label: '統計', icon: <BarChart3 size={15} aria-hidden="true" /> },
-    { id: 'pick',      label: '選號', icon: <Sparkles size={15} aria-hidden="true" /> },
+    { id: 'backtest',  label: '回測', icon: <FlaskConical size={15} aria-hidden="true" /> },
     { id: 'calc',      label: '計算', icon: <Calculator size={15} aria-hidden="true" /> },
     { id: 'checker',   label: '核對', icon: <CheckCircle2 size={15} aria-hidden="true" /> },
   ];
@@ -350,7 +262,7 @@ function MainApp() {
         <div className="topbar-inner">
           <button type="button" className="logo" onClick={() => setTab('dashboard')}>
             <span className="logo-mark" aria-hidden="true">6</span>
-            <span className="logo-text">六合彩大數據</span>
+            <span className="logo-text">六合彩回測研究室</span>
           </button>
 
           <nav className="nav" aria-label="主導覽">
@@ -386,7 +298,8 @@ function MainApp() {
           <DashboardView
             data={data}
             history={history.data || []}
-            onGoPick={() => { setPickSub('ai'); setTab('pick'); }}
+            report={backtestReport.data}
+            onGoBacktest={() => { setBacktestSub('lab'); setTab('backtest'); }}
             onGoHistory={() => setTab('history')}
           />
         )}
@@ -429,32 +342,20 @@ function MainApp() {
           </div>
         )}
 
-        {tab === 'pick' && (
+        {tab === 'backtest' && (
           <div className="page-shell">
             <div className="subnav-wrap">
               <div className="dim-tabs" role="tablist">
-                <button className={pickSub === 'ai' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('ai')}>
-                  <Sparkles size={14} aria-hidden="true" /> AI 推薦
+                <button className={backtestSub === 'lab' ? 'dim-btn active' : 'dim-btn'} onClick={() => setBacktestSub('lab')}>
+                  <FlaskConical size={14} aria-hidden="true" /> 回測研究室
                 </button>
-                <button className={pickSub === 'gen' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('gen')}>
+                <button className={backtestSub === 'gen' ? 'dim-btn active' : 'dim-btn'} onClick={() => setBacktestSub('gen')}>
                   <Shuffle size={14} aria-hidden="true" /> 條件選號
                 </button>
               </div>
             </div>
-            {pickSub === 'ai' && (
-              <div className="section-stack">
-                <PredictView
-                  data={prediction.data}
-                  dash={data}
-                  reroll={predictReroll}
-                  onReroll={() => setPredictReroll(r => r + 1)}
-                  excludeWeeks={predictExcludeWeeks}
-                  onExcludeWeeks={setPredictExcludeWeeks}
-                />
-                <HitRate data={data} history={history.data || []} seed={predictReroll} excludeWeeks={predictExcludeWeeks} />
-              </div>
-            )}
-            {pickSub === 'gen' && (
+            {backtestSub === 'lab' && <BacktestLab />}
+            {backtestSub === 'gen' && (
               <SmartGenerator lastNumbers={data.last_numbers} history={history.data || []} />
             )}
           </div>
@@ -468,14 +369,14 @@ function MainApp() {
 
         {tab === 'checker' && (
           <div className="page-shell">
-            <TicketChecker latestDraw={latestDraw} dash={data} />
+            <TicketChecker latestDraw={latestDraw} />
           </div>
         )}
       </main>
 
       <footer>
-        <p>數據來源 HKJC 官方 API / lottery.hk · 每小時自動更新 · 截至 {data.last_draw}（{data.last_date}）</p>
-        <p className="disclaimer">數據分析僅供參考，每期獨立隨機，絕不保證中獎。博彩有風險，切勿沉迷賭博。未滿18歲人士不得參與博彩（平和基金熱線 1834 633）。</p>
+        <p>數據來源 HKJC 官方 API / lottery.hk · 截至 {data.last_draw}（{data.last_date}）· 可重現回測規格 v1.0.0</p>
+        <p className="disclaimer">本站為統計回測與隨機性驗證工具，每期開獎獨立隨機，任何選號規則均絕不保證中獎。博彩有風險，切勿沉迷賭博。未滿18歲人士不得參與博彩（平和基金熱線 1834 633）。</p>
       </footer>
     </div>
   );

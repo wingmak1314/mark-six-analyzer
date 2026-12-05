@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "backtest": "node scripts/run-backtest.ts",
     "preview": "vite preview"
   },
   "dependencies": {
