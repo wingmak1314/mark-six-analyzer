@@ -90,16 +90,26 @@ describe('全站渲染檢查 (精簡 6 分頁)', () => {
     assertClean();
   }, 20000);
 
-  it('回測 → 回測研究室（兩張科學圖表 + 數據表）', async () => {
-    await openTab('回測', '回測研究室', /可重現選號回測研究室/);
+  it('回測研究室（兩張科學圖表 + 數據表）', async () => {
+    await openTab('回測', null, /可重現選號回測研究室/);
     assertClean();
     expect(bodyText()).toContain('圖 1：0–6 粒主號命中');
     expect(bodyText()).toContain('圖 2：公平開獎全流程模擬分布圖');
     expect(bodyText()).toContain('呢段測試未見優於隨機嘅證據');
   }, 20000);
 
-  it('回測 → 條件選號 (10組唔重複)', async () => {
-    await openTab('回測', '條件選號', /智能隨機選號器/);
+  it('自選 → 手動自選號碼（自定數量 + 49 球鍵盤）', async () => {
+    await openTab('自選', '手動自選', /手動自選號碼/);
+    assertClean();
+    fireEvent.click(screen.getByText('7 個'));
+    fireEvent.click(screen.getByText(/全隨機重抽 7 個/));
+    expect(bodyText()).toContain('已揀 7 / 7 個');
+    expect(bodyText()).toContain('超幾何理論基準');
+    assertClean();
+  }, 20000);
+
+  it('自選 → 條件選號 (10組唔重複)', async () => {
+    await openTab('自選', '條件選號', /智能隨機選號器/);
     fireEvent.click(screen.getByText('🎯 生成號碼'));
     await new Promise(r => setTimeout(r, 300));
     const rows = [...document.querySelectorAll('.gen-set')];

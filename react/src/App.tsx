@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
-  LayoutGrid, CalendarDays, BarChart3, FlaskConical, Calculator, CheckCircle2,
+  LayoutGrid, CalendarDays, BarChart3, FlaskConical, Hand, Calculator, CheckCircle2,
   Sun, Moon, Flame, Star, Clock, Snowflake, Users, Link2, Layers, Hash,
   Palette, Coins, Trophy, Shuffle, Grid3X3, ArrowRight, ShieldCheck, AlertTriangle,
 } from 'lucide-react';
@@ -24,15 +24,16 @@ import { BetCalc } from './components/BetCalc';
 import { ColorAnalysis } from './components/ColorAnalysis';
 import { JdbHistory } from './components/JdbHistory';
 import { BacktestLab } from './components/BacktestLab';
+import { CustomPicker } from './components/CustomPicker';
 import './App.css';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1 } },
 });
 
-type Tab = 'dashboard' | 'history' | 'stats' | 'backtest' | 'calc' | 'checker';
+type Tab = 'dashboard' | 'history' | 'stats' | 'backtest' | 'pick' | 'calc' | 'checker';
 type StatsSub = 'freq' | 'color' | 'payout' | 'jdb';
-type BacktestSub = 'lab' | 'gen';
+type PickSub = 'manual' | 'gen';
 
 // ── 頻率與冷熱統計 ──
 function StatsTable({ title, icon, headers, rows, renderRow }: {
@@ -128,11 +129,12 @@ function TongjiView({ data }: { data: NonNullable<ReturnType<typeof useDashboard
 }
 
 // ── 2026 Bento 首頁總覽（開獎焦點 + 可重現回測結論速覽 + 最近 5 期 + 49 號互動熱力圖）──
-function DashboardView({ data, history, report, onGoBacktest, onGoHistory }: {
+function DashboardView({ data, history, report, onGoBacktest, onGoPick, onGoHistory }: {
   data: ReturnType<typeof useDashboard>['data'];
   history: Draw[];
   report?: BacktestReport;
   onGoBacktest: () => void;
+  onGoPick: () => void;
   onGoHistory: () => void;
 }) {
   if (!data) return null;
@@ -175,9 +177,14 @@ function DashboardView({ data, history, report, onGoBacktest, onGoHistory }: {
                 點擊下方進入回測研究室，查看兩層隨機基準（超幾何分布 + 全流程公平模擬）。
               </div>
             )}
-            <button className="gen-btn gen-btn-full" onClick={onGoBacktest}>
-              <FlaskConical size={15} aria-hidden="true" /> 進入回測研究室與公平模擬圖
-            </button>
+            <div className="dash-cta-row">
+              <button className="gen-btn" onClick={onGoBacktest}>
+                <FlaskConical size={15} aria-hidden="true" /> 進入回測研究室
+              </button>
+              <button className="dim-btn dash-pick-btn" onClick={onGoPick}>
+                <Hand size={15} aria-hidden="true" /> 手動自選號碼
+              </button>
+            </div>
           </Card>
 
           <Card
@@ -216,7 +223,7 @@ function DashboardView({ data, history, report, onGoBacktest, onGoHistory }: {
 function MainApp() {
   const [tab, setTab] = useState<Tab>('dashboard');
   const [statsSub, setStatsSub] = useState<StatsSub>('freq');
-  const [backtestSub, setBacktestSub] = useState<BacktestSub>('lab');
+  const [pickSub, setPickSub] = useState<PickSub>('manual');
   const [dark, setDark] = useState<boolean>(() => {
     try {
       const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('ms-theme') : null;
@@ -252,6 +259,7 @@ function MainApp() {
     { id: 'history',   label: '開獎', icon: <CalendarDays size={15} aria-hidden="true" /> },
     { id: 'stats',     label: '統計', icon: <BarChart3 size={15} aria-hidden="true" /> },
     { id: 'backtest',  label: '回測', icon: <FlaskConical size={15} aria-hidden="true" /> },
+    { id: 'pick',      label: '自選', icon: <Hand size={15} aria-hidden="true" /> },
     { id: 'calc',      label: '計算', icon: <Calculator size={15} aria-hidden="true" /> },
     { id: 'checker',   label: '核對', icon: <CheckCircle2 size={15} aria-hidden="true" /> },
   ];
@@ -299,7 +307,8 @@ function MainApp() {
             data={data}
             history={history.data || []}
             report={backtestReport.data}
-            onGoBacktest={() => { setBacktestSub('lab'); setTab('backtest'); }}
+            onGoBacktest={() => setTab('backtest')}
+            onGoPick={() => { setPickSub('manual'); setTab('pick'); }}
             onGoHistory={() => setTab('history')}
           />
         )}
@@ -344,18 +353,24 @@ function MainApp() {
 
         {tab === 'backtest' && (
           <div className="page-shell">
+            <BacktestLab />
+          </div>
+        )}
+
+        {tab === 'pick' && (
+          <div className="page-shell">
             <div className="subnav-wrap">
               <div className="dim-tabs" role="tablist">
-                <button className={backtestSub === 'lab' ? 'dim-btn active' : 'dim-btn'} onClick={() => setBacktestSub('lab')}>
-                  <FlaskConical size={14} aria-hidden="true" /> 回測研究室
+                <button className={pickSub === 'manual' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('manual')}>
+                  <Hand size={14} aria-hidden="true" /> 手動自選
                 </button>
-                <button className={backtestSub === 'gen' ? 'dim-btn active' : 'dim-btn'} onClick={() => setBacktestSub('gen')}>
+                <button className={pickSub === 'gen' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('gen')}>
                   <Shuffle size={14} aria-hidden="true" /> 條件選號
                 </button>
               </div>
             </div>
-            {backtestSub === 'lab' && <BacktestLab />}
-            {backtestSub === 'gen' && (
+            {pickSub === 'manual' && <CustomPicker history={history.data || []} />}
+            {pickSub === 'gen' && (
               <SmartGenerator lastNumbers={data.last_numbers} history={history.data || []} />
             )}
           </div>

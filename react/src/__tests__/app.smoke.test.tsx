@@ -44,11 +44,11 @@ describe('六合彩回測研究室 App smoke (精簡 6 分頁版)', () => {
     await screen.findByText(/探索 \(k=10\)/, {}, { timeout: 8000 });
   }, 20000);
 
-  it('精簡導覽列：只有 6 個主分頁，無 AI 必中預測／重複頁面', async () => {
+  it('精簡導覽列：7 個清晰主分頁（含專屬自選分頁），無 AI 必中預測', async () => {
     render(<App />);
     await screen.findByText('總覽', {}, { timeout: 8000 });
     const tabs = [...document.querySelectorAll('.nav-btn')].map(b => (b.textContent || '').trim());
-    expect(tabs).toEqual(['總覽', '開獎', '統計', '回測', '計算', '核對']);
+    expect(tabs).toEqual(['總覽', '開獎', '統計', '回測', '自選', '計算', '核對']);
     expect(bodyText()).not.toContain('AI 大數據推薦');
     expect(bodyText()).not.toContain('推薦命中率');
   }, 20000);

@@ -1,6 +1,6 @@
-// Service Worker — 離線 cache (PWA) v7
-// v7: bump cache 清走舊版快取，載入可重現選號回測研究室
-const CACHE = 'marksix-v7';
+// Service Worker — 離線 cache (PWA) v8
+// v8: bump cache 載入手動自選號碼（自定數量）與回測研究室
+const CACHE = 'marksix-v8';
 const CORE = [
   './',
   './index.html',
