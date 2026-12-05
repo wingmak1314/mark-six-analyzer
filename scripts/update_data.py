@@ -21,7 +21,7 @@ else:
     HOME = os.path.expanduser("~")
     CACHE = os.path.join(HOME, "mark-six-tracker", "history_full.json")
 
-JDB = "jdb.json"
+JDB = os.path.join(os.path.dirname(CACHE), "jdb.json")
 PAYOUTS = os.path.join(os.path.dirname(CACHE), "payouts.json")
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
@@ -190,31 +190,38 @@ def fetch_hkjc_payouts(lastNDraw=30, timeout=20, retries=2):
     raise Exception(str(last_err))
 
 def update_payouts():
-    """增量 append 最新派彩到 payouts.json (只補缺, 唔重複)"""
+    """增量 append / 更新最新派彩到 payouts.json (補缺 + 更新已公佈嘅正式派彩)"""
     payouts = []
     if os.path.exists(PAYOUTS):
         try:
-            payouts = json.load(open(PAYOUTS, encoding="utf-8")).get("payouts", [])
+            with open(PAYOUTS, encoding="utf-8") as f:
+                payouts = json.load(f).get("payouts", [])
         except Exception:
             payouts = []
-    have = {p["draw"] for p in payouts}
+    by_draw = {p["draw"]: p for p in payouts}
     new = fetch_hkjc_payouts(30)
     added = 0
+    updated = 0
     for p in new:
-        if p["draw"] not in have:
-            payouts.append(p)
+        old = by_draw.get(p["draw"])
+        if old is None:
+            by_draw[p["draw"]] = p
             added += 1
-    if not added:
+        elif old != p and (p.get("first") or p.get("second")):
+            by_draw[p["draw"]] = p
+            updated += 1
+    if not added and not updated:
         print("✅ 派彩已最新, 冇新數據")
         return
     def sk(p):
         yy, nn = p["draw"].split("/")
         return (int(yy), int(nn))
-    payouts.sort(key=sk, reverse=True)
-    json.dump({"source": "HKJC GraphQL", "updated": time.strftime("%Y-%m-%d"),
-               "count": len(payouts), "payouts": payouts},
-              open(PAYOUTS, "w", encoding="utf-8"), ensure_ascii=False)
-    print(f"✅ 派彩更新: +{added} 期, 共 {len(payouts)} 期")
+    merged = sorted(by_draw.values(), key=sk, reverse=True)
+    with open(PAYOUTS, "w", encoding="utf-8") as f:
+        json.dump({"source": "HKJC GraphQL", "updated": time.strftime("%Y-%m-%d"),
+                   "count": len(merged), "payouts": merged},
+                  f, ensure_ascii=False)
+    print(f"✅ 派彩更新: +{added} 新 / ~{updated} 更新, 共 {len(merged)} 期")
 
 
 def update_jdb(timeout=25, retries=2):
@@ -236,12 +243,13 @@ def update_jdb(timeout=25, retries=2):
             data = json.loads(raw.decode("utf-8"))
             snow = [x for x in (data.get("data") or {}).get("lotteryDraws") or [] if x.get("snowballCode")]
             if not snow:
-                print("✅ 金多寶: 冇新數據 (近 40 期冇 snowball)")
+                print("✅ 金多寶: 冇新數據 (近 58 期冇 snowball)")
                 return
             jdb = {"source": "HKJC GraphQL (snowballCode)", "count": 0, "draws": []}
             if os.path.exists(JDB):
                 try:
-                    jdb = json.load(open(JDB, encoding="utf-8"))
+                    with open(JDB, encoding="utf-8") as f:
+                        jdb = json.load(f)
                 except Exception:
                     pass
             have = {d["draw"] for d in jdb.get("draws", [])}
@@ -263,10 +271,15 @@ def update_jdb(timeout=25, retries=2):
             if not added:
                 print("✅ 金多寶已最新, 冇新期")
                 return
-            jdb["draws"].sort(key=lambda d: d["draw"], reverse=True)
+            def jdb_sk(d):
+                yy, nn = d["draw"].split("/")
+                return (int(yy), int(nn))
+            jdb["draws"].sort(key=jdb_sk, reverse=True)
             jdb["count"] = len(jdb["draws"])
-            json.dump(jdb, open(JDB, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            with open(JDB, "w", encoding="utf-8") as f:
+                json.dump(jdb, f, ensure_ascii=False, indent=1)
             print(f"✅ 金多寶更新: +{added} 期, 共 {len(jdb['draws'])} 期")
+            return
         except Exception as e:
             last_err = e
             time.sleep(2)
@@ -315,15 +328,14 @@ def main():
             print(f"  ✗ {y}: {e}")
         time.sleep(1)
 
-    # 2b. 有年份抓取失敗 (lottery.hk 國外連線唔穩定) → HKJC 官方 API 補位
-    if years_ok < 2:
-        try:
-            hk = fetch_hkjc_recent()
-            if hk:
-                print(f"  ✓ HKJC 官方 API fallback: {len(hk)} 期 (最新 {sorted(hk)[-1]})")
-                new_draws.update(hk)
-        except Exception as e:
-            print(f"  ✗ HKJC 官方 API: {e}")
+    # 2b. 一律合併 HKJC 官方 GraphQL API (避免 lottery.hk 回傳 200 但未出最新一期)
+    try:
+        hk = fetch_hkjc_recent()
+        if hk:
+            print(f"  ✓ HKJC 官方 API: {len(hk)} 期 (最新 {sorted(hk, key=lambda dn: tuple(map(int, dn.split('/'))))[-1]})")
+            new_draws.update(hk)
+    except Exception as e:
+        print(f"  ✗ HKJC 官方 API: {e}")
 
     if not new_draws:
         print("❌ 兩個數據源都抓取失敗")

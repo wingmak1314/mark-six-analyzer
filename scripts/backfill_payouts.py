@@ -71,13 +71,26 @@ def fetch_one(d):
 def load_existing():
     if os.path.exists(OUT):
         try:
-            return json.load(open(OUT, encoding='utf-8')).get('payouts', [])
+            with open(OUT, encoding='utf-8') as f:
+                return json.load(f).get('payouts', [])
         except Exception:
             return []
     return []
 
+def draw_sort_key(p):
+    yy, nn = p['draw'].split('/')
+    return (int(yy), int(nn))
+
+def save_payouts(payouts):
+    payouts.sort(key=draw_sort_key, reverse=True)
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump({"source": "lottery.hk", "updated": time.strftime("%Y-%m-%d"),
+                   "count": len(payouts), "payouts": payouts},
+                  f, ensure_ascii=False)
+
 def main():
-    draws = json.load(open(HIST, encoding='utf-8'))
+    with open(HIST, encoding='utf-8') as f:
+        draws = json.load(f)
     existing = {p['draw'] for p in load_existing()}
     missing = [d for d in draws if d['draw'] not in existing]
     limit = None
@@ -95,17 +108,11 @@ def main():
             payouts.append(p)
             got += 1
         if (i + 1) % 10 == 0:
-            payouts.sort(key=lambda x: x['date'], reverse=True)
-            json.dump({"source": "lottery.hk", "updated": time.strftime("%Y-%m-%d"),
-                       "count": len(payouts), "payouts": payouts},
-                      open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
+            save_payouts(payouts)
             print(f"  …{i+1}/{len(targets)} (中 {got}, {time.time()-t0:.0f}s)")
         time.sleep(0.5)
 
-    payouts.sort(key=lambda x: x['date'], reverse=True)
-    json.dump({"source": "lottery.hk", "updated": time.strftime("%Y-%m-%d"),
-               "count": len(payouts), "payouts": payouts},
-              open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
+    save_payouts(payouts)
     print(f"✅ 完成: +{got} 期, 共 {len(payouts)} 期 ({(time.time()-t0):.0f}s)")
 
 if __name__ == '__main__':

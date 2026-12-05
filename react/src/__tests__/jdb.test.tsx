@@ -20,16 +20,16 @@ beforeAll(() => {
 });
 
 describe('金多寶 tab', () => {
-  it('撳 nav 掣切到金多寶頁, 見到 151 期記錄 + 2005 最舊期', async () => {
+  it('撳 nav 掣切到金多寶頁, 見到全部金多寶記錄 + 2005 最舊期', async () => {
     render(<App />);
     const btn = await screen.findByText('🏆 金多寶', {}, { timeout: 10000 });
     fireEvent.click(btn);
-    const heading = await screen.findByText(/金多寶歷史（151 期/, {}, { timeout: 10000 });
+    const heading = await screen.findByText(new RegExp(`金多寶歷史（${N} 期`), {}, { timeout: 10000 });
     expect(heading).toBeTruthy();
     expect(screen.getByText('05/032')).toBeTruthy();
     expect(screen.getAllByText('復活節金多寶').length).toBeGreaterThan(0);
     // AI 15 字卡片
-    const aiCard = await screen.findByText(/金多寶 AI 15 字（基於 151 期/, {}, { timeout: 10000 });
+    const aiCard = await screen.findByText(new RegExp(`金多寶 AI 15 字（基於 ${N} 期`), {}, { timeout: 10000 });
     expect(aiCard).toBeTruthy();
     const balls = document.querySelectorAll('.hero-balls .wave-ball');
     expect(balls.length).toBe(15);

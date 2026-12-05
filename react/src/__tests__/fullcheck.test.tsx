@@ -23,13 +23,13 @@ beforeAll(() => {
     return { ok: true, json: async () => data } as Response;
   }) as unknown as typeof fetch;
   // 捕獲 unhandled error
-  globalThis.__jsErrors = [] as string[];
-  window.addEventListener('error', (e) => (globalThis.__jsErrors as string[]).push(String(e.message)));
+  (globalThis as Record<string, unknown>).__jsErrors = [] as string[];
+  window.addEventListener('error', (e) => ((globalThis as Record<string, unknown>).__jsErrors as string[]).push(String(e.message)));
 });
 afterEach(() => cleanup());
 
 const bodyText = () => document.body.textContent || '';
-const jsErrors = () => (globalThis.__jsErrors as string[]) || [];
+const jsErrors = () => ((globalThis as Record<string, unknown>).__jsErrors as string[]) || [];
 const assertClean = () => {
   expect(jsErrors()).toEqual([]);  // 冇 JS error
   expect(bodyText()).not.toContain('NaN');

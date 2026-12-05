@@ -8,7 +8,7 @@
 import json
 import sys
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 URL = "https://wingmak1314.github.io/mark-six-analyzer/history_full.json"
 
@@ -20,7 +20,7 @@ CNY_WINDOWS = [
 ]
 
 def hk_now():
-    return datetime.utcnow() + timedelta(hours=8)
+    return datetime.now(timezone.utc) + timedelta(hours=8)
 
 def is_draw_day(d):
     return d.weekday() in (1, 3, 5)  # 二四六
@@ -65,9 +65,13 @@ def main():
     # 如果最新一期就係目標開獎日 (或更新) → 正常
     if latest_date >= target:
         return  # silent
-    # 期號檢查: 預期 = 最新期號 + 期間開獎日數
+    # 期號檢查: 跨年時新一年由 001 起計
     elapsed = elapsed_draw_days(latest_date, target)
-    expected_no = int(latest["draw"].split("/")[1]) + elapsed
+    if target.year == latest_date.year:
+        expected_no = int(latest["draw"].split("/")[1]) + elapsed
+    else:
+        jan1 = datetime(target.year, 1, 1).date()
+        expected_no = elapsed_draw_days(jan1 - timedelta(days=1), target)
     expected = f"{target.year - 2000:02d}/{expected_no:03d}"
     if latest["draw"] == expected:
         return  # 期號啱 (日期顯示舊可能係 lottery.hk 未改) — silent

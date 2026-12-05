@@ -25,7 +25,7 @@ export function HistoryTable({ draws }: { draws: Draw[] }) {
     let list = draws;
     if (year !== 'all') list = list.filter(d => '20' + d.draw.split('/')[0] === year);
     if (month !== 'all') {
-      const mm = d => d.date.split('/')[1];
+      const mm = (d: Draw) => d.date.split('/')[1];
       list = list.filter(d => mm(d) === month);
     }
     if (drawNo.trim()) {

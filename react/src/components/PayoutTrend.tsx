@@ -33,15 +33,20 @@ async function loadPayouts(): Promise<Payout[]> {
 
 // ── 金多寶 EV 模型 ──
 // 平時六合彩返還率 ~54% (EV 負)。彩池 (金多寶) 夠大先有機會 EV>0。
-// 精確計: 固定獎 (六獎$40/七獎$20) EV + 頭獎彩池 EV (假設獨中) - 成本 $10
+// 精確計 ($10 一注官方規則):
+// 四獎 $9,600 (630組) + 五獎 $640 (12,915組) + 六獎 $320 (17,220組) + 七獎 $40 (229,600組)
 const T = 13_983_816;
-const FIXED_EV = (40 * 17220 + 20 * 229600) / T;  // 六獎+七獎固定獎 EV ≈ 0.378
-// 臨界彩池: 要幾大先令 EV = 0 (假設頭獎獨中)
+const FIXED_EV = (9600 * 630 + 640 * 12915 + 320 * 17220 + 40 * 229600) / T;  // 4 個固定獎總 EV ≈ $2.0744
+// 臨界彩池: 要幾大先令 EV = 0 (假設頭獎獨中，未計二三獎浮動彩池)
 function criticalPool(): number {
   return (10 - FIXED_EV) * T;
 }
 function evAtPool(pool: number): number {
   return FIXED_EV + pool / T - 10;
+}
+function drawKey(draw: string): number {
+  const [yy, nn] = draw.split('/').map(Number);
+  return (yy || 0) * 1000 + (nn || 0);
 }
 
 async function loadJdb(): Promise<{ draw: string }[]> {
@@ -60,7 +65,7 @@ export function PayoutTrend() {
   // 舊 → 新 (折線圖時間序)
   const list = useMemo(() => {
     if (!data) return [];
-    const sorted = [...data].sort((a, b) => a.draw.localeCompare(b.draw));
+    const sorted = [...data].sort((a, b) => drawKey(a.draw) - drawKey(b.draw));
     return window === '30' ? sorted.slice(-30) : sorted;
   }, [data, window]);
 
@@ -96,8 +101,9 @@ export function PayoutTrend() {
   if (isError || !data) return <div className="loading">⚠️ 派彩數據載入失敗</div>;
   if (!data.length) return <div className="loading">⚠️ 未有派彩數據（每日開獎後自動更新）</div>;
 
-  const latest = [...data].sort((a, b) => b.draw.localeCompare(a.draw))[0];  // 最新一期
-  const recent = [...data].sort((a, b) => b.draw.localeCompare(a.draw)).slice(0, 15);  // 最近 15 期表格
+  const descSorted = [...data].sort((a, b) => drawKey(b.draw) - drawKey(a.draw));
+  const latest = descSorted[0];  // 最新一期
+  const recent = descSorted.slice(0, 15);  // 最近 15 期表格
 
   const firstSeries = list.map(p => ({ label: p.draw, value: p.first ?? 0 }));
   const secondSeries = list.map(p => ({ label: p.draw, value: p.second ?? 0 }));
@@ -121,7 +127,7 @@ export function PayoutTrend() {
           <div className="ev-stat">
             <span className="ev-label">單注 EV（假設頭獎獨中）</span>
             <b className={`ev-value ${evNow >= 0 ? 'ev-pos' : 'ev-neg'}`}>{evNow >= 0 ? '+' : ''}${evNow.toFixed(2)}</b>
-            <small>固定獎 $0.38 + 彩池 $… − 成本 $10</small>
+            <small>固定獎 ${FIXED_EV.toFixed(2)} + 彩池 $… − 成本 $10</small>
           </div>
           <div className="ev-stat ev-critical">
             <span className="ev-label">臨界彩池（EV=0）</span>
@@ -135,7 +141,7 @@ export function PayoutTrend() {
             : `⚠️ 目前彩池未夠臨界值（${fmtMoney(critical)}）→ 平時買 EV 負數，建議等大金多寶先落注`}
         </div>
         <div className="gen-note">
-          📐 <b>模型：</b>EV = 固定獎（六獎 $40 + 七獎 $20，唔受分獎影響）+ 頭獎彩池 ÷ 13,983,816（假設<b>獨中</b>）− 成本 $10。實際因為彩池分賬，多人中頭獎時每注派彩跌，真實 EV 會低過呢個估算。<b>結論：</b>平時（800萬彩池）買 EV 約 −$9.05（輸定），只有億元級金多寶先可能翻正 — 儲錢等大彩池買一次，永遠好過逢期買。
+          📐 <b>模型：</b>EV = 馬會官方固定獎（四獎 $9,600 + 五獎 $640 + 六獎 $320 + 七獎 $40，共約 ${FIXED_EV.toFixed(2)}，唔受分獎影響）+ 頭獎彩池 ÷ 13,983,816（假設<b>獨中</b>，未計二三獎浮動彩池）− 成本 $10。實際因為彩池分賬，多人中頭獎時每注派彩跌，真實 EV 會低過獨中估算。<b>結論：</b>平時（800萬彩池）買 EV 約 −$7.35（長買必輸），只有過億級大金多寶先可能翻正 — 儲錢等大彩池買一次，永遠好過逢期買。
           <br />📊 各獎級單注機率：{tierList.map(t => `${t.name} ${(t.prob * 100).toFixed(4)}%`).join(' · ')}
         </div>
       </Card>

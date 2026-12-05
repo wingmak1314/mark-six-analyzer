@@ -99,7 +99,7 @@ describe('隨機性檢定', () => {
 
   it('runsPValue 對真隨機序列 p > 0.01', () => {
     // 用真實數據: 特別號大細序列
-    const seq = history.slice(0, 200).map(d => d.special > 24);
+    const seq = history.slice(0, 200).map((d: { special: number }) => d.special > 24);
     const p = runsPValue(seq);
     expect(p).toBeGreaterThan(0.01);
   });

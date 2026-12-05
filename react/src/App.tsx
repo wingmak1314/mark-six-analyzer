@@ -130,14 +130,15 @@ function TongjiView({ data }: { data: NonNullable<ReturnType<typeof useDashboard
 }
 
 function DashboardView({ data, history, onGoPredict }: { data: ReturnType<typeof useDashboard>['data']; history: Draw[]; onGoPredict: () => void }) {
-  if (!data) return null;
   // 7 字主打 (穩定核心, 冇 jitter — 每日數據更新先會變)
   // ⚠️ main6 用 reasons top6 (AI 優先次序), 唔係 main10.slice(0,6) — 兩者排序唔同
   const top7 = useMemo(() => {
+    if (!data) return null;
     const p = predictStatic(data, 0);
     const main6 = p.reasons.slice(0, 6).map(r => r.num).sort((a, b) => a - b);
     return { main6, special: p.special, target: p.target_draw, reasons: p.reasons.slice(0, 6) };
   }, [data]);
+  if (!data || !top7) return null;
   return (
     <>
       <Hero data={data} />
@@ -216,7 +217,6 @@ function PredictView({ data, dash, reroll, onReroll, excludeWeeks, onExcludeWeek
   const tickets = count === 15 ? 5005 : 210;   // C(15,6)=5005, C(10,6)=210
   const cost = tickets * 10;
 
-  if (!shown) return null;
   // 7字主打 = AI 優先次序頭6個 (reasons top6) — 同下面「點解揀」列表頭6個一致
   // ⚠️ 唔可以用 main10.slice(0,6): main10 排序過, 同 AI 優先次序唔同, 會同 reasons 對唔上
   const main6 = useMemo(() => {
@@ -224,6 +224,8 @@ function PredictView({ data, dash, reroll, onReroll, excludeWeeks, onExcludeWeek
     const top = shown.reasons.slice(0, 6).map(r => r.num);
     return top.sort((a, b) => a - b);
   }, [shown]);
+
+  if (!shown) return null;
   return (
     <>
       <section className="hero predict-hero">
@@ -301,19 +303,25 @@ function MainApp() {
   const [predictReroll, setPredictReroll] = useState(0);  // AI推薦 reroll seed (命中率共用, 保持一致)
   const [predictExcludeWeeks, setPredictExcludeWeeks] = useState(1);  // v3.5: AI推薦排除過去N期
   const [dark, setDark] = useState<boolean>(() => {
-    // 初始: 跟 localStorage, 冇就跟系統偏好
-    const saved = localStorage.getItem('ms-theme');
-    if (saved) return saved === 'dark';
+    // 初始: 跟 localStorage, 冇就跟系統偏好 (加 try/catch 兼容隱私模式/受限環境)
+    try {
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('ms-theme') : null;
+      if (saved) return saved === 'dark';
+    } catch {}
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   });
   const dashboard = useDashboard();
   const prediction = usePrediction();
   const history = useHistory();
 
-  // 黑夜模式切換 → 掛 data-theme attribute + 存偏好
+  // 黑夜模式切換 → 掛 data-theme attribute + 同步手機狀態列顏色 + 存偏好
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    localStorage.setItem('ms-theme', dark ? 'dark' : 'light');
+    const meta = document.getElementById('theme-meta');
+    if (meta) meta.setAttribute('content', dark ? '#000000' : '#f5f5f7');
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.setItem('ms-theme', dark ? 'dark' : 'light');
+    } catch {}
   }, [dark]);
 
   if (dashboard.isLoading) return (
@@ -431,7 +439,7 @@ function MainApp() {
       )}
 
       <footer>
-        <p>數據來源 lottery.hk · GitHub Actions 每日自動更新（開獎日 21:35 即時）· 數據截至 {data.last_draw}（{data.last_date}）</p>
+        <p>數據來源 HKJC 官方 API / lottery.hk · GitHub Actions 每小時自動更新 · 數據截至 {data.last_draw}（{data.last_date}）</p>
         <p className="disclaimer">⚠️ 免責聲明：本網站嘅數據分析僅供參考，絕不保證中獎。博彩有風險，切勿沉迷賭博。未滿18歲人士不得參與博彩。如有需要，請致電平和基金熱線 1834 633。</p>
       </footer>
     </div>

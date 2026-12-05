@@ -1,5 +1,5 @@
-// 自動核對 — 輸入飛 → 對比最新一期 → 計中獎
-// v3.8: 加 AI 推薦一撳代入 + 49 波點揀鍵盤 (唔使打字)
+// 自動核對 — 輸入飛（6 個號碼）→ 對比最新一期（6 主號 + 1 特別號）→ 計中獎
+// 依香港賽馬會官方 $10 一注規則：只需揀 6 個號碼；特別號由攪珠開出，你揀嘅 6 個字中咗特別號即計中特別號
 // 附全獎項精確機率 (三變量超幾何: P(K=k,S=s) = C(6,k)C(1,s)C(42,6-k-s)/C(49,6))
 import { useState } from 'react';
 import { Ball } from './Ball';
@@ -8,13 +8,13 @@ import { prizeTiers, totalWinProb, predictStatic } from '../lib/analyzer';
 import type { DashboardData, Draw } from '../lib/analyzer';
 
 const PRIZE_AMOUNTS: Record<string, string> = {
-  '頭獎': '最低 $800萬，視乎彩池',
-  '二獎': '約 $100萬',
-  '三獎': '約 $8萬',
-  '四獎': '約 $3,000',
-  '五獎': '約 $300',
-  '六獎': '$40',
-  '七獎': '$20',
+  '頭獎': '最低 $800萬（彩池分派）',
+  '二獎': '彩池分派（浮動）',
+  '三獎': '彩池分派（浮動）',
+  '四獎': '固定 $9,600',
+  '五獎': '固定 $640',
+  '六獎': '固定 $320',
+  '七獎': '固定 $40',
 };
 
 function fmtOdds(odds: number): string {
@@ -28,31 +28,24 @@ interface Props {
 
 export function TicketChecker({ latestDraw, dash }: Props) {
   const [nums, setNums] = useState<string[]>(['', '', '', '', '', '']);
-  const [special, setSpecial] = useState('');
   const [result, setResult] = useState<string | null>(null);
 
   const check = () => {
     if (!latestDraw) { setResult('⚠️ 未有最新開獎數據'); return; }
     const myNums = nums.map(n => Number(n.trim()));
-    const mySpecial = Number(special.trim());
-    if (myNums.some(n => !n || n < 1 || n > 49) || !mySpecial || mySpecial < 1 || mySpecial > 49) {
-      setResult('⚠️ 請輸入有效號碼（1-49）');
+    if (myNums.some(n => !Number.isInteger(n) || n < 1 || n > 49)) {
+      setResult('⚠️ 請輸入 6 個有效號碼（1-49）');
       return;
     }
     if (new Set(myNums).size !== 6) {
-      setResult('⚠️ 6 個主號碼唔可以重複');
-      return;
-    }
-    if (myNums.includes(mySpecial)) {
-      setResult('⚠️ 特別號唔可以同主號碼重複');
+      setResult('⚠️ 6 個號碼唔可以重複');
       return;
     }
     const drawn = new Set(latestDraw.main);
     const hits = myNums.filter(n => drawn.has(n)).length;
-    // 特別號必須對應開出嘅特別號 (你個特別號喺開出主號碼入面唔算中)
-    const spHit = mySpecial === latestDraw.special;
+    // 官方六合彩規則：你揀嘅 6 個號碼入面，有冇中到開出嘅特別號
+    const spHit = myNums.includes(latestDraw.special);
 
-    // 獎級 (HKJC 規則): 主號碼 + 特別號 對應
     const tierKey = hits === 6 ? '頭獎'
       : hits === 5 && spHit ? '二獎'
       : hits === 5 ? '三獎'
@@ -65,7 +58,7 @@ export function TicketChecker({ latestDraw, dash }: Props) {
     const tier = tierKey ? `${tierEmoji[tierKey]} ${tierKey}！` : '😢 冇中獎';
 
     const amount = tierKey ? PRIZE_AMOUNTS[tierKey] : '';
-    setResult(`中 ${hits} 個主號碼${spHit ? ' + 特別號' : ''} → ${tier}${amount ? `（${amount}）` : ''}`);
+    setResult(`中 ${hits} 個攪出號碼${spHit ? ' + 特別號' : ''} → ${tier}${amount ? `（${amount}）` : ''}`);
   };
 
   const handleNum = (i: number, v: string) => {
@@ -74,13 +67,12 @@ export function TicketChecker({ latestDraw, dash }: Props) {
     setNums(next);
   };
 
-  // 一撳代入 AI 推薦 7 字主打 (reasons 頭 6 + 特別號)
+  // 一撳代入 AI 推薦頭 6 個主打號碼
   const fillAI = () => {
     if (!dash) return;
     const p = predictStatic(dash, 0);
     const main6 = p.reasons.slice(0, 6).map(r => String(r.num)).sort((a, b) => Number(a) - Number(b));
     setNums(main6);
-    setSpecial(String(p.special));
     setResult(null);
   };
 
@@ -100,15 +92,9 @@ export function TicketChecker({ latestDraw, dash }: Props) {
     next[empty] = s;
     setNums(next);
   };
-  const pickSpecial = (n: number) => {
-    setSpecial(cur => (cur === String(n) ? '' : String(n)));
-  };
-  const clearAll = () => { setNums(['', '', '', '', '', '']); setSpecial(''); setResult(null); };
+  const clearAll = () => { setNums(['', '', '', '', '', '']); setResult(null); };
 
-  // 已揀集合 (keyboard 高亮 + 特別號排除已揀主號)
   const pickedSet = new Set(nums.filter(Boolean).map(Number));
-  const specialNum = Number(special) || 0;
-
   const tiers = prizeTiers();
 
   return (
@@ -124,18 +110,19 @@ export function TicketChecker({ latestDraw, dash }: Props) {
 
       {/* 快捷操作 */}
       <div className="check-actions">
-        <button className="gen-btn" onClick={fillAI} disabled={!dash}>✨ 代入 AI 推薦（7 字主打）</button>
+        <button className="gen-btn" onClick={fillAI} disabled={!dash}>✨ 代入 AI 推薦（6 字主打）</button>
         <button className="note-toggle" onClick={clearAll}>🗑️ 清空</button>
-        <span className="check-label">撳下面波揀號，或者打字都得：</span>
+        <span className="check-label">揀 6 個號碼（官方規則唔使另揀特別號，中特別號自動計）：</span>
       </div>
 
-      {/* 49 波鍵盤 — 主號碼 */}
+      {/* 6 個號碼輸入 + 核對 */}
       <div className="check-inputs">
-        <span className="check-label">你嘅主號碼：</span>
+        <span className="check-label">你嘅 6 個號碼：</span>
         {nums.map((v, i) => (
           <input key={i} className="check-num" value={v} placeholder="1-49"
             onChange={e => handleNum(i, e.target.value)} inputMode="numeric" />
         ))}
+        <button className="gen-btn" onClick={check}>🔍 核對</button>
       </div>
       <div className="keypad">
         {Array.from({ length: 49 }, (_, i) => i + 1).map(n => (
@@ -148,32 +135,14 @@ export function TicketChecker({ latestDraw, dash }: Props) {
         ))}
       </div>
 
-      {/* 特別號 */}
-      <div className="check-inputs">
-        <span className="check-label">特別號：</span>
-        <input className="check-num" value={special} placeholder="1-49" inputMode="numeric"
-          onChange={e => setSpecial(e.target.value.replace(/[^\d]/g, '').slice(0, 2))} />
-        <button className="gen-btn" onClick={check}>🔍 核對</button>
-      </div>
-      <div className="keypad keypad-sp">
-        {Array.from({ length: 49 }, (_, i) => i + 1).map(n => (
-          <button
-            key={n}
-            className={n === specialNum ? 'keypad-ball sp-picked' : (pickedSet.has(n) ? 'keypad-ball dim' : 'keypad-ball')}
-            onClick={() => pickSpecial(n)}
-            type="button"
-          >{n}</button>
-        ))}
-      </div>
-
       {result && <div className="check-result">{result}</div>}
       <div className="check-prizes">
         <table>
-          <thead><tr><th>中獎條件</th><th>獎金</th><th>單注機率</th></tr></thead>
+          <thead><tr><th>中獎條件</th><th>$10 一注獎金</th><th>單注機率</th></tr></thead>
           <tbody>
             {tiers.map(t => (
               <tr key={t.name}>
-                <td>{t.name} — {t.main} 個主號碼{t.specialNeeded ? ' + 特別號' : ''}</td>
+                <td>{t.name} — {t.main} 個攪出號碼{t.specialNeeded ? ' + 特別號' : ''}</td>
                 <td>{PRIZE_AMOUNTS[t.name]}</td>
                 <td>{fmtOdds(t.odds)}（{(t.prob * 100).toFixed(6)}%）</td>
               </tr>
@@ -181,7 +150,7 @@ export function TicketChecker({ latestDraw, dash }: Props) {
           </tbody>
         </table>
         <div className="check-note">
-          📊 單式一注總中獎機率（七獎或以上）：<b className="hitrate-good">{(totalWinProb() * 100).toFixed(4)}%</b>（約每 {(1 / totalWinProb()).toFixed(1)} 注中一注）· 頭獎固定 1/13,983,816
+          📊 單式一注總中獎機率（七獎或以上）：<b className="hitrate-good">{(totalWinProb() * 100).toFixed(4)}%</b>（約每 {(1 / totalWinProb()).toFixed(1)} 注中一注）· 四至七獎為馬會官方固定獎金（半注 $5 獎金減半）
         </div>
       </div>
     </Card>

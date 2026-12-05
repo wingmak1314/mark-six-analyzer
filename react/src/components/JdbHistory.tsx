@@ -72,7 +72,10 @@ export function JdbHistory() {
     const chiRg = ranges.reduce((s, r) => s + (r.total - r.exp) ** 2 / r.exp, 0);
     const spMax = Math.max(...all.map(r => r.sp));
     const rgDev = Math.round(Math.max(...ranges.map(r => Math.abs(r.total - r.exp))));
-    return { oddPct: Math.round(odd / totalMain * 100), smallPct: Math.round(small / totalMain * 100), total: data.length, all, ranges, exp: e49, chi49, chiRg, spMax, rgDev };
+    const rgMax = Math.max(...ranges.map(r => r.total), 1);
+    const years = data.map(d => Number(d.date.split('/')[2])).filter(y => !Number.isNaN(y));
+    const yearSpan = years.length ? `${Math.min(...years)}-${Math.max(...years)}` : '2005-2026';
+    return { oddPct: Math.round(odd / totalMain * 100), smallPct: Math.round(small / totalMain * 100), total: data.length, all, ranges, exp: e49, chi49, chiRg, spMax, rgDev, rgMax, yearSpan };
   }, [data]);
 
   if (isLoading) return <div className="loading"><div className="spinner" /><div>🔄 載入金多寶數據…</div></div>;
@@ -101,7 +104,7 @@ export function JdbHistory() {
         </Card>
       )}
 
-      <Card title={`🏆 金多寶歷史（${data.length} 期 · 2005-2026）`} icon="🏆">
+      <Card title={`🏆 金多寶歷史（${data.length} 期 · ${stats?.yearSpan ?? '2005-2026'}）`} icon="🏆">
         <Note label="📖 金多寶係咩？">
           馬會唔定期注入大筆獎金嘅攪珠，頭獎通常有幾千萬甚至過億。2002-2004 官方紀錄冇標記金多寶，所以由 2005 年復活節金多寶起計。數據嚟自 HKJC 官方 API。
         </Note>
@@ -148,7 +151,7 @@ export function JdbHistory() {
                   <span>{rg.sp}</span>
                   <span className="jdbnum-total">
                     {rg.total}
-                    <span className="jdbnum-bar" style={{ width: `${Math.round(rg.total / (stats.ranges[0]?.total || 1) * 100)}%` }} />
+                    <span className="jdbnum-bar" style={{ width: `${Math.round(rg.total / stats.rgMax * 100)}%` }} />
                   </span>
                   <span className="jdbrange-exp">{rg.exp.toFixed(0)}</span>
                   <span className={d >= 0 ? 'jdbrange-up' : 'jdbrange-down'}>
