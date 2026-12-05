@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeAll } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, beforeAll, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import App from '../App';
@@ -22,43 +22,27 @@ beforeAll(() => {
     return { ok: true, json: async () => data } as Response;
   }) as unknown as typeof fetch;
 });
+afterEach(() => cleanup());
 const bodyText = () => document.body.textContent || '';
 
-describe('全 tab 渲染 smoke (quant 版)', () => {
-  const openTab = async (t: string) => {
+describe('核心量化工具煙霧測試', () => {
+  it('計算 → 縮水輪 渲染冇 NaN', async () => {
     render(<App />);
-    fireEvent.click(await screen.findByText('📊 儀表板', {}, { timeout: 8000 }));
-    fireEvent.click(screen.getAllByText(t)[0]);
-    await new Promise(r => setTimeout(r, 300));
-    return bodyText();
-  };
-
-  it('投注計算: 縮水輪 tab 渲染冇 NaN', async () => {
-    await openTab('🧮 投注計算');
-    fireEvent.click(screen.getAllByText('🌀 縮水輪')[0]);
-    await new Promise(r => setTimeout(r, 400));
+    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('🧮 計算'));
+    fireEvent.click(screen.getByText('🌀 縮水輪'));
+    await screen.findByText(/覆蓋設計/, {}, { timeout: 8000 });
     const b = bodyText();
     expect(b).toContain('縮水輪');
-    expect(b).toContain('覆蓋設計');
     expect(b).not.toContain('NaN');
     expect(b).not.toContain('Infinity');
   }, 20000);
 
-  it('預測實驗室: 隨機性檢定 + 分享風險渲染', async () => {
+  it('統計 → 派彩與 EV 渲染', async () => {
     render(<App />);
-    fireEvent.click(await screen.findByText('📊 儀表板', {}, { timeout: 8000 }));
-    fireEvent.click(screen.getAllByText('🧪 預測實驗室')[0]);
-    await screen.findByText(/開獎序列真係隨機/, {}, { timeout: 8000 });
-    expect(bodyText()).toContain('隨機性檢定');
-    expect(bodyText()).toContain('分享風險');
-    expect(bodyText()).toContain('符合隨機');
-    expect(bodyText()).not.toContain('NaN');
-  }, 20000);
-
-  it('派彩走勢: 金多寶 EV 渲染', async () => {
-    render(<App />);
-    fireEvent.click(await screen.findByText('📊 儀表板', {}, { timeout: 8000 }));
-    fireEvent.click(screen.getAllByText('💰 派彩走勢')[0]);
+    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('📈 統計'));
+    fireEvent.click(screen.getByText('💰 派彩與 EV'));
     await screen.findByText(/彩池幾大先值得買/, {}, { timeout: 8000 });
     expect(bodyText()).toContain('臨界彩池');
     expect(bodyText()).not.toContain('NaN');
@@ -67,8 +51,8 @@ describe('全 tab 渲染 smoke (quant 版)', () => {
 
   it('核對: 獎級機率表渲染', async () => {
     render(<App />);
-    fireEvent.click(await screen.findByText('📊 儀表板', {}, { timeout: 8000 }));
-    fireEvent.click(screen.getAllByText('🧾 核對')[0]);
+    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('🧾 核對'));
     await screen.findByText(/自動核對/, {}, { timeout: 8000 });
     expect(bodyText()).toContain('單注機率');
     expect(bodyText()).toContain('總中獎機率');

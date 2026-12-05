@@ -1,6 +1,6 @@
-// Service Worker — 離線 cache (PWA) v4
-// v4: 只快取同源且 HTTP 2xx 嘅回應 (避免快取 404/500)，bump cache 清走舊 bundle
-const CACHE = 'marksix-v4';
+// Service Worker — 離線 cache (PWA) v5
+// v5: bump cache 清走舊版 14 分頁 bundle，載入全新精簡 6 分頁版
+const CACHE = 'marksix-v5';
 const CORE = [
   './',
   './index.html',

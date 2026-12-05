@@ -20,7 +20,8 @@ const bodyText = () => document.body.textContent || '';
 describe('膽拖比較 tab', () => {
   it('渲染 3/4/5 膽三個方案 + 注數成本', async () => {
     render(<App />);
-    fireEvent.click(await screen.findByText('📊 儀表板', {}, { timeout: 8000 }));
+    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('🧮 計算'));
     fireEvent.click(screen.getByText('🎯 膽拖比較'));
     await screen.findByText(/自由 3\/4\/5 膽/, {}, { timeout: 8000 });
     // 三個方案卡
@@ -34,7 +35,8 @@ describe('膽拖比較 tab', () => {
 
   it('4膽拖13尾 = 78注 $780 (數學驗證)', async () => {
     render(<App />);
-    fireEvent.click(await screen.findByText('📊 儀表板', {}, { timeout: 8000 }));
+    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('🧮 計算'));
     fireEvent.click(screen.getByText('🎯 膽拖比較'));
     await screen.findByText(/自由 3\/4\/5 膽/, {}, { timeout: 8000 });
     // 4膽 card 顯示 78 注
@@ -43,7 +45,8 @@ describe('膽拖比較 tab', () => {
 
   it('切換拖尾數量 (13→20) 更新方案', async () => {
     render(<App />);
-    fireEvent.click(await screen.findByText('📊 儀表板', {}, { timeout: 8000 }));
+    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('🧮 計算'));
     fireEvent.click(screen.getByText('🎯 膽拖比較'));
     await screen.findByText(/自由 3\/4\/5 膽/, {}, { timeout: 8000 });
     fireEvent.click(screen.getByText('20 尾'));
