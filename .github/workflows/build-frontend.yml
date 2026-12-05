@@ -53,8 +53,8 @@ jobs:
         run: |
           git config user.name "marksix-bot"
           git config user.email "marksix-bot@users.noreply.github.com"
-          if [ -n "$(git status --porcelain -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg backtest_report.json)" ]; then
-            git add -A -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg backtest_report.json
+          if [ -n "$(git status --porcelain -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg backtest_report.json react/public/backtest_report.json)" ]; then
+            git add -A -- assets index.html sw.js manifest.webmanifest pwa-192.png pwa-512.png favicon.svg icons.svg backtest_report.json react/public/backtest_report.json
             git commit -m "frontend: auto-build $(date -u +'%Y-%m-%d %H:%M UTC')"
             # 先 commit (working tree 乾淨) 再 rebase; 同 data bot 唔會撞檔案 (我哋改 assets, bot 改 history_full.json)
             # 唔加 || true — rebase 失敗要 job fail 有聲, 唔可以靜默卡住 (否則下次 run 會誤報「無變更」)
