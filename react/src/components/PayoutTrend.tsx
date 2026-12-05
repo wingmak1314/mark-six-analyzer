@@ -127,7 +127,7 @@ export function PayoutTrend() {
           <div className="ev-stat">
             <span className="ev-label">單注 EV（假設頭獎獨中）</span>
             <b className={`ev-value ${evNow >= 0 ? 'ev-pos' : 'ev-neg'}`}>{evNow >= 0 ? '+' : ''}${evNow.toFixed(2)}</b>
-            <small>固定獎 ${FIXED_EV.toFixed(2)} + 彩池 $… − 成本 $10</small>
+            <small>固定獎 ${FIXED_EV.toFixed(2)} + 彩池 ${(Math.max(poolEst, 8_000_000) / 13_983_816).toFixed(2)} − 成本 $10</small>
           </div>
           <div className="ev-stat ev-critical">
             <span className="ev-label">臨界彩池（EV=0）</span>

@@ -29,7 +29,7 @@ export function Hero({ data }: {
         </div>
 
         <div className="hero-wave-summary">
-          波色：{waveCombo(data.last_numbers)} · 特別號 {waveLabel(waveColor(data.last_special))}波
+          波色：{waveCombo(data.last_numbers)} · 特別號 {waveLabel(waveColor(data.last_special))}
         </div>
 
         <div className="hero-kpis">

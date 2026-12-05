@@ -153,11 +153,6 @@ function DashboardView({ data, history, onGoPick, onGoHistory }: {
           <Card
             title={`AI 7 字主打（目標 ${top7.target}）`}
             icon={<Sparkles size={16} />}
-            action={
-              <button className="inline-link-btn" onClick={onGoPick}>
-                查看推薦理由 <ArrowRight size={14} aria-hidden="true" />
-              </button>
-            }
           >
             <div className="hero-balls dashboard-7balls">
               {top7.main6.map(n => <WaveBall key={n} n={n} size="md" />)}
@@ -166,7 +161,7 @@ function DashboardView({ data, history, onGoPick, onGoHistory }: {
             </div>
             <div className="pill-row">
               <span className="meta-pill">波色：{waveCombo(top7.main6)}</span>
-              <span className="meta-pill">特別號 {waveLabel(waveColor(top7.special))}波</span>
+              <span className="meta-pill">特別號 {waveLabel(waveColor(top7.special))}</span>
             </div>
             <button className="gen-btn gen-btn-full" onClick={onGoPick}>
               <Sparkles size={15} aria-hidden="true" /> 查看推薦理由與條件選號
@@ -246,7 +241,7 @@ function PredictView({ data, dash, reroll, onReroll, excludeWeeks, onExcludeWeek
             <WaveBall n={shown.special} size="xl" special />
           </div>
           <div className="hero-wave-summary">
-            波色：{waveCombo(main6)} · 特別號 {waveLabel(waveColor(shown.special))}波（{shown.special_reason}）
+            波色：{waveCombo(main6)} · 特別號 {waveLabel(waveColor(shown.special))}（{shown.special_reason}）
           </div>
           <div className="hero-kpis">
             <div className="hero-kpi">
@@ -295,7 +290,7 @@ function PredictView({ data, dash, reroll, onReroll, excludeWeeks, onExcludeWeek
           {shown.reasons.slice(0, count).map((r, idx) => (
             <div className={`reason-item${idx < 6 ? ' reason-core' : ''}`} key={r.num}>
               <WaveBall n={r.num} />
-              <span className="reason-why"><b className="reason-wave">{waveLabel(waveColor(r.num))}波</b> · {r.why}</span>
+              <span className="reason-why"><b className="reason-wave">{waveLabel(waveColor(r.num))}</b> · {r.why}</span>
             </div>
           ))}
         </div>

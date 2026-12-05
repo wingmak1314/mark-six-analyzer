@@ -71,7 +71,7 @@ export function Heatmap({ data }: { data: { num: number; count: number }[] }) {
           className={`heat-cell${dimmed ? ' heat-dim' : ''}${isSelected ? ' heat-active' : ''}`}
           key={num}
           style={{ background: thermalBg(ratio) }}
-          title={`號碼 ${num}（${waveLabel(wc)}波）：${count} 次 · 第 ${meta.rankMap.get(num)} 名`}
+          title={`號碼 ${num}（${waveLabel(wc)}）：${count} 次 · 第 ${meta.rankMap.get(num)} 名`}
           onMouseEnter={() => setFocused(num)}
           onFocus={() => setFocused(num)}
           onClick={() => setFocused(num)}
@@ -92,7 +92,7 @@ export function Heatmap({ data }: { data: { num: number; count: number }[] }) {
           <WaveBall n={activeNum} />
           <div className="heat-inspector-text">
             <b>{activeCount} 次</b>
-            <span>第 {activeRank}/49 名 · {waveLabel(waveColor(activeNum))}波 · {activeDiffPct >= 0 ? '+' : ''}{activeDiffPct.toFixed(1)}% 較平均</span>
+            <span>第 {activeRank}/49 名 · {waveLabel(waveColor(activeNum))} · {activeDiffPct >= 0 ? '+' : ''}{activeDiffPct.toFixed(1)}% 較平均</span>
           </div>
         </div>
         <div className="heat-filters" role="group" aria-label="篩選號碼">
