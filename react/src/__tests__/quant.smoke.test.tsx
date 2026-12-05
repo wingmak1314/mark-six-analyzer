@@ -28,9 +28,9 @@ const bodyText = () => document.body.textContent || '';
 describe('核心量化工具煙霧測試', () => {
   it('計算 → 縮水輪 渲染冇 NaN', async () => {
     render(<App />);
-    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
-    fireEvent.click(screen.getByText('🧮 計算'));
-    fireEvent.click(screen.getByText('🌀 縮水輪'));
+    await screen.findByText('總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('計算'));
+    fireEvent.click(screen.getByText('縮水輪'));
     await screen.findByText(/覆蓋設計/, {}, { timeout: 8000 });
     const b = bodyText();
     expect(b).toContain('縮水輪');
@@ -40,9 +40,9 @@ describe('核心量化工具煙霧測試', () => {
 
   it('統計 → 派彩與 EV 渲染', async () => {
     render(<App />);
-    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
-    fireEvent.click(screen.getByText('📈 統計'));
-    fireEvent.click(screen.getByText('💰 派彩與 EV'));
+    await screen.findByText('總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('統計'));
+    fireEvent.click(screen.getByText('派彩與 EV'));
     await screen.findByText(/彩池幾大先值得買/, {}, { timeout: 8000 });
     expect(bodyText()).toContain('臨界彩池');
     expect(bodyText()).not.toContain('NaN');
@@ -51,8 +51,8 @@ describe('核心量化工具煙霧測試', () => {
 
   it('核對: 獎級機率表渲染', async () => {
     render(<App />);
-    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
-    fireEvent.click(screen.getByText('🧾 核對'));
+    await screen.findByText('總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('核對'));
     await screen.findByText(/自動核對/, {}, { timeout: 8000 });
     expect(bodyText()).toContain('單注機率');
     expect(bodyText()).toContain('總中獎機率');

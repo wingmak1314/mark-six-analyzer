@@ -41,7 +41,7 @@ const assertClean = () => {
 
 async function openTab(mainTab: string, subTab: string | null, expectTitle: RegExp) {
   render(<App />);
-  await screen.findByText('📊 總覽', {}, { timeout: 8000 });
+  await screen.findByText('總覽', {}, { timeout: 8000 });
   fireEvent.click(screen.getAllByText(mainTab)[0]);
   if (subTab) fireEvent.click(screen.getAllByText(subTab)[0]);
   await screen.findByText(expectTitle, {}, { timeout: 10000 });
@@ -57,41 +57,41 @@ describe('全站渲染檢查 (精簡 6 分頁)', () => {
   }, 20000);
 
   it('開獎記錄', async () => {
-    await openTab('📅 開獎', null, /歷史開獎記錄/);
+    await openTab('開獎', null, /歷史開獎記錄/);
     assertClean();
   }, 20000);
 
   it('統計 → 頻率冷熱', async () => {
-    await openTab('📈 統計', '🔥 頻率冷熱', /主號碼頻率/);
+    await openTab('統計', '頻率冷熱', /主號碼頻率/);
     assertClean();
   }, 20000);
 
   it('統計 → 波色走勢', async () => {
-    await openTab('📈 統計', '🎨 波色走勢', /紅・藍・綠波色分析/);
+    await openTab('統計', '波色走勢', /紅・藍・綠波色分析/);
     assertClean();
     expect(bodyText()).toContain('號碼走勢圖');
   }, 20000);
 
   it('統計 → 派彩與 EV', async () => {
-    await openTab('📈 統計', '💰 派彩與 EV', /彩池幾大先值得買/);
+    await openTab('統計', '派彩與 EV', /彩池幾大先值得買/);
     assertClean();
     expect(bodyText()).toContain('臨界彩池');
   }, 20000);
 
   it('統計 → 金多寶', async () => {
-    await openTab('📈 統計', '🏆 金多寶', /金多寶歷史/);
+    await openTab('統計', '金多寶', /金多寶歷史/);
     assertClean();
   }, 20000);
 
   it('選號 → AI 推薦', async () => {
-    await openTab('🎯 選號', '🎯 AI 推薦', /AI 大數據推薦/);
+    await openTab('選號', 'AI 推薦', /AI 大數據推薦/);
     assertClean();
     expect(bodyText()).toContain('排除過去');
     expect(document.querySelectorAll('.predict-hero .wave-ball:not(.wave-special)').length).toBe(6);
   }, 20000);
 
   it('選號 → 條件選號 (10組唔重複)', async () => {
-    await openTab('🎯 選號', '🎲 條件選號', /智能隨機選號器/);
+    await openTab('選號', '條件選號', /智能隨機選號器/);
     fireEvent.click(screen.getByText('🎯 生成號碼'));
     await new Promise(r => setTimeout(r, 300));
     const rows = [...document.querySelectorAll('.gen-set')];
@@ -101,18 +101,18 @@ describe('全站渲染檢查 (精簡 6 分頁)', () => {
   }, 20000);
 
   it('計算 → 複式 / 膽拖比較 / 縮水輪', async () => {
-    await openTab('🧮 計算', null, /複式注數計算器/);
+    await openTab('計算', null, /複式注數計算器/);
     assertClean();
-    fireEvent.click(screen.getByText('🎯 膽拖比較'));
+    fireEvent.click(screen.getByText('膽拖比較'));
     await screen.findByText(/自由 3\/4\/5 膽/, {}, { timeout: 8000 });
     assertClean();
-    fireEvent.click(screen.getByText('🌀 縮水輪'));
+    fireEvent.click(screen.getByText('縮水輪'));
     await screen.findByText(/注數大減/, {}, { timeout: 8000 });
     assertClean();
   }, 20000);
 
   it('核對 (官方 6 字 + 獎級機率)', async () => {
-    await openTab('🧾 核對', null, /自動核對/);
+    await openTab('核對', null, /自動核對/);
     assertClean();
     expect(bodyText()).toContain('單注機率');
     expect(bodyText()).toContain('總中獎機率');

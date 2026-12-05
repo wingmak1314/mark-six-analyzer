@@ -19,8 +19,8 @@ beforeAll(() => {
 describe('AI 推薦 7字主打一致性', () => {
   it('hero 顯示嘅 6 主號 = reasons 頭6個 (同一集合)', async () => {
     render(<App />);
-    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
-    fireEvent.click(screen.getByText('🎯 選號'));
+    await screen.findByText('總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('選號'));
     await screen.findByText(/AI 大數據推薦/, {}, { timeout: 8000 });
 
     // hero 7字主打波

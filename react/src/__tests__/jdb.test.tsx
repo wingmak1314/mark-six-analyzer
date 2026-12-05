@@ -21,8 +21,8 @@ afterEach(() => cleanup());
 
 async function openJdb() {
   render(<App />);
-  fireEvent.click(await screen.findByText('📈 統計', {}, { timeout: 10000 }));
-  fireEvent.click(await screen.findByText('🏆 金多寶', {}, { timeout: 10000 }));
+  fireEvent.click(await screen.findByText('統計', {}, { timeout: 10000 }));
+  fireEvent.click(await screen.findByText('金多寶', {}, { timeout: 10000 }));
 }
 
 describe('金多寶分頁', () => {

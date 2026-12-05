@@ -1,6 +1,6 @@
 // 波色分析 — 官方 mapping 完整性 + 統計正確性 + 頁面渲染
-import { describe, it, expect, beforeAll } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, beforeAll, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import App from '../App';
@@ -15,6 +15,7 @@ beforeAll(() => {
     json: async () => history,
   })) as unknown as typeof fetch;
 });
+afterEach(() => cleanup());
 
 const bodyText = () => document.body.textContent || '';
 
@@ -66,9 +67,9 @@ describe('波色 mapping (官方 HKJC 49 球)', () => {
 describe('波色分析 tab', () => {
   it('頁面渲染 + 官方標題 + 統計數字', async () => {
     render(<App />);
-    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
-    fireEvent.click(screen.getByText('📈 統計'));
-    fireEvent.click(screen.getByText('🎨 波色走勢'));
+    await screen.findByText('總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('統計'));
+    fireEvent.click(screen.getByText('波色走勢'));
     await screen.findByText(/紅・藍・綠波色分析/, {}, { timeout: 8000 });
     // 3 個顏色統計卡
     expect(screen.getByText('紅波')).toBeTruthy();
@@ -84,9 +85,9 @@ describe('波色分析 tab', () => {
 
   it('逐期表顯示真實期號 + 每期比例', async () => {
     render(<App />);
-    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
-    fireEvent.click(screen.getByText('📈 統計'));
-    fireEvent.click(screen.getByText('🎨 波色走勢'));
+    await screen.findByText('總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('統計'));
+    fireEvent.click(screen.getByText('波色走勢'));
     await screen.findByText(/紅・藍・綠波色分析/, {}, { timeout: 8000 });
     // 最新一期 26/089 出現
     expect(bodyText()).toContain('26/089');
@@ -96,9 +97,9 @@ describe('波色分析 tab', () => {
 
   it('波色球渲染 (wave-ball class + 特別號黃邊)', async () => {
     render(<App />);
-    await screen.findByText('📊 總覽', {}, { timeout: 8000 });
-    fireEvent.click(screen.getByText('📈 統計'));
-    fireEvent.click(screen.getByText('🎨 波色走勢'));
+    await screen.findByText('總覽', {}, { timeout: 8000 });
+    fireEvent.click(screen.getByText('統計'));
+    fireEvent.click(screen.getByText('波色走勢'));
     await screen.findByText(/紅・藍・綠波色分析/, {}, { timeout: 8000 });
     const balls = document.querySelectorAll('.wave-ball');
     expect(balls.length).toBeGreaterThan(100);
