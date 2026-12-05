@@ -1,11 +1,11 @@
 {
-  "name": "六合彩大數據分析",
-  "short_name": "六合彩分析",
-  "description": "六合彩大數據統計、AI推薦、智能選號",
+  "name": "六合彩回測研究室",
+  "short_name": "六合彩回測",
+  "description": "可重現的香港六合彩回測研究室 — 精確超幾何基準、公平開獎模擬、手動自選即時核對、25年開獎統計與派彩 EV 分析",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f5f5f7",
-  "theme_color": "#f5f5f7",
+  "background_color": "#f4f5f7",
+  "theme_color": "#047857",
   "icons": [
     { "src": "pwa-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "pwa-512.png", "sizes": "512x512", "type": "image/png" }
