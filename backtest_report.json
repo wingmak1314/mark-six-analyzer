@@ -1,0 +1,5166 @@
+{
+  "specVersion": "1.0.0",
+  "generatedAt": "2026-12-05T22:24:48.472Z",
+  "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+  "seed": 20261206,
+  "simulations": 500,
+  "dataset": {
+    "totalRaw": 3457,
+    "totalValid": 3457,
+    "malformedCount": 0,
+    "firstDraw": "02/001",
+    "firstDate": "03/01/2002",
+    "lastDraw": "26/128",
+    "lastDate": "05/12/2026",
+    "splits": {
+      "mode": "calendar_locked",
+      "dev": {
+        "startIdx": 0,
+        "endIdx": 2645,
+        "count": 2645,
+        "startDraw": "02/001",
+        "endDraw": "19/144",
+        "startDate": "03/01/2002",
+        "endDate": "31/12/2019"
+      },
+      "val": {
+        "startIdx": 2645,
+        "endIdx": 3055,
+        "count": 410,
+        "startDraw": "20/001",
+        "endDraw": "23/146",
+        "startDate": "02/01/2020",
+        "endDate": "30/12/2023"
+      },
+      "test": {
+        "startIdx": 3055,
+        "endIdx": 3457,
+        "count": 402,
+        "startDraw": "24/001",
+        "endDraw": "26/128",
+        "startDate": "03/01/2024",
+        "endDate": "05/12/2026"
+      }
+    }
+  },
+  "primary": {
+    "k": 7,
+    "role": "primary",
+    "theory": {
+      "k": 7,
+      "pmf": [
+        0.3751326533472694,
+        0.4258262551509545,
+        0.16808931124379783,
+        0.0287332155972304,
+        0.00215499116979228,
+        0.00006307291228660331,
+        5.005786689412961e-7
+      ],
+      "pmfSum": 1,
+      "mean": 0.8571428571428572,
+      "variance": 0.6581632653061225,
+      "std": 0.8112726208286105
+    },
+    "winner": {
+      "config": {
+        "key": "uniform_random",
+        "id": "uniform_random",
+        "label": "均勻隨機基準",
+        "params": {},
+        "rosterOrder": 0
+      },
+      "val": {
+        "draws": 410,
+        "meanMainHits": 0.9219512195121952,
+        "variance": 0.6980499731647684,
+        "std": 0.8354938498665135,
+        "diffVsTheory": 0.06480836236933796,
+        "totalExtraHits": 26.571428571428562,
+        "hitCounts": [
+          139,
+          185,
+          65,
+          21,
+          0,
+          0,
+          0
+        ],
+        "hitProportions": [
+          0.33902439024390246,
+          0.45121951219512196,
+          0.15853658536585366,
+          0.05121951219512195,
+          0,
+          0,
+          0
+        ],
+        "specialHits": 51,
+        "specialHitRate": 0.12439024390243902
+      },
+      "test": {
+        "draws": 402,
+        "meanMainHits": 0.7885572139303483,
+        "variance": 0.6559285864939641,
+        "std": 0.8098941822818362,
+        "diffVsTheory": -0.06858564321250893,
+        "totalExtraHits": -27.57142857142859,
+        "hitCounts": [
+          169,
+          162,
+          59,
+          11,
+          1,
+          0,
+          0
+        ],
+        "hitProportions": [
+          0.42039800995024873,
+          0.40298507462686567,
+          0.14676616915422885,
+          0.02736318407960199,
+          0.0024875621890547263,
+          0,
+          0
+        ],
+        "specialHits": 61,
+        "specialHitRate": 0.1517412935323383
+      },
+      "singleStrategyZ": -1.695037938155378,
+      "singleStrategyUpperP": 0.9549659160497337
+    },
+    "strategies": [
+      {
+        "config": {
+          "key": "uniform_random",
+          "id": "uniform_random",
+          "label": "均勻隨機基準",
+          "params": {},
+          "rosterOrder": 0
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.9219512195121952,
+          "variance": 0.6980499731647684,
+          "std": 0.8354938498665135,
+          "diffVsTheory": 0.06480836236933796,
+          "totalExtraHits": 26.571428571428562,
+          "hitCounts": [
+            139,
+            185,
+            65,
+            21,
+            0,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.33902439024390246,
+            0.45121951219512196,
+            0.15853658536585366,
+            0.05121951219512195,
+            0,
+            0,
+            0
+          ],
+          "specialHits": 51,
+          "specialHitRate": 0.12439024390243902
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.7885572139303483,
+          "variance": 0.6559285864939641,
+          "std": 0.8098941822818362,
+          "diffVsTheory": -0.06858564321250893,
+          "totalExtraHits": -27.57142857142859,
+          "hitCounts": [
+            169,
+            162,
+            59,
+            11,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.42039800995024873,
+            0.40298507462686567,
+            0.14676616915422885,
+            0.02736318407960199,
+            0.0024875621890547263,
+            0,
+            0
+          ],
+          "specialHits": 61,
+          "specialHitRate": 0.1517412935323383
+        },
+        "singleStrategyZ": -1.695037938155378,
+        "singleStrategyUpperP": 0.9549659160497337
+      },
+      {
+        "config": {
+          "key": "fixed_w30",
+          "id": "fixed_window_freq",
+          "label": "固定視窗頻率（近 30 期）",
+          "params": {
+            "window": 30
+          },
+          "window": 30,
+          "rosterOrder": 1
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.8878048780487805,
+          "variance": 0.720877810245095,
+          "std": 0.8490452345105619,
+          "diffVsTheory": 0.030662020905923293,
+          "totalExtraHits": 12.57142857142855,
+          "hitCounts": [
+            149,
+            179,
+            64,
+            15,
+            3,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.36341463414634145,
+            0.43658536585365854,
+            0.15609756097560976,
+            0.036585365853658534,
+            0.007317073170731708,
+            0,
+            0
+          ],
+          "specialHits": 57,
+          "specialHitRate": 0.13902439024390245
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.9303482587064676,
+          "variance": 0.7183285567176586,
+          "std": 0.8475426577569171,
+          "diffVsTheory": 0.07320540156361044,
+          "totalExtraHits": 29.428571428571395,
+          "hitCounts": [
+            139,
+            171,
+            74,
+            17,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.34577114427860695,
+            0.4253731343283582,
+            0.18407960199004975,
+            0.04228855721393035,
+            0.0024875621890547263,
+            0,
+            0
+          ],
+          "specialHits": 58,
+          "specialHitRate": 0.14427860696517414
+        },
+        "singleStrategyZ": 1.8092114780311257,
+        "singleStrategyUpperP": 0.03520902357275845
+      },
+      {
+        "config": {
+          "key": "fixed_w60",
+          "id": "fixed_window_freq",
+          "label": "固定視窗頻率（近 60 期）",
+          "params": {
+            "window": 60
+          },
+          "window": 60,
+          "rosterOrder": 2
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.8682926829268293,
+          "variance": 0.6280875424891168,
+          "std": 0.7925197426494288,
+          "diffVsTheory": 0.011149825783972056,
+          "totalExtraHits": 4.571428571428543,
+          "hitCounts": [
+            148,
+            179,
+            72,
+            11,
+            0,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.36097560975609755,
+            0.43658536585365854,
+            0.17560975609756097,
+            0.026829268292682926,
+            0,
+            0,
+            0
+          ],
+          "specialHits": 59,
+          "specialHitRate": 0.14390243902439023
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.9303482587064676,
+          "variance": 0.6834158385131698,
+          "std": 0.8266896869522262,
+          "diffVsTheory": 0.07320540156361044,
+          "totalExtraHits": 29.428571428571395,
+          "hitCounts": [
+            135,
+            176,
+            76,
+            14,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.3358208955223881,
+            0.43781094527363185,
+            0.1890547263681592,
+            0.03482587064676617,
+            0.0024875621890547263,
+            0,
+            0
+          ],
+          "specialHits": 54,
+          "specialHitRate": 0.13432835820895522
+        },
+        "singleStrategyZ": 1.8092114780311257,
+        "singleStrategyUpperP": 0.03520902357275845
+      },
+      {
+        "config": {
+          "key": "fixed_w120",
+          "id": "fixed_window_freq",
+          "label": "固定視窗頻率（近 120 期）",
+          "params": {
+            "window": 120
+          },
+          "window": 120,
+          "rosterOrder": 3
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.9146341463414634,
+          "variance": 0.6357266384399785,
+          "std": 0.7973246756748336,
+          "diffVsTheory": 0.057491289198606244,
+          "totalExtraHits": 23.57142857142856,
+          "hitCounts": [
+            132,
+            197,
+            66,
+            14,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.32195121951219513,
+            0.48048780487804876,
+            0.16097560975609757,
+            0.03414634146341464,
+            0.0024390243902439024,
+            0,
+            0
+          ],
+          "specialHits": 55,
+          "specialHitRate": 0.13414634146341464
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.8109452736318408,
+          "variance": 0.667411074304289,
+          "std": 0.8169523084637738,
+          "diffVsTheory": -0.04619758351101644,
+          "totalExtraHits": -18.57142857142861,
+          "hitCounts": [
+            165,
+            162,
+            61,
+            14,
+            0,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.41044776119402987,
+            0.40298507462686567,
+            0.1517412935323383,
+            0.03482587064676617,
+            0,
+            0,
+            0
+          ],
+          "specialHits": 52,
+          "specialHitRate": 0.12935323383084577
+        },
+        "singleStrategyZ": -1.1417353987575098,
+        "singleStrategyUpperP": 0.8732179341286873
+      },
+      {
+        "config": {
+          "key": "fixed_w250",
+          "id": "fixed_window_freq",
+          "label": "固定視窗頻率（近 250 期）",
+          "params": {
+            "window": 250
+          },
+          "window": 250,
+          "rosterOrder": 4
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.8658536585365854,
+          "variance": 0.6592223746198342,
+          "std": 0.8119251040704643,
+          "diffVsTheory": 0.008710801393728151,
+          "totalExtraHits": 3.571428571428542,
+          "hitCounts": [
+            148,
+            186,
+            60,
+            15,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.36097560975609755,
+            0.45365853658536587,
+            0.14634146341463414,
+            0.036585365853658534,
+            0.0024390243902439024,
+            0,
+            0
+          ],
+          "specialHits": 54,
+          "specialHitRate": 0.13170731707317074
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.8781094527363185,
+          "variance": 0.6160283371174055,
+          "std": 0.784874727021711,
+          "diffVsTheory": 0.020966595593461257,
+          "totalExtraHits": 8.428571428571425,
+          "hitCounts": [
+            141,
+            179,
+            72,
+            10,
+            0,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.35074626865671643,
+            0.44527363184079605,
+            0.1791044776119403,
+            0.024875621890547265,
+            0,
+            0,
+            0
+          ],
+          "specialHits": 50,
+          "specialHitRate": 0.12437810945273632
+        },
+        "singleStrategyZ": 0.5181722194360995,
+        "singleStrategyUpperP": 0.30216904674450823
+      },
+      {
+        "config": {
+          "key": "decay_h30",
+          "id": "recency_decay",
+          "label": "近期衰減加權（半衰期 30 期）",
+          "params": {
+            "halfLife": 30
+          },
+          "halfLife": 30,
+          "rosterOrder": 5
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.8731707317073171,
+          "variance": 0.6342417556204901,
+          "std": 0.7963929655769758,
+          "diffVsTheory": 0.016027874564459865,
+          "totalExtraHits": 6.5714285714285445,
+          "hitCounts": [
+            143,
+            190,
+            65,
+            10,
+            2,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.348780487804878,
+            0.4634146341463415,
+            0.15853658536585366,
+            0.024390243902439025,
+            0.004878048780487805,
+            0,
+            0
+          ],
+          "specialHits": 62,
+          "specialHitRate": 0.15121951219512195
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.9154228855721394,
+          "variance": 0.6561705189761913,
+          "std": 0.8100435290626,
+          "diffVsTheory": 0.05828002842928215,
+          "totalExtraHits": 23.428571428571423,
+          "hitCounts": [
+            138,
+            171,
+            83,
+            9,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.34328358208955223,
+            0.4253731343283582,
+            0.2064676616915423,
+            0.022388059701492536,
+            0.0024875621890547263,
+            0,
+            0
+          ],
+          "specialHits": 58,
+          "specialHitRate": 0.14427860696517414
+        },
+        "singleStrategyZ": 1.440343118432548,
+        "singleStrategyUpperP": 0.07488521959463708
+      },
+      {
+        "config": {
+          "key": "decay_h60",
+          "id": "recency_decay",
+          "label": "近期衰減加權（半衰期 60 期）",
+          "params": {
+            "halfLife": 60
+          },
+          "halfLife": 60,
+          "rosterOrder": 6
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.8682926829268293,
+          "variance": 0.652537420239728,
+          "std": 0.807797883285001,
+          "diffVsTheory": 0.011149825783972056,
+          "totalExtraHits": 4.571428571428543,
+          "hitCounts": [
+            145,
+            192,
+            56,
+            16,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.35365853658536583,
+            0.4682926829268293,
+            0.13658536585365855,
+            0.03902439024390244,
+            0.0024390243902439024,
+            0,
+            0
+          ],
+          "specialHits": 61,
+          "specialHitRate": 0.14878048780487804
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.8582089552238806,
+          "variance": 0.6506681058547661,
+          "std": 0.8066400100756013,
+          "diffVsTheory": 0.0010660980810234255,
+          "totalExtraHits": 0.42857142857141706,
+          "hitCounts": [
+            153,
+            163,
+            76,
+            10,
+            0,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.3805970149253731,
+            0.4054726368159204,
+            0.1890547263681592,
+            0.024875621890547265,
+            0,
+            0,
+            0
+          ],
+          "specialHits": 49,
+          "specialHitRate": 0.12189054726368159
+        },
+        "singleStrategyZ": 0.026347739971326393,
+        "singleStrategyUpperP": 0.4894899395244998
+      },
+      {
+        "config": {
+          "key": "decay_h120",
+          "id": "recency_decay",
+          "label": "近期衰減加權（半衰期 120 期）",
+          "params": {
+            "halfLife": 120
+          },
+          "halfLife": 120,
+          "rosterOrder": 7
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 0.8512195121951219,
+          "variance": 0.6306219810364363,
+          "std": 0.7941171078855034,
+          "diffVsTheory": -0.005923344947735276,
+          "totalExtraHits": -2.4285714285714635,
+          "hitCounts": [
+            147,
+            193,
+            55,
+            14,
+            1,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.35853658536585364,
+            0.47073170731707314,
+            0.13414634146341464,
+            0.03414634146341464,
+            0.0024390243902439024,
+            0,
+            0
+          ],
+          "specialHits": 60,
+          "specialHitRate": 0.14634146341463414
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 0.917910447761194,
+          "variance": 0.62416719395541,
+          "std": 0.790042526675248,
+          "diffVsTheory": 0.06076759061833681,
+          "totalExtraHits": 24.4285714285714,
+          "hitCounts": [
+            131,
+            185,
+            74,
+            12,
+            0,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.32587064676616917,
+            0.4601990049751244,
+            0.18407960199004975,
+            0.029850746268656716,
+            0,
+            0,
+            0
+          ],
+          "specialHits": 52,
+          "specialHitRate": 0.12935323383084577
+        },
+        "singleStrategyZ": 1.5018211783656428,
+        "singleStrategyUpperP": 0.06657167782615703
+      }
+    ],
+    "nullSimulation": {
+      "simulations": 500,
+      "seed": 20261206,
+      "mean": 0.8583781094527363,
+      "std": 0.04386845159851911,
+      "min": 0.7238805970149254,
+      "p05": 0.7907960199004975,
+      "p50": 0.8582089552238806,
+      "p90": 0.9154228855721394,
+      "p95": 0.9303482587064676,
+      "p99": 0.9577114427860697,
+      "max": 0.9900497512437811,
+      "realValue": 0.7885572139303483,
+      "empiricalPValue": 0.9500998003992016,
+      "percentileRank": 5,
+      "histogramBins": [
+        {
+          "from": 0.7185572139303482,
+          "to": 0.7311397557666214,
+          "mid": 0.7248484848484849,
+          "count": 1,
+          "proportion": 0.002
+        },
+        {
+          "from": 0.7311397557666214,
+          "to": 0.7437222976028945,
+          "mid": 0.737431026684758,
+          "count": 1,
+          "proportion": 0.002
+        },
+        {
+          "from": 0.7437222976028945,
+          "to": 0.7563048394391678,
+          "mid": 0.7500135685210312,
+          "count": 2,
+          "proportion": 0.004
+        },
+        {
+          "from": 0.7563048394391678,
+          "to": 0.768887381275441,
+          "mid": 0.7625961103573043,
+          "count": 5,
+          "proportion": 0.01
+        },
+        {
+          "from": 0.768887381275441,
+          "to": 0.7814699231117141,
+          "mid": 0.7751786521935775,
+          "count": 14,
+          "proportion": 0.028
+        },
+        {
+          "from": 0.7814699231117141,
+          "to": 0.7940524649479873,
+          "mid": 0.7877611940298508,
+          "count": 13,
+          "proportion": 0.026
+        },
+        {
+          "from": 0.7940524649479873,
+          "to": 0.8066350067842605,
+          "mid": 0.800343735866124,
+          "count": 16,
+          "proportion": 0.032
+        },
+        {
+          "from": 0.8066350067842605,
+          "to": 0.8192175486205338,
+          "mid": 0.8129262777023971,
+          "count": 49,
+          "proportion": 0.098
+        },
+        {
+          "from": 0.8192175486205338,
+          "to": 0.8318000904568069,
+          "mid": 0.8255088195386703,
+          "count": 43,
+          "proportion": 0.086
+        },
+        {
+          "from": 0.8318000904568069,
+          "to": 0.8443826322930801,
+          "mid": 0.8380913613749434,
+          "count": 53,
+          "proportion": 0.106
+        },
+        {
+          "from": 0.8443826322930801,
+          "to": 0.8569651741293532,
+          "mid": 0.8506739032112167,
+          "count": 51,
+          "proportion": 0.102
+        },
+        {
+          "from": 0.8569651741293532,
+          "to": 0.8695477159656264,
+          "mid": 0.8632564450474899,
+          "count": 57,
+          "proportion": 0.114
+        },
+        {
+          "from": 0.8695477159656264,
+          "to": 0.8821302578018997,
+          "mid": 0.875838986883763,
+          "count": 41,
+          "proportion": 0.082
+        },
+        {
+          "from": 0.8821302578018997,
+          "to": 0.8947127996381727,
+          "mid": 0.8884215287200362,
+          "count": 44,
+          "proportion": 0.088
+        },
+        {
+          "from": 0.8947127996381727,
+          "to": 0.907295341474446,
+          "mid": 0.9010040705563094,
+          "count": 39,
+          "proportion": 0.078
+        },
+        {
+          "from": 0.907295341474446,
+          "to": 0.9198778833107192,
+          "mid": 0.9135866123925827,
+          "count": 29,
+          "proportion": 0.058
+        },
+        {
+          "from": 0.9198778833107192,
+          "to": 0.9324604251469923,
+          "mid": 0.9261691542288557,
+          "count": 18,
+          "proportion": 0.036
+        },
+        {
+          "from": 0.9324604251469923,
+          "to": 0.9450429669832656,
+          "mid": 0.938751696065129,
+          "count": 11,
+          "proportion": 0.022
+        },
+        {
+          "from": 0.9450429669832656,
+          "to": 0.9576255088195387,
+          "mid": 0.9513342379014021,
+          "count": 7,
+          "proportion": 0.014
+        },
+        {
+          "from": 0.9576255088195387,
+          "to": 0.970208050655812,
+          "mid": 0.9639167797376753,
+          "count": 4,
+          "proportion": 0.008
+        },
+        {
+          "from": 0.970208050655812,
+          "to": 0.9827905924920851,
+          "mid": 0.9764993215739486,
+          "count": 1,
+          "proportion": 0.002
+        },
+        {
+          "from": 0.9827905924920851,
+          "to": 0.9953731343283583,
+          "mid": 0.9890818634102216,
+          "count": 1,
+          "proportion": 0.002
+        }
+      ],
+      "strategyWinCounts": {
+        "uniform_random": 119,
+        "fixed_w30": 86,
+        "fixed_w60": 40,
+        "fixed_w120": 60,
+        "fixed_w250": 74,
+        "decay_h30": 58,
+        "decay_h60": 24,
+        "decay_h120": 39
+      }
+    },
+    "conclusion": {
+      "verdictCode": "no_evidence",
+      "headline": "呢段測試未見優於隨機嘅證據",
+      "detail": "以 k=7 候選評估 402 期鎖定測試期，驗證勝出策略「均勻隨機基準」平均每期命中 0.789 粒主號（較公平基準 0.857 差 -0.069 粒／期，合共約 -27.6 粒命中）。喺 500 次公平開獎全流程模擬入面，經驗 p 值為 0.950（≥ 0.05），屬於公平抽樣加上策略揀選嘅正常波動範圍。"
+    },
+    "auditSamples": [
+      {
+        "candidate": {
+          "targetDraw": "26/128",
+          "targetDate": "05/12/2026",
+          "cutoffDraw": "26/127",
+          "cutoffDate": "03/12/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            6,
+            8,
+            9,
+            26,
+            31,
+            34,
+            47
+          ],
+          "rankedOrder": [
+            6,
+            9,
+            34,
+            8,
+            26,
+            31,
+            47
+          ],
+          "shrunkRates": {
+            "6": 0.12297,
+            "8": 0.11897,
+            "9": 0.13095,
+            "26": 0.11869,
+            "31": 0.1224,
+            "34": 0.12725,
+            "47": 0.11698
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/128",
+          "targetDate": "05/12/2026",
+          "actualMain": [
+            15,
+            23,
+            25,
+            28,
+            39,
+            40
+          ],
+          "actualSpecial": 29,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/127",
+          "targetDate": "03/12/2026",
+          "cutoffDraw": "26/126",
+          "cutoffDate": "01/12/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            5,
+            9,
+            16,
+            17,
+            20,
+            42,
+            48
+          ],
+          "rankedOrder": [
+            16,
+            5,
+            48,
+            42,
+            17,
+            9,
+            20
+          ],
+          "shrunkRates": {
+            "5": 0.11444,
+            "9": 0.13099,
+            "16": 0.12386,
+            "17": 0.12072,
+            "20": 0.12443,
+            "42": 0.11872,
+            "48": 0.11758
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/127",
+          "targetDate": "03/12/2026",
+          "actualMain": [
+            1,
+            2,
+            3,
+            6,
+            10,
+            17
+          ],
+          "actualSpecial": 46,
+          "mainHits": 1,
+          "matchedMain": [
+            17
+          ],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/126",
+          "targetDate": "01/12/2026",
+          "cutoffDraw": "26/125",
+          "cutoffDate": "28/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            10,
+            17,
+            27,
+            32,
+            37,
+            45,
+            48
+          ],
+          "rankedOrder": [
+            10,
+            27,
+            45,
+            32,
+            17,
+            37,
+            48
+          ],
+          "shrunkRates": {
+            "10": 0.12218,
+            "17": 0.12075,
+            "27": 0.1159,
+            "32": 0.12846,
+            "37": 0.11876,
+            "45": 0.12275,
+            "48": 0.11761
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/126",
+          "targetDate": "01/12/2026",
+          "actualMain": [
+            9,
+            25,
+            33,
+            38,
+            42,
+            49
+          ],
+          "actualSpecial": 11,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/125",
+          "targetDate": "28/11/2026",
+          "cutoffDraw": "26/124",
+          "cutoffDate": "24/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            6,
+            8,
+            13,
+            31,
+            38,
+            45,
+            49
+          ],
+          "rankedOrder": [
+            13,
+            8,
+            45,
+            38,
+            49,
+            6,
+            31
+          ],
+          "shrunkRates": {
+            "6": 0.12279,
+            "8": 0.11908,
+            "13": 0.12479,
+            "31": 0.1225,
+            "38": 0.1185,
+            "45": 0.12279,
+            "49": 0.13249
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/125",
+          "targetDate": "28/11/2026",
+          "actualMain": [
+            17,
+            18,
+            22,
+            23,
+            35,
+            40
+          ],
+          "actualSpecial": 13,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": true
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/124",
+          "targetDate": "24/11/2026",
+          "cutoffDraw": "26/123",
+          "cutoffDate": "19/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            3,
+            11,
+            17,
+            19,
+            21,
+            45,
+            48
+          ],
+          "rankedOrder": [
+            11,
+            48,
+            17,
+            19,
+            45,
+            3,
+            21
+          ],
+          "shrunkRates": {
+            "3": 0.11911,
+            "11": 0.12511,
+            "17": 0.12054,
+            "19": 0.11169,
+            "21": 0.12825,
+            "45": 0.12282,
+            "48": 0.11768
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/124",
+          "targetDate": "24/11/2026",
+          "actualMain": [
+            1,
+            20,
+            26,
+            28,
+            35,
+            41
+          ],
+          "actualSpecial": 36,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/123",
+          "targetDate": "19/11/2026",
+          "cutoffDraw": "26/122",
+          "cutoffDate": "17/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            5,
+            13,
+            21,
+            26,
+            29,
+            31,
+            38
+          ],
+          "rankedOrder": [
+            13,
+            29,
+            21,
+            26,
+            5,
+            38,
+            31
+          ],
+          "shrunkRates": {
+            "5": 0.11457,
+            "13": 0.12486,
+            "21": 0.12828,
+            "26": 0.11857,
+            "29": 0.12286,
+            "31": 0.12257,
+            "38": 0.11857
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/123",
+          "targetDate": "19/11/2026",
+          "actualMain": [
+            12,
+            18,
+            32,
+            45,
+            47,
+            49
+          ],
+          "actualSpecial": 41,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/122",
+          "targetDate": "17/11/2026",
+          "cutoffDraw": "26/121",
+          "cutoffDate": "15/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            5,
+            24,
+            26,
+            28,
+            33,
+            34,
+            39
+          ],
+          "rankedOrder": [
+            28,
+            33,
+            26,
+            5,
+            24,
+            39,
+            34
+          ],
+          "shrunkRates": {
+            "5": 0.11461,
+            "24": 0.12946,
+            "26": 0.11861,
+            "28": 0.13261,
+            "33": 0.12603,
+            "34": 0.12746,
+            "39": 0.11832
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/122",
+          "targetDate": "17/11/2026",
+          "actualMain": [
+            4,
+            7,
+            18,
+            30,
+            42,
+            45
+          ],
+          "actualSpecial": 36,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/121",
+          "targetDate": "15/11/2026",
+          "cutoffDraw": "26/120",
+          "cutoffDate": "12/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            6,
+            30,
+            31,
+            38,
+            42,
+            45,
+            46
+          ],
+          "rankedOrder": [
+            45,
+            46,
+            30,
+            6,
+            38,
+            31,
+            42
+          ],
+          "shrunkRates": {
+            "6": 0.12293,
+            "30": 0.13407,
+            "31": 0.12264,
+            "38": 0.11864,
+            "42": 0.11835,
+            "45": 0.12236,
+            "46": 0.11778
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/121",
+          "targetDate": "15/11/2026",
+          "actualMain": [
+            2,
+            8,
+            11,
+            35,
+            43,
+            47
+          ],
+          "actualSpecial": 48,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/120",
+          "targetDate": "12/11/2026",
+          "cutoffDraw": "26/119",
+          "cutoffDate": "10/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            8,
+            15,
+            24,
+            35,
+            40,
+            44,
+            49
+          ],
+          "rankedOrder": [
+            44,
+            15,
+            49,
+            40,
+            8,
+            35,
+            24
+          ],
+          "shrunkRates": {
+            "8": 0.11896,
+            "15": 0.11925,
+            "24": 0.12925,
+            "35": 0.12611,
+            "40": 0.11839,
+            "44": 0.12153,
+            "49": 0.1324
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/120",
+          "targetDate": "12/11/2026",
+          "actualMain": [
+            20,
+            24,
+            33,
+            37,
+            42,
+            46
+          ],
+          "actualSpecial": 13,
+          "mainHits": 1,
+          "matchedMain": [
+            24
+          ],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/119",
+          "targetDate": "10/11/2026",
+          "cutoffDraw": "26/118",
+          "cutoffDate": "07/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            4,
+            10,
+            14,
+            25,
+            29,
+            33,
+            36
+          ],
+          "rankedOrder": [
+            10,
+            33,
+            4,
+            29,
+            14,
+            36,
+            25
+          ],
+          "shrunkRates": {
+            "4": 0.12529,
+            "10": 0.12243,
+            "14": 0.12271,
+            "25": 0.11642,
+            "29": 0.123,
+            "33": 0.12586,
+            "36": 0.11928
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/119",
+          "targetDate": "10/11/2026",
+          "actualMain": [
+            3,
+            11,
+            13,
+            15,
+            17,
+            24
+          ],
+          "actualSpecial": 19,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/118",
+          "targetDate": "07/11/2026",
+          "cutoffDraw": "26/117",
+          "cutoffDate": "05/11/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            4,
+            6,
+            16,
+            21,
+            24,
+            39,
+            48
+          ],
+          "rankedOrder": [
+            48,
+            39,
+            24,
+            6,
+            16,
+            4,
+            21
+          ],
+          "shrunkRates": {
+            "4": 0.12532,
+            "6": 0.12303,
+            "16": 0.12418,
+            "21": 0.12818,
+            "24": 0.12904,
+            "39": 0.11846,
+            "48": 0.11788
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/118",
+          "targetDate": "07/11/2026",
+          "actualMain": [
+            11,
+            14,
+            17,
+            21,
+            22,
+            29
+          ],
+          "actualSpecial": 40,
+          "mainHits": 1,
+          "matchedMain": [
+            21
+          ],
+          "specialHit": false
+        }
+      },
+      {
+        "candidate": {
+          "targetDraw": "26/117",
+          "targetDate": "05/11/2026",
+          "cutoffDraw": "26/116",
+          "cutoffDate": "31/10/2026",
+          "strategyId": "uniform_random",
+          "strategyKey": "uniform_random",
+          "strategyLabel": "均勻隨機基準",
+          "strategyParams": {},
+          "k": 7,
+          "candidates": [
+            2,
+            4,
+            15,
+            17,
+            18,
+            24,
+            31
+          ],
+          "rankedOrder": [
+            15,
+            31,
+            17,
+            18,
+            4,
+            2,
+            24
+          ],
+          "shrunkRates": {
+            "2": 0.12393,
+            "4": 0.12536,
+            "15": 0.11906,
+            "17": 0.12021,
+            "18": 0.12679,
+            "24": 0.12908,
+            "31": 0.12278
+          },
+          "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+          "seed": 20261206
+        },
+        "score": {
+          "targetDraw": "26/117",
+          "targetDate": "05/11/2026",
+          "actualMain": [
+            11,
+            20,
+            28,
+            29,
+            42,
+            47
+          ],
+          "actualSpecial": 46,
+          "mainHits": 0,
+          "matchedMain": [],
+          "specialHit": false
+        }
+      }
+    ]
+  },
+  "exploratory": [
+    {
+      "k": 10,
+      "role": "exploratory",
+      "theory": {
+        "k": 10,
+        "pmf": [
+          0.23331421122817977,
+          0.4117309609909055,
+          0.2646841892084392,
+          0.07842494495064867,
+          0.011127863810565013,
+          0.0007028124511935798,
+          0.000015017360068238884
+        ],
+        "pmfSum": 1,
+        "mean": 1.2244897959183674,
+        "variance": 0.8730737192836315,
+        "std": 0.9343841390368479
+      },
+      "winner": {
+        "config": {
+          "key": "fixed_w120",
+          "id": "fixed_window_freq",
+          "label": "固定視窗頻率（近 120 期）",
+          "params": {
+            "window": 120
+          },
+          "window": 120,
+          "rosterOrder": 3
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 1.2707317073170732,
+          "variance": 0.8385055757648042,
+          "std": 0.9156995007996915,
+          "diffVsTheory": 0.046241911398705815,
+          "totalExtraHits": 18.959183673469383,
+          "hitCounts": [
+            81,
+            180,
+            113,
+            29,
+            7,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.1975609756097561,
+            0.43902439024390244,
+            0.275609756097561,
+            0.07073170731707316,
+            0.01707317073170732,
+            0,
+            0
+          ],
+          "specialHits": 82,
+          "specialHitRate": 0.2
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 1.2114427860696517,
+          "variance": 0.7756293346236399,
+          "std": 0.88069820859568,
+          "diffVsTheory": -0.013047009848715652,
+          "totalExtraHits": -5.244897959183692,
+          "hitCounts": [
+            86,
+            179,
+            105,
+            30,
+            2,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.21393034825870647,
+            0.44527363184079605,
+            0.26119402985074625,
+            0.07462686567164178,
+            0.004975124378109453,
+            0,
+            0
+          ],
+          "specialHits": 70,
+          "specialHitRate": 0.17412935323383086
+        },
+        "singleStrategyZ": -0.2799616593776151,
+        "singleStrategyUpperP": 0.6102464747310892
+      },
+      "strategies": [
+        {
+          "config": {
+            "key": "uniform_random",
+            "id": "uniform_random",
+            "label": "均勻隨機基準",
+            "params": {},
+            "rosterOrder": 0
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.2,
+            "variance": 0.8987775061124695,
+            "std": 0.9480387682539515,
+            "diffVsTheory": -0.02448979591836742,
+            "totalExtraHits": -10.040816326530642,
+            "hitCounts": [
+              104,
+              162,
+              106,
+              35,
+              2,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.25365853658536586,
+              0.3951219512195122,
+              0.25853658536585367,
+              0.08536585365853659,
+              0.004878048780487805,
+              0.0024390243902439024,
+              0
+            ],
+            "specialHits": 81,
+            "specialHitRate": 0.1975609756097561
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.2860696517412935,
+            "variance": 0.9229476061091054,
+            "std": 0.9607016217895676,
+            "diffVsTheory": 0.06157985582292613,
+            "totalExtraHits": 24.755102040816304,
+            "hitCounts": [
+              90,
+              156,
+              112,
+              39,
+              5,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.22388059701492538,
+              0.3880597014925373,
+              0.27860696517412936,
+              0.09701492537313433,
+              0.012437810945273632,
+              0,
+              0
+            ],
+            "specialHits": 78,
+            "specialHitRate": 0.19402985074626866
+          },
+          "singleStrategyZ": 1.3213754584632125,
+          "singleStrategyUpperP": 0.09318816866577978
+        },
+        {
+          "config": {
+            "key": "fixed_w30",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 30 期）",
+            "params": {
+              "window": 30
+            },
+            "window": 30,
+            "rosterOrder": 1
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.248780487804878,
+            "variance": 0.8963921521855805,
+            "std": 0.9467798858159063,
+            "diffVsTheory": 0.024290691886510674,
+            "totalExtraHits": 9.959183673469376,
+            "hitCounts": [
+              89,
+              178,
+              102,
+              35,
+              5,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.21707317073170732,
+              0.43414634146341463,
+              0.24878048780487805,
+              0.08536585365853659,
+              0.012195121951219513,
+              0.0024390243902439024,
+              0
+            ],
+            "specialHits": 91,
+            "specialHitRate": 0.22195121951219512
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.2835820895522387,
+            "variance": 0.9268619496036029,
+            "std": 0.9627366979624299,
+            "diffVsTheory": 0.05909229363387136,
+            "totalExtraHits": 23.755102040816286,
+            "hitCounts": [
+              86,
+              164,
+              114,
+              29,
+              8,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.21393034825870647,
+              0.4079601990049751,
+              0.2835820895522388,
+              0.07213930348258707,
+              0.01990049751243781,
+              0.0024875621890547263,
+              0
+            ],
+            "specialHits": 78,
+            "specialHitRate": 0.19402985074626866
+          },
+          "singleStrategyZ": 1.267997554535184,
+          "singleStrategyUpperP": 0.10239948072117658
+        },
+        {
+          "config": {
+            "key": "fixed_w60",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 60 期）",
+            "params": {
+              "window": 60
+            },
+            "window": 60,
+            "rosterOrder": 2
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.2365853658536585,
+            "variance": 0.7825213191007214,
+            "std": 0.8846023508338203,
+            "diffVsTheory": 0.01209556993529115,
+            "totalExtraHits": 4.959183673469372,
+            "hitCounts": [
+              85,
+              177,
+              118,
+              26,
+              4,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.2073170731707317,
+              0.4317073170731707,
+              0.28780487804878047,
+              0.06341463414634146,
+              0.00975609756097561,
+              0,
+              0
+            ],
+            "specialHits": 88,
+            "specialHitRate": 0.2146341463414634
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.2960199004975124,
+            "variance": 0.9121536953635812,
+            "std": 0.9550673773946952,
+            "diffVsTheory": 0.07153010457914499,
+            "totalExtraHits": 28.755102040816286,
+            "hitCounts": [
+              80,
+              172,
+              112,
+              28,
+              9,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.19900497512437812,
+              0.42786069651741293,
+              0.27860696517412936,
+              0.06965174129353234,
+              0.022388059701492536,
+              0.0024875621890547263,
+              0
+            ],
+            "specialHits": 79,
+            "specialHitRate": 0.19651741293532338
+          },
+          "singleStrategyZ": 1.534887074175322,
+          "singleStrategyUpperP": 0.06240580401812081
+        },
+        {
+          "config": {
+            "key": "fixed_w120",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 120 期）",
+            "params": {
+              "window": 120
+            },
+            "window": 120,
+            "rosterOrder": 3
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.2707317073170732,
+            "variance": 0.8385055757648042,
+            "std": 0.9156995007996915,
+            "diffVsTheory": 0.046241911398705815,
+            "totalExtraHits": 18.959183673469383,
+            "hitCounts": [
+              81,
+              180,
+              113,
+              29,
+              7,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.1975609756097561,
+              0.43902439024390244,
+              0.275609756097561,
+              0.07073170731707316,
+              0.01707317073170732,
+              0,
+              0
+            ],
+            "specialHits": 82,
+            "specialHitRate": 0.2
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.2114427860696517,
+            "variance": 0.7756293346236399,
+            "std": 0.88069820859568,
+            "diffVsTheory": -0.013047009848715652,
+            "totalExtraHits": -5.244897959183692,
+            "hitCounts": [
+              86,
+              179,
+              105,
+              30,
+              2,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.21393034825870647,
+              0.44527363184079605,
+              0.26119402985074625,
+              0.07462686567164178,
+              0.004975124378109453,
+              0,
+              0
+            ],
+            "specialHits": 70,
+            "specialHitRate": 0.17412935323383086
+          },
+          "singleStrategyZ": -0.2799616593776151,
+          "singleStrategyUpperP": 0.6102464747310892
+        },
+        {
+          "config": {
+            "key": "fixed_w250",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 250 期）",
+            "params": {
+              "window": 250
+            },
+            "window": 250,
+            "rosterOrder": 4
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.2682926829268293,
+            "variance": 0.8911682270856939,
+            "std": 0.9440170692766597,
+            "diffVsTheory": 0.04380288700846191,
+            "totalExtraHits": 17.959183673469383,
+            "hitCounts": [
+              87,
+              175,
+              104,
+              40,
+              3,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.2121951219512195,
+              0.4268292682926829,
+              0.25365853658536586,
+              0.0975609756097561,
+              0.007317073170731708,
+              0.0024390243902439024,
+              0
+            ],
+            "specialHits": 86,
+            "specialHitRate": 0.2097560975609756
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.2512437810945274,
+            "variance": 0.7771181498988847,
+            "std": 0.8815430505079629,
+            "diffVsTheory": 0.02675398517616001,
+            "totalExtraHits": 10.755102040816325,
+            "hitCounts": [
+              83,
+              170,
+              114,
+              35,
+              0,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.2064676616915423,
+              0.4228855721393035,
+              0.2835820895522388,
+              0.08706467661691543,
+              0,
+              0,
+              0
+            ],
+            "specialHits": 79,
+            "specialHitRate": 0.19651741293532338
+          },
+          "singleStrategyZ": 0.5740848034708272,
+          "singleStrategyUpperP": 0.2829551702922932
+        },
+        {
+          "config": {
+            "key": "decay_h30",
+            "id": "recency_decay",
+            "label": "近期衰減加權（半衰期 30 期）",
+            "params": {
+              "halfLife": 30
+            },
+            "halfLife": 30,
+            "rosterOrder": 5
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.2390243902439024,
+            "variance": 0.8473731289880138,
+            "std": 0.9205287225220155,
+            "diffVsTheory": 0.014534594325535055,
+            "totalExtraHits": 5.959183673469372,
+            "hitCounts": [
+              88,
+              176,
+              114,
+              24,
+              8,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.2146341463414634,
+              0.4292682926829268,
+              0.2780487804878049,
+              0.05853658536585366,
+              0.01951219512195122,
+              0,
+              0
+            ],
+            "specialHits": 88,
+            "specialHitRate": 0.2146341463414634
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.291044776119403,
+            "variance": 0.8502437935013212,
+            "std": 0.9220866518399022,
+            "diffVsTheory": 0.06655498020103567,
+            "totalExtraHits": 26.75510204081634,
+            "hitCounts": [
+              78,
+              176,
+              105,
+              39,
+              4,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.19402985074626866,
+              0.43781094527363185,
+              0.26119402985074625,
+              0.09701492537313433,
+              0.009950248756218905,
+              0,
+              0
+            ],
+            "specialHits": 70,
+            "specialHitRate": 0.17412935323383086
+          },
+          "singleStrategyZ": 1.4281312663192696,
+          "singleStrategyUpperP": 0.07662708828841287
+        },
+        {
+          "config": {
+            "key": "decay_h60",
+            "id": "recency_decay",
+            "label": "近期衰減加權（半衰期 60 期）",
+            "params": {
+              "halfLife": 60
+            },
+            "halfLife": 60,
+            "rosterOrder": 6
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.2195121951219512,
+            "variance": 0.8318921820025046,
+            "std": 0.9120812365148757,
+            "diffVsTheory": -0.004977600796416182,
+            "totalExtraHits": -2.0408163265306345,
+            "hitCounts": [
+              86,
+              187,
+              106,
+              25,
+              4,
+              2,
+              0
+            ],
+            "hitProportions": [
+              0.2097560975609756,
+              0.4560975609756098,
+              0.25853658536585367,
+              0.06097560975609756,
+              0.00975609756097561,
+              0.004878048780487805,
+              0
+            ],
+            "specialHits": 86,
+            "specialHitRate": 0.2097560975609756
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.291044776119403,
+            "variance": 0.7903934194364832,
+            "std": 0.8890407299086377,
+            "diffVsTheory": 0.06655498020103567,
+            "totalExtraHits": 26.75510204081634,
+            "hitCounts": [
+              76,
+              171,
+              120,
+              32,
+              3,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.1890547263681592,
+              0.4253731343283582,
+              0.29850746268656714,
+              0.07960199004975124,
+              0.007462686567164179,
+              0,
+              0
+            ],
+            "specialHits": 73,
+            "specialHitRate": 0.18159203980099503
+          },
+          "singleStrategyZ": 1.4281312663192696,
+          "singleStrategyUpperP": 0.07662708828841287
+        },
+        {
+          "config": {
+            "key": "decay_h120",
+            "id": "recency_decay",
+            "label": "近期衰減加權（半衰期 120 期）",
+            "params": {
+              "halfLife": 120
+            },
+            "halfLife": 120,
+            "rosterOrder": 7
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.226829268292683,
+            "variance": 0.7772735404615659,
+            "std": 0.8816311816522632,
+            "diffVsTheory": 0.002339472374315532,
+            "totalExtraHits": 0.9591836734693682,
+            "hitCounts": [
+              81,
+              192,
+              105,
+              27,
+              5,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.1975609756097561,
+              0.4682926829268293,
+              0.25609756097560976,
+              0.06585365853658537,
+              0.012195121951219513,
+              0,
+              0
+            ],
+            "specialHits": 81,
+            "specialHitRate": 0.1975609756097561
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.2164179104477613,
+            "variance": 0.7834704284065954,
+            "std": 0.8851386492559205,
+            "diffVsTheory": -0.00807188547060611,
+            "totalExtraHits": -3.2448979591836564,
+            "hitCounts": [
+              88,
+              174,
+              105,
+              35,
+              0,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.21890547263681592,
+              0.43283582089552236,
+              0.26119402985074625,
+              0.08706467661691543,
+              0,
+              0,
+              0
+            ],
+            "specialHits": 76,
+            "specialHitRate": 0.1890547263681592
+          },
+          "singleStrategyZ": -0.173205851521558,
+          "singleStrategyUpperP": 0.5687551847265359
+        }
+      ],
+      "nullSimulation": {
+        "simulations": 200,
+        "seed": 20261206,
+        "mean": 1.2238059701492534,
+        "std": 0.04817944480916441,
+        "min": 1.1019900497512438,
+        "p05": 1.1440298507462685,
+        "p50": 1.2263681592039801,
+        "p90": 1.2810945273631842,
+        "p95": 1.2985074626865671,
+        "p99": 1.3259701492537312,
+        "max": 1.3432835820895523,
+        "realValue": 1.2114427860696517,
+        "empiricalPValue": 0.6169154228855721,
+        "percentileRank": 38.5,
+        "histogramBins": [
+          {
+            "from": 1.0971641791044777,
+            "to": 1.1085707824513795,
+            "mid": 1.1028674807779286,
+            "count": 2,
+            "proportion": 0.01
+          },
+          {
+            "from": 1.1085707824513795,
+            "to": 1.1199773857982813,
+            "mid": 1.1142740841248304,
+            "count": 2,
+            "proportion": 0.01
+          },
+          {
+            "from": 1.1199773857982813,
+            "to": 1.1313839891451833,
+            "mid": 1.1256806874717324,
+            "count": 4,
+            "proportion": 0.02
+          },
+          {
+            "from": 1.1313839891451833,
+            "to": 1.1427905924920851,
+            "mid": 1.1370872908186342,
+            "count": 2,
+            "proportion": 0.01
+          },
+          {
+            "from": 1.1427905924920851,
+            "to": 1.154197195838987,
+            "mid": 1.148493894165536,
+            "count": 5,
+            "proportion": 0.025
+          },
+          {
+            "from": 1.154197195838987,
+            "to": 1.1656037991858887,
+            "mid": 1.1599004975124378,
+            "count": 9,
+            "proportion": 0.045
+          },
+          {
+            "from": 1.1656037991858887,
+            "to": 1.1770104025327908,
+            "mid": 1.1713071008593396,
+            "count": 15,
+            "proportion": 0.075
+          },
+          {
+            "from": 1.1770104025327908,
+            "to": 1.1884170058796926,
+            "mid": 1.1827137042062417,
+            "count": 7,
+            "proportion": 0.035
+          },
+          {
+            "from": 1.1884170058796926,
+            "to": 1.1998236092265944,
+            "mid": 1.1941203075531435,
+            "count": 18,
+            "proportion": 0.09
+          },
+          {
+            "from": 1.1998236092265944,
+            "to": 1.2112302125734962,
+            "mid": 1.2055269109000453,
+            "count": 13,
+            "proportion": 0.065
+          },
+          {
+            "from": 1.2112302125734962,
+            "to": 1.222636815920398,
+            "mid": 1.216933514246947,
+            "count": 15,
+            "proportion": 0.075
+          },
+          {
+            "from": 1.222636815920398,
+            "to": 1.2340434192673,
+            "mid": 1.228340117593849,
+            "count": 18,
+            "proportion": 0.09
+          },
+          {
+            "from": 1.2340434192673,
+            "to": 1.2454500226142018,
+            "mid": 1.239746720940751,
+            "count": 15,
+            "proportion": 0.075
+          },
+          {
+            "from": 1.2454500226142018,
+            "to": 1.2568566259611036,
+            "mid": 1.2511533242876527,
+            "count": 23,
+            "proportion": 0.115
+          },
+          {
+            "from": 1.2568566259611036,
+            "to": 1.2682632293080054,
+            "mid": 1.2625599276345545,
+            "count": 11,
+            "proportion": 0.055
+          },
+          {
+            "from": 1.2682632293080054,
+            "to": 1.2796698326549074,
+            "mid": 1.2739665309814563,
+            "count": 19,
+            "proportion": 0.095
+          },
+          {
+            "from": 1.2796698326549074,
+            "to": 1.2910764360018092,
+            "mid": 1.2853731343283583,
+            "count": 8,
+            "proportion": 0.04
+          },
+          {
+            "from": 1.2910764360018092,
+            "to": 1.302483039348711,
+            "mid": 1.2967797376752601,
+            "count": 7,
+            "proportion": 0.035
+          },
+          {
+            "from": 1.302483039348711,
+            "to": 1.3138896426956128,
+            "mid": 1.308186341022162,
+            "count": 3,
+            "proportion": 0.015
+          },
+          {
+            "from": 1.3138896426956128,
+            "to": 1.3252962460425146,
+            "mid": 1.3195929443690637,
+            "count": 1,
+            "proportion": 0.005
+          },
+          {
+            "from": 1.3252962460425146,
+            "to": 1.3367028493894166,
+            "mid": 1.3309995477159657,
+            "count": 2,
+            "proportion": 0.01
+          },
+          {
+            "from": 1.3367028493894166,
+            "to": 1.3481094527363184,
+            "mid": 1.3424061510628675,
+            "count": 1,
+            "proportion": 0.005
+          }
+        ],
+        "strategyWinCounts": {
+          "uniform_random": 45,
+          "fixed_w30": 29,
+          "fixed_w60": 26,
+          "fixed_w120": 21,
+          "fixed_w250": 33,
+          "decay_h30": 18,
+          "decay_h60": 11,
+          "decay_h120": 17
+        }
+      },
+      "conclusion": {
+        "verdictCode": "no_evidence",
+        "headline": "呢段測試未見優於隨機嘅證據",
+        "detail": "以 k=10 候選評估 402 期鎖定測試期，驗證勝出策略「固定視窗頻率（近 120 期）」平均每期命中 1.211 粒主號（較公平基準 1.224 差 -0.013 粒／期，合共約 -5.2 粒命中）。喺 200 次公平開獎全流程模擬入面，經驗 p 值為 0.617（≥ 0.05），屬於公平抽樣加上策略揀選嘅正常波動範圍。"
+      },
+      "auditSamples": [
+        {
+          "candidate": {
+            "targetDraw": "26/128",
+            "targetDate": "05/12/2026",
+            "cutoffDraw": "26/127",
+            "cutoffDate": "03/12/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              18,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              9,
+              47,
+              18,
+              4,
+              2,
+              12,
+              37,
+              31
+            ],
+            "shrunkRates": {
+              "2": 0.14778,
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15954,
+              "12": 0.14778,
+              "18": 0.15366,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.14778,
+              "47": 0.15954
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/128",
+            "targetDate": "05/12/2026",
+            "actualMain": [
+              15,
+              23,
+              25,
+              28,
+              39,
+              40
+            ],
+            "actualSpecial": 29,
+            "mainHits": 1,
+            "matchedMain": [
+              28
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/127",
+            "targetDate": "03/12/2026",
+            "cutoffDraw": "26/126",
+            "cutoffDate": "01/12/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              18,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              9,
+              47,
+              18,
+              12,
+              4,
+              37,
+              31,
+              2
+            ],
+            "shrunkRates": {
+              "2": 0.1419,
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15954,
+              "12": 0.15366,
+              "18": 0.15366,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.14778,
+              "47": 0.15954
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/127",
+            "targetDate": "03/12/2026",
+            "actualMain": [
+              1,
+              2,
+              3,
+              6,
+              10,
+              17
+            ],
+            "actualSpecial": 46,
+            "mainHits": 1,
+            "matchedMain": [
+              2
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/126",
+            "targetDate": "01/12/2026",
+            "cutoffDraw": "26/125",
+            "cutoffDate": "28/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              18,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              47,
+              18,
+              12,
+              4,
+              37,
+              9,
+              31,
+              2
+            ],
+            "shrunkRates": {
+              "2": 0.1419,
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15366,
+              "12": 0.15366,
+              "18": 0.15366,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.15366,
+              "47": 0.15954
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/126",
+            "targetDate": "01/12/2026",
+            "actualMain": [
+              9,
+              25,
+              33,
+              38,
+              42,
+              49
+            ],
+            "actualSpecial": 11,
+            "mainHits": 1,
+            "matchedMain": [
+              9
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/125",
+            "targetDate": "28/11/2026",
+            "cutoffDraw": "26/124",
+            "cutoffDate": "24/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              4,
+              7,
+              9,
+              12,
+              14,
+              18,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              47,
+              12,
+              4,
+              37,
+              9,
+              18,
+              14,
+              31
+            ],
+            "shrunkRates": {
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15366,
+              "12": 0.15366,
+              "14": 0.14778,
+              "18": 0.14778,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.15366,
+              "47": 0.15954
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/125",
+            "targetDate": "28/11/2026",
+            "actualMain": [
+              17,
+              18,
+              22,
+              23,
+              35,
+              40
+            ],
+            "actualSpecial": 13,
+            "mainHits": 1,
+            "matchedMain": [
+              18
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/124",
+            "targetDate": "24/11/2026",
+            "cutoffDraw": "26/123",
+            "cutoffDate": "19/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              4,
+              7,
+              9,
+              12,
+              14,
+              18,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              47,
+              37,
+              28,
+              12,
+              4,
+              9,
+              18,
+              14,
+              31
+            ],
+            "shrunkRates": {
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15366,
+              "12": 0.15366,
+              "14": 0.14778,
+              "18": 0.14778,
+              "28": 0.15954,
+              "31": 0.14778,
+              "37": 0.15954,
+              "47": 0.15954
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/124",
+            "targetDate": "24/11/2026",
+            "actualMain": [
+              1,
+              20,
+              26,
+              28,
+              35,
+              41
+            ],
+            "actualSpecial": 36,
+            "mainHits": 1,
+            "matchedMain": [
+              28
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/123",
+            "targetDate": "19/11/2026",
+            "cutoffDraw": "26/122",
+            "cutoffDate": "17/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              4,
+              7,
+              9,
+              12,
+              14,
+              18,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              37,
+              28,
+              4,
+              47,
+              9,
+              14,
+              12,
+              31,
+              18
+            ],
+            "shrunkRates": {
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15366,
+              "12": 0.14778,
+              "14": 0.14778,
+              "18": 0.1419,
+              "28": 0.15954,
+              "31": 0.14778,
+              "37": 0.15954,
+              "47": 0.15366
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/123",
+            "targetDate": "19/11/2026",
+            "actualMain": [
+              12,
+              18,
+              32,
+              45,
+              47,
+              49
+            ],
+            "actualSpecial": 41,
+            "mainHits": 3,
+            "matchedMain": [
+              12,
+              18,
+              47
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/122",
+            "targetDate": "17/11/2026",
+            "cutoffDraw": "26/121",
+            "cutoffDate": "15/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              14,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              7,
+              37,
+              47,
+              9,
+              12,
+              2,
+              14,
+              4,
+              31
+            ],
+            "shrunkRates": {
+              "2": 0.14778,
+              "4": 0.14778,
+              "7": 0.16543,
+              "9": 0.15366,
+              "12": 0.15366,
+              "14": 0.14778,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.15954,
+              "47": 0.15366
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/122",
+            "targetDate": "17/11/2026",
+            "actualMain": [
+              4,
+              7,
+              18,
+              30,
+              42,
+              45
+            ],
+            "actualSpecial": 36,
+            "mainHits": 2,
+            "matchedMain": [
+              4,
+              7
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/121",
+            "targetDate": "15/11/2026",
+            "cutoffDraw": "26/120",
+            "cutoffDate": "12/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              14,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              7,
+              37,
+              9,
+              12,
+              14,
+              47,
+              2,
+              4,
+              31
+            ],
+            "shrunkRates": {
+              "2": 0.14778,
+              "4": 0.14778,
+              "7": 0.16543,
+              "9": 0.15366,
+              "12": 0.15366,
+              "14": 0.14778,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.15954,
+              "47": 0.14778
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/121",
+            "targetDate": "15/11/2026",
+            "actualMain": [
+              2,
+              8,
+              11,
+              35,
+              43,
+              47
+            ],
+            "actualSpecial": 48,
+            "mainHits": 2,
+            "matchedMain": [
+              2,
+              47
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/120",
+            "targetDate": "12/11/2026",
+            "cutoffDraw": "26/119",
+            "cutoffDate": "10/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              14,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              37,
+              9,
+              12,
+              14,
+              47,
+              2,
+              4,
+              31
+            ],
+            "shrunkRates": {
+              "2": 0.14778,
+              "4": 0.14778,
+              "7": 0.17131,
+              "9": 0.15366,
+              "12": 0.15366,
+              "14": 0.14778,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.15366,
+              "47": 0.14778
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/120",
+            "targetDate": "12/11/2026",
+            "actualMain": [
+              20,
+              24,
+              33,
+              37,
+              42,
+              46
+            ],
+            "actualSpecial": 13,
+            "mainHits": 1,
+            "matchedMain": [
+              37
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/119",
+            "targetDate": "10/11/2026",
+            "cutoffDraw": "26/118",
+            "cutoffDate": "07/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              14,
+              28,
+              31,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              37,
+              2,
+              4,
+              9,
+              12,
+              14,
+              47,
+              31
+            ],
+            "shrunkRates": {
+              "2": 0.15366,
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15366,
+              "12": 0.15366,
+              "14": 0.14778,
+              "28": 0.16543,
+              "31": 0.14778,
+              "37": 0.15366,
+              "47": 0.14778
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/119",
+            "targetDate": "10/11/2026",
+            "actualMain": [
+              3,
+              11,
+              13,
+              15,
+              17,
+              24
+            ],
+            "actualSpecial": 19,
+            "mainHits": 0,
+            "matchedMain": [],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/118",
+            "targetDate": "07/11/2026",
+            "cutoffDraw": "26/117",
+            "cutoffDate": "05/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              28,
+              31,
+              34,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              9,
+              47,
+              37,
+              2,
+              4,
+              12,
+              34,
+              31
+            ],
+            "shrunkRates": {
+              "2": 0.15366,
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15954,
+              "12": 0.15366,
+              "28": 0.16543,
+              "31": 0.14778,
+              "34": 0.14778,
+              "37": 0.15366,
+              "47": 0.15366
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/118",
+            "targetDate": "07/11/2026",
+            "actualMain": [
+              11,
+              14,
+              17,
+              21,
+              22,
+              29
+            ],
+            "actualSpecial": 40,
+            "mainHits": 0,
+            "matchedMain": [],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/117",
+            "targetDate": "05/11/2026",
+            "cutoffDraw": "26/116",
+            "cutoffDate": "31/10/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w120",
+            "strategyLabel": "固定視窗頻率（近 120 期）",
+            "strategyParams": {
+              "window": 120
+            },
+            "k": 10,
+            "candidates": [
+              2,
+              4,
+              7,
+              9,
+              12,
+              28,
+              31,
+              34,
+              37,
+              47
+            ],
+            "rankedOrder": [
+              7,
+              28,
+              9,
+              37,
+              2,
+              4,
+              12,
+              34,
+              31,
+              47
+            ],
+            "shrunkRates": {
+              "2": 0.15366,
+              "4": 0.15366,
+              "7": 0.17131,
+              "9": 0.15954,
+              "12": 0.15366,
+              "28": 0.16543,
+              "31": 0.15366,
+              "34": 0.15366,
+              "37": 0.15366,
+              "47": 0.14778
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/117",
+            "targetDate": "05/11/2026",
+            "actualMain": [
+              11,
+              20,
+              28,
+              29,
+              42,
+              47
+            ],
+            "actualSpecial": 46,
+            "mainHits": 2,
+            "matchedMain": [
+              28,
+              47
+            ],
+            "specialHit": false
+          }
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "role": "exploratory",
+      "theory": {
+        "k": 15,
+        "pmf": [
+          0.09617575059626071,
+          0.29847646736770567,
+          0.34822254526232327,
+          0.19470507907140655,
+          0.05476080348883309,
+          0.0073014404651777455,
+          0.00035791374829302673
+        ],
+        "pmfSum": 1,
+        "mean": 1.8367346938775515,
+        "variance": 1.1417117867555167,
+        "std": 1.0685091421019834
+      },
+      "winner": {
+        "config": {
+          "key": "fixed_w250",
+          "id": "fixed_window_freq",
+          "label": "固定視窗頻率（近 250 期）",
+          "params": {
+            "window": 250
+          },
+          "window": 250,
+          "rosterOrder": 4
+        },
+        "val": {
+          "draws": 410,
+          "meanMainHits": 1.8756097560975609,
+          "variance": 1.0382789671417498,
+          "std": 1.0189597475571592,
+          "diffVsTheory": 0.03887506222000936,
+          "totalExtraHits": 15.938775510203838,
+          "hitCounts": [
+            32,
+            121,
+            146,
+            89,
+            21,
+            1,
+            0
+          ],
+          "hitProportions": [
+            0.07804878048780488,
+            0.2951219512195122,
+            0.35609756097560974,
+            0.21707317073170732,
+            0.05121951219512195,
+            0.0024390243902439024,
+            0
+          ],
+          "specialHits": 130,
+          "specialHitRate": 0.3170731707317073
+        },
+        "test": {
+          "draws": 402,
+          "meanMainHits": 1.8582089552238805,
+          "variance": 1.0097703502437936,
+          "std": 1.004873300592564,
+          "diffVsTheory": 0.021474261346329016,
+          "totalExtraHits": 8.632653061224264,
+          "hitCounts": [
+            26,
+            132,
+            142,
+            77,
+            25,
+            0,
+            0
+          ],
+          "hitProportions": [
+            0.06467661691542288,
+            0.3283582089552239,
+            0.35323383084577115,
+            0.19154228855721392,
+            0.06218905472636816,
+            0,
+            0
+          ],
+          "specialHits": 116,
+          "specialHitRate": 0.2885572139303483
+        },
+        "singleStrategyZ": 0.40295172425990594,
+        "singleStrategyUpperP": 0.34349191755556613
+      },
+      "strategies": [
+        {
+          "config": {
+            "key": "uniform_random",
+            "id": "uniform_random",
+            "label": "均勻隨機基準",
+            "params": {},
+            "rosterOrder": 0
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.7463414634146341,
+            "variance": 1.0993142107460192,
+            "std": 1.0484818599985501,
+            "diffVsTheory": -0.09039323046291736,
+            "totalExtraHits": -37.06122448979612,
+            "hitCounts": [
+              50,
+              121,
+              141,
+              79,
+              19,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.12195121951219512,
+              0.2951219512195122,
+              0.3439024390243902,
+              0.1926829268292683,
+              0.046341463414634146,
+              0,
+              0
+            ],
+            "specialHits": 130,
+            "specialHitRate": 0.3170731707317073
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.8109452736318408,
+            "variance": 1.116288879790573,
+            "std": 1.0565457300990682,
+            "diffVsTheory": -0.025789420245710737,
+            "totalExtraHits": -10.367346938775716,
+            "hitCounts": [
+              45,
+              113,
+              137,
+              88,
+              18,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.11194029850746269,
+              0.2810945273631841,
+              0.3407960199004975,
+              0.21890547263681592,
+              0.04477611940298507,
+              0.0024875621890547263,
+              0
+            ],
+            "specialHits": 123,
+            "specialHitRate": 0.30597014925373134
+          },
+          "singleStrategyZ": -0.4839231109315405,
+          "singleStrategyUpperP": 0.6857797737879596
+        },
+        {
+          "config": {
+            "key": "fixed_w30",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 30 期）",
+            "params": {
+              "window": 30
+            },
+            "window": 30,
+            "rosterOrder": 1
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.7829268292682927,
+            "variance": 1.1728129286182838,
+            "std": 1.0829648787556703,
+            "diffVsTheory": -0.05380786460925879,
+            "totalExtraHits": -22.061224489796103,
+            "hitCounts": [
+              39,
+              143,
+              126,
+              76,
+              22,
+              4,
+              0
+            ],
+            "hitProportions": [
+              0.0951219512195122,
+              0.348780487804878,
+              0.3073170731707317,
+              0.18536585365853658,
+              0.05365853658536585,
+              0.00975609756097561,
+              0
+            ],
+            "specialHits": 133,
+            "specialHitRate": 0.32439024390243903
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.890547263681592,
+            "variance": 1.284748328184514,
+            "std": 1.133467391760572,
+            "diffVsTheory": 0.05381256980404059,
+            "totalExtraHits": 21.632653061224318,
+            "hitCounts": [
+              40,
+              119,
+              126,
+              84,
+              28,
+              5,
+              0
+            ],
+            "hitProportions": [
+              0.09950248756218906,
+              0.2960199004975124,
+              0.31343283582089554,
+              0.208955223880597,
+              0.06965174129353234,
+              0.012437810945273632,
+              0
+            ],
+            "specialHits": 118,
+            "specialHitRate": 0.2935323383084577
+          },
+          "singleStrategyZ": 1.0097608220224776,
+          "singleStrategyUpperP": 0.15630496093789345
+        },
+        {
+          "config": {
+            "key": "fixed_w60",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 60 期）",
+            "params": {
+              "window": 60
+            },
+            "window": 60,
+            "rosterOrder": 2
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.7560975609756098,
+            "variance": 0.9966008706541831,
+            "std": 0.9982989886072123,
+            "diffVsTheory": -0.08063713290194174,
+            "totalExtraHits": -33.06122448979612,
+            "hitCounts": [
+              38,
+              133,
+              148,
+              74,
+              16,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.09268292682926829,
+              0.32439024390243903,
+              0.36097560975609755,
+              0.18048780487804877,
+              0.03902439024390244,
+              0.0024390243902439024,
+              0
+            ],
+            "specialHits": 128,
+            "specialHitRate": 0.3121951219512195
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.8606965174129353,
+            "variance": 1.2473790647758711,
+            "std": 1.116861255830764,
+            "diffVsTheory": 0.023961823535383786,
+            "totalExtraHits": 9.632653061224282,
+            "hitCounts": [
+              38,
+              118,
+              149,
+              64,
+              26,
+              6,
+              1
+            ],
+            "hitProportions": [
+              0.0945273631840796,
+              0.2935323383084577,
+              0.3706467661691542,
+              0.15920398009950248,
+              0.06467661691542288,
+              0.014925373134328358,
+              0.0024875621890547263
+            ],
+            "specialHits": 118,
+            "specialHitRate": 0.2935323383084577
+          },
+          "singleStrategyZ": 0.44962934716471975,
+          "singleStrategyUpperP": 0.32648888737287896
+        },
+        {
+          "config": {
+            "key": "fixed_w120",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 120 期）",
+            "params": {
+              "window": 120
+            },
+            "window": 120,
+            "rosterOrder": 3
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.8609756097560977,
+            "variance": 1.0735344981811674,
+            "std": 1.0361150989060854,
+            "diffVsTheory": 0.024240915878546154,
+            "totalExtraHits": 9.938775510203923,
+            "hitCounts": [
+              31,
+              125,
+              154,
+              74,
+              22,
+              4,
+              0
+            ],
+            "hitProportions": [
+              0.07560975609756097,
+              0.3048780487804878,
+              0.375609756097561,
+              0.18048780487804877,
+              0.05365853658536585,
+              0.00975609756097561,
+              0
+            ],
+            "specialHits": 126,
+            "specialHitRate": 0.3073170731707317
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.927860696517413,
+            "variance": 1.1294462847855484,
+            "std": 1.062754103631479,
+            "diffVsTheory": 0.09112600263986148,
+            "totalExtraHits": 36.63265306122432,
+            "hitCounts": [
+              36,
+              99,
+              158,
+              78,
+              29,
+              2,
+              0
+            ],
+            "hitProportions": [
+              0.08955223880597014,
+              0.2462686567164179,
+              0.39303482587064675,
+              0.19402985074626866,
+              0.07213930348258707,
+              0.004975124378109453,
+              0
+            ],
+            "specialHits": 105,
+            "specialHitRate": 0.26119402985074625
+          },
+          "singleStrategyZ": 1.7099251655946728,
+          "singleStrategyUpperP": 0.04363982405104935
+        },
+        {
+          "config": {
+            "key": "fixed_w250",
+            "id": "fixed_window_freq",
+            "label": "固定視窗頻率（近 250 期）",
+            "params": {
+              "window": 250
+            },
+            "window": 250,
+            "rosterOrder": 4
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.8756097560975609,
+            "variance": 1.0382789671417498,
+            "std": 1.0189597475571592,
+            "diffVsTheory": 0.03887506222000936,
+            "totalExtraHits": 15.938775510203838,
+            "hitCounts": [
+              32,
+              121,
+              146,
+              89,
+              21,
+              1,
+              0
+            ],
+            "hitProportions": [
+              0.07804878048780488,
+              0.2951219512195122,
+              0.35609756097560974,
+              0.21707317073170732,
+              0.05121951219512195,
+              0.0024390243902439024,
+              0
+            ],
+            "specialHits": 130,
+            "specialHitRate": 0.3170731707317073
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.8582089552238805,
+            "variance": 1.0097703502437936,
+            "std": 1.004873300592564,
+            "diffVsTheory": 0.021474261346329016,
+            "totalExtraHits": 8.632653061224264,
+            "hitCounts": [
+              26,
+              132,
+              142,
+              77,
+              25,
+              0,
+              0
+            ],
+            "hitProportions": [
+              0.06467661691542288,
+              0.3283582089552239,
+              0.35323383084577115,
+              0.19154228855721392,
+              0.06218905472636816,
+              0,
+              0
+            ],
+            "specialHits": 116,
+            "specialHitRate": 0.2885572139303483
+          },
+          "singleStrategyZ": 0.40295172425990594,
+          "singleStrategyUpperP": 0.34349191755556613
+        },
+        {
+          "config": {
+            "key": "decay_h30",
+            "id": "recency_decay",
+            "label": "近期衰減加權（半衰期 30 期）",
+            "params": {
+              "halfLife": 30
+            },
+            "halfLife": 30,
+            "rosterOrder": 5
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.802439024390244,
+            "variance": 1.1369133520186057,
+            "std": 1.0662613901002913,
+            "diffVsTheory": -0.034295669487307556,
+            "totalExtraHits": -14.061224489796098,
+            "hitCounts": [
+              36,
+              137,
+              141,
+              68,
+              24,
+              4,
+              0
+            ],
+            "hitProportions": [
+              0.08780487804878048,
+              0.33414634146341465,
+              0.3439024390243902,
+              0.16585365853658537,
+              0.05853658536585366,
+              0.00975609756097561,
+              0
+            ],
+            "specialHits": 131,
+            "specialHitRate": 0.3195121951219512
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.8756218905472637,
+            "variance": 1.2064366447066412,
+            "std": 1.0983790988118087,
+            "diffVsTheory": 0.03888719666971219,
+            "totalExtraHits": 15.6326530612243,
+            "hitCounts": [
+              41,
+              112,
+              138,
+              80,
+              29,
+              2,
+              0
+            ],
+            "hitProportions": [
+              0.10199004975124377,
+              0.27860696517412936,
+              0.34328358208955223,
+              0.19900497512437812,
+              0.07213930348258707,
+              0.004975124378109453,
+              0
+            ],
+            "specialHits": 106,
+            "specialHitRate": 0.263681592039801
+          },
+          "singleStrategyZ": 0.7296950845935987,
+          "singleStrategyUpperP": 0.23278822396506724
+        },
+        {
+          "config": {
+            "key": "decay_h60",
+            "id": "recency_decay",
+            "label": "近期衰減加權（半衰期 60 期）",
+            "params": {
+              "halfLife": 60
+            },
+            "halfLife": 60,
+            "rosterOrder": 6
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.8439024390243903,
+            "variance": 1.041588645715308,
+            "std": 1.020582503139902,
+            "diffVsTheory": 0.007167745146838822,
+            "totalExtraHits": 2.938775510203917,
+            "hitCounts": [
+              31,
+              125,
+              161,
+              65,
+              26,
+              2,
+              0
+            ],
+            "hitProportions": [
+              0.07560975609756097,
+              0.3048780487804878,
+              0.3926829268292683,
+              0.15853658536585366,
+              0.06341463414634146,
+              0.004878048780487805,
+              0
+            ],
+            "specialHits": 128,
+            "specialHitRate": 0.3121951219512195
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.9253731343283582,
+            "variance": 1.026835895336286,
+            "std": 1.0133291150146067,
+            "diffVsTheory": 0.08863844045080671,
+            "totalExtraHits": 35.632653061224296,
+            "hitCounts": [
+              30,
+              108,
+              147,
+              99,
+              15,
+              3,
+              0
+            ],
+            "hitProportions": [
+              0.07462686567164178,
+              0.26865671641791045,
+              0.3656716417910448,
+              0.2462686567164179,
+              0.03731343283582089,
+              0.007462686567164179,
+              0
+            ],
+            "specialHits": 113,
+            "specialHitRate": 0.2810945273631841
+          },
+          "singleStrategyZ": 1.663247542689859,
+          "singleStrategyUpperP": 0.04813142798972126
+        },
+        {
+          "config": {
+            "key": "decay_h120",
+            "id": "recency_decay",
+            "label": "近期衰減加權（半衰期 120 期）",
+            "params": {
+              "halfLife": 120
+            },
+            "halfLife": 120,
+            "rosterOrder": 7
+          },
+          "val": {
+            "draws": 410,
+            "meanMainHits": 1.8731707317073172,
+            "variance": 1.0058798974297813,
+            "std": 1.0029356397245943,
+            "diffVsTheory": 0.03643603782976568,
+            "totalExtraHits": 14.938775510203929,
+            "hitCounts": [
+              27,
+              126,
+              153,
+              84,
+              16,
+              4,
+              0
+            ],
+            "hitProportions": [
+              0.06585365853658537,
+              0.3073170731707317,
+              0.37317073170731707,
+              0.2048780487804878,
+              0.03902439024390244,
+              0.00975609756097561,
+              0
+            ],
+            "specialHits": 117,
+            "specialHitRate": 0.28536585365853656
+          },
+          "test": {
+            "draws": 402,
+            "meanMainHits": 1.8333333333333333,
+            "variance": 1.036990856192851,
+            "std": 1.0183274798378226,
+            "diffVsTheory": -0.003401360544218246,
+            "totalExtraHits": -1.3673469387757349,
+            "hitCounts": [
+              37,
+              117,
+              141,
+              92,
+              13,
+              2,
+              0
+            ],
+            "hitProportions": [
+              0.09203980099502487,
+              0.291044776119403,
+              0.35074626865671643,
+              0.22885572139303484,
+              0.03233830845771144,
+              0.004975124378109453,
+              0
+            ],
+            "specialHits": 120,
+            "specialHitRate": 0.29850746268656714
+          },
+          "singleStrategyZ": -0.0638245047882242,
+          "singleStrategyUpperP": 0.525445086669813
+        }
+      ],
+      "nullSimulation": {
+        "simulations": 200,
+        "seed": 20261206,
+        "mean": 1.8349626865671638,
+        "std": 0.058509669704793994,
+        "min": 1.6890547263681592,
+        "p05": 1.7388059701492538,
+        "p50": 1.8370646766169154,
+        "p90": 1.9104477611940298,
+        "p95": 1.9303482587064678,
+        "p99": 1.9652487562189054,
+        "max": 2.017412935323383,
+        "realValue": 1.8582089552238805,
+        "empiricalPValue": 0.35323383084577115,
+        "percentileRank": 65,
+        "histogramBins": [
+          {
+            "from": 1.6824875621890547,
+            "to": 1.6980099502487562,
+            "mid": 1.6902487562189055,
+            "count": 2,
+            "proportion": 0.01
+          },
+          {
+            "from": 1.6980099502487562,
+            "to": 1.7135323383084577,
+            "mid": 1.705771144278607,
+            "count": 2,
+            "proportion": 0.01
+          },
+          {
+            "from": 1.7135323383084577,
+            "to": 1.7290547263681593,
+            "mid": 1.7212935323383085,
+            "count": 5,
+            "proportion": 0.025
+          },
+          {
+            "from": 1.7290547263681593,
+            "to": 1.7445771144278606,
+            "mid": 1.73681592039801,
+            "count": 3,
+            "proportion": 0.015
+          },
+          {
+            "from": 1.7445771144278606,
+            "to": 1.760099502487562,
+            "mid": 1.7523383084577113,
+            "count": 11,
+            "proportion": 0.055
+          },
+          {
+            "from": 1.760099502487562,
+            "to": 1.7756218905472636,
+            "mid": 1.7678606965174128,
+            "count": 9,
+            "proportion": 0.045
+          },
+          {
+            "from": 1.7756218905472636,
+            "to": 1.7911442786069651,
+            "mid": 1.7833830845771144,
+            "count": 16,
+            "proportion": 0.08
+          },
+          {
+            "from": 1.7911442786069651,
+            "to": 1.8066666666666666,
+            "mid": 1.7989054726368159,
+            "count": 13,
+            "proportion": 0.065
+          },
+          {
+            "from": 1.8066666666666666,
+            "to": 1.8221890547263682,
+            "mid": 1.8144278606965174,
+            "count": 17,
+            "proportion": 0.085
+          },
+          {
+            "from": 1.8221890547263682,
+            "to": 1.8377114427860697,
+            "mid": 1.829950248756219,
+            "count": 22,
+            "proportion": 0.11
+          },
+          {
+            "from": 1.8377114427860697,
+            "to": 1.8532338308457712,
+            "mid": 1.8454726368159204,
+            "count": 26,
+            "proportion": 0.13
+          },
+          {
+            "from": 1.8532338308457712,
+            "to": 1.8687562189054725,
+            "mid": 1.860995024875622,
+            "count": 23,
+            "proportion": 0.115
+          },
+          {
+            "from": 1.8687562189054725,
+            "to": 1.884278606965174,
+            "mid": 1.8765174129353233,
+            "count": 14,
+            "proportion": 0.07
+          },
+          {
+            "from": 1.884278606965174,
+            "to": 1.8998009950248755,
+            "mid": 1.8920398009950248,
+            "count": 10,
+            "proportion": 0.05
+          },
+          {
+            "from": 1.8998009950248755,
+            "to": 1.915323383084577,
+            "mid": 1.9075621890547263,
+            "count": 9,
+            "proportion": 0.045
+          },
+          {
+            "from": 1.915323383084577,
+            "to": 1.9308457711442786,
+            "mid": 1.9230845771144278,
+            "count": 9,
+            "proportion": 0.045
+          },
+          {
+            "from": 1.9308457711442786,
+            "to": 1.94636815920398,
+            "mid": 1.9386069651741293,
+            "count": 4,
+            "proportion": 0.02
+          },
+          {
+            "from": 1.94636815920398,
+            "to": 1.9618905472636814,
+            "mid": 1.9541293532338309,
+            "count": 1,
+            "proportion": 0.005
+          },
+          {
+            "from": 1.9618905472636814,
+            "to": 1.977412935323383,
+            "mid": 1.9696517412935322,
+            "count": 3,
+            "proportion": 0.015
+          },
+          {
+            "from": 1.977412935323383,
+            "to": 1.9929353233830844,
+            "mid": 1.9851741293532337,
+            "count": 0,
+            "proportion": 0
+          },
+          {
+            "from": 1.9929353233830844,
+            "to": 2.008457711442786,
+            "mid": 2.000696517412935,
+            "count": 0,
+            "proportion": 0
+          },
+          {
+            "from": 2.008457711442786,
+            "to": 2.0239800995024875,
+            "mid": 2.0162189054726367,
+            "count": 1,
+            "proportion": 0.005
+          }
+        ],
+        "strategyWinCounts": {
+          "uniform_random": 54,
+          "fixed_w30": 31,
+          "fixed_w60": 22,
+          "fixed_w120": 21,
+          "fixed_w250": 29,
+          "decay_h30": 14,
+          "decay_h60": 16,
+          "decay_h120": 13
+        }
+      },
+      "conclusion": {
+        "verdictCode": "no_evidence",
+        "headline": "呢段測試未見優於隨機嘅證據",
+        "detail": "以 k=15 候選評估 402 期鎖定測試期，驗證勝出策略「固定視窗頻率（近 250 期）」平均每期命中 1.858 粒主號（較公平基準 1.837 差 +0.021 粒／期，合共約 +8.6 粒命中）。喺 200 次公平開獎全流程模擬入面，經驗 p 值為 0.353（≥ 0.05），屬於公平抽樣加上策略揀選嘅正常波動範圍。"
+      },
+      "auditSamples": [
+        {
+          "candidate": {
+            "targetDraw": "26/128",
+            "targetDate": "05/12/2026",
+            "cutoffDraw": "26/127",
+            "cutoffDate": "03/12/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              17,
+              18,
+              19,
+              26,
+              28,
+              29,
+              32,
+              34,
+              35,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              11,
+              7,
+              17,
+              35,
+              32,
+              18,
+              34,
+              26,
+              47,
+              4,
+              29,
+              19,
+              6
+            ],
+            "shrunkRates": {
+              "4": 0.13707,
+              "6": 0.13374,
+              "7": 0.14707,
+              "11": 0.15041,
+              "17": 0.14374,
+              "18": 0.14041,
+              "19": 0.13707,
+              "26": 0.13707,
+              "28": 0.16041,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14041,
+              "35": 0.14374,
+              "45": 0.15041,
+              "47": 0.13707
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/128",
+            "targetDate": "05/12/2026",
+            "actualMain": [
+              15,
+              23,
+              25,
+              28,
+              39,
+              40
+            ],
+            "actualSpecial": 29,
+            "mainHits": 1,
+            "matchedMain": [
+              28
+            ],
+            "specialHit": true
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/127",
+            "targetDate": "03/12/2026",
+            "cutoffDraw": "26/126",
+            "cutoffDate": "01/12/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              7,
+              11,
+              17,
+              18,
+              19,
+              26,
+              28,
+              29,
+              32,
+              34,
+              35,
+              37,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              11,
+              7,
+              18,
+              35,
+              32,
+              17,
+              34,
+              26,
+              47,
+              4,
+              29,
+              19,
+              37
+            ],
+            "shrunkRates": {
+              "4": 0.13707,
+              "7": 0.14707,
+              "11": 0.15041,
+              "17": 0.14041,
+              "18": 0.14374,
+              "19": 0.13707,
+              "26": 0.13707,
+              "28": 0.16041,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14041,
+              "35": 0.14374,
+              "37": 0.13374,
+              "45": 0.15041,
+              "47": 0.13707
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/127",
+            "targetDate": "03/12/2026",
+            "actualMain": [
+              1,
+              2,
+              3,
+              6,
+              10,
+              17
+            ],
+            "actualSpecial": 46,
+            "mainHits": 1,
+            "matchedMain": [
+              17
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/126",
+            "targetDate": "01/12/2026",
+            "cutoffDraw": "26/125",
+            "cutoffDate": "28/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              7,
+              11,
+              17,
+              18,
+              19,
+              26,
+              28,
+              29,
+              32,
+              34,
+              35,
+              37,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              7,
+              11,
+              18,
+              35,
+              32,
+              17,
+              19,
+              34,
+              26,
+              47,
+              4,
+              29,
+              37
+            ],
+            "shrunkRates": {
+              "4": 0.13707,
+              "7": 0.15041,
+              "11": 0.15041,
+              "17": 0.14041,
+              "18": 0.14374,
+              "19": 0.14041,
+              "26": 0.13707,
+              "28": 0.16041,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14041,
+              "35": 0.14374,
+              "37": 0.13374,
+              "45": 0.15374,
+              "47": 0.13707
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/126",
+            "targetDate": "01/12/2026",
+            "actualMain": [
+              9,
+              25,
+              33,
+              38,
+              42,
+              49
+            ],
+            "actualSpecial": 11,
+            "mainHits": 0,
+            "matchedMain": [],
+            "specialHit": true
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/125",
+            "targetDate": "28/11/2026",
+            "cutoffDraw": "26/124",
+            "cutoffDate": "24/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              7,
+              11,
+              17,
+              18,
+              19,
+              26,
+              28,
+              29,
+              32,
+              34,
+              35,
+              37,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              7,
+              11,
+              32,
+              34,
+              35,
+              18,
+              19,
+              26,
+              47,
+              4,
+              37,
+              17,
+              29
+            ],
+            "shrunkRates": {
+              "4": 0.13707,
+              "7": 0.15041,
+              "11": 0.15041,
+              "17": 0.13707,
+              "18": 0.14041,
+              "19": 0.14041,
+              "26": 0.13707,
+              "28": 0.16041,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.14041,
+              "37": 0.13707,
+              "45": 0.15374,
+              "47": 0.13707
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/125",
+            "targetDate": "28/11/2026",
+            "actualMain": [
+              17,
+              18,
+              22,
+              23,
+              35,
+              40
+            ],
+            "actualSpecial": 13,
+            "mainHits": 3,
+            "matchedMain": [
+              17,
+              18,
+              35
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/124",
+            "targetDate": "24/11/2026",
+            "cutoffDraw": "26/123",
+            "cutoffDate": "19/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              7,
+              11,
+              17,
+              18,
+              19,
+              21,
+              28,
+              29,
+              32,
+              34,
+              35,
+              37,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              7,
+              11,
+              32,
+              34,
+              18,
+              19,
+              47,
+              4,
+              35,
+              37,
+              17,
+              29,
+              21
+            ],
+            "shrunkRates": {
+              "4": 0.13707,
+              "7": 0.15041,
+              "11": 0.15041,
+              "17": 0.13707,
+              "18": 0.14041,
+              "19": 0.14041,
+              "21": 0.13374,
+              "28": 0.15707,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.13707,
+              "37": 0.13707,
+              "45": 0.15374,
+              "47": 0.13707
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/124",
+            "targetDate": "24/11/2026",
+            "actualMain": [
+              1,
+              20,
+              26,
+              28,
+              35,
+              41
+            ],
+            "actualSpecial": 36,
+            "mainHits": 2,
+            "matchedMain": [
+              28,
+              35
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/123",
+            "targetDate": "19/11/2026",
+            "cutoffDraw": "26/122",
+            "cutoffDate": "17/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              17,
+              18,
+              19,
+              28,
+              29,
+              32,
+              34,
+              35,
+              37,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              7,
+              45,
+              11,
+              34,
+              32,
+              4,
+              18,
+              19,
+              35,
+              37,
+              17,
+              29,
+              6,
+              47
+            ],
+            "shrunkRates": {
+              "4": 0.14041,
+              "6": 0.13707,
+              "7": 0.15041,
+              "11": 0.15041,
+              "17": 0.13707,
+              "18": 0.14041,
+              "19": 0.14041,
+              "28": 0.15707,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.13707,
+              "37": 0.13707,
+              "45": 0.15041,
+              "47": 0.13374
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/123",
+            "targetDate": "19/11/2026",
+            "actualMain": [
+              12,
+              18,
+              32,
+              45,
+              47,
+              49
+            ],
+            "actualSpecial": 41,
+            "mainHits": 4,
+            "matchedMain": [
+              18,
+              32,
+              45,
+              47
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/122",
+            "targetDate": "17/11/2026",
+            "cutoffDraw": "26/121",
+            "cutoffDate": "15/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              17,
+              18,
+              19,
+              28,
+              29,
+              32,
+              34,
+              35,
+              37,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              11,
+              45,
+              7,
+              19,
+              34,
+              32,
+              4,
+              35,
+              37,
+              17,
+              29,
+              18,
+              6,
+              47
+            ],
+            "shrunkRates": {
+              "4": 0.14041,
+              "6": 0.13707,
+              "7": 0.14707,
+              "11": 0.15041,
+              "17": 0.13707,
+              "18": 0.13707,
+              "19": 0.14374,
+              "28": 0.15707,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.13707,
+              "37": 0.13707,
+              "45": 0.15041,
+              "47": 0.13374
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/122",
+            "targetDate": "17/11/2026",
+            "actualMain": [
+              4,
+              7,
+              18,
+              30,
+              42,
+              45
+            ],
+            "actualSpecial": 36,
+            "mainHits": 4,
+            "matchedMain": [
+              4,
+              7,
+              18,
+              45
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/121",
+            "targetDate": "15/11/2026",
+            "cutoffDraw": "26/120",
+            "cutoffDate": "12/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              17,
+              18,
+              19,
+              21,
+              26,
+              28,
+              29,
+              32,
+              34,
+              37,
+              45
+            ],
+            "rankedOrder": [
+              28,
+              11,
+              45,
+              7,
+              19,
+              34,
+              32,
+              4,
+              18,
+              37,
+              17,
+              29,
+              6,
+              21,
+              26
+            ],
+            "shrunkRates": {
+              "4": 0.14041,
+              "6": 0.13707,
+              "7": 0.14707,
+              "11": 0.15041,
+              "17": 0.13707,
+              "18": 0.14041,
+              "19": 0.14374,
+              "21": 0.13374,
+              "26": 0.13374,
+              "28": 0.15707,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "37": 0.13707,
+              "45": 0.15041
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/121",
+            "targetDate": "15/11/2026",
+            "actualMain": [
+              2,
+              8,
+              11,
+              35,
+              43,
+              47
+            ],
+            "actualSpecial": 48,
+            "mainHits": 1,
+            "matchedMain": [
+              11
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/120",
+            "targetDate": "12/11/2026",
+            "cutoffDraw": "26/119",
+            "cutoffDate": "10/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              17,
+              18,
+              19,
+              21,
+              26,
+              28,
+              29,
+              32,
+              34,
+              35,
+              45
+            ],
+            "rankedOrder": [
+              28,
+              11,
+              45,
+              7,
+              19,
+              34,
+              32,
+              4,
+              18,
+              17,
+              29,
+              26,
+              35,
+              6,
+              21
+            ],
+            "shrunkRates": {
+              "4": 0.14041,
+              "6": 0.13707,
+              "7": 0.14707,
+              "11": 0.15041,
+              "17": 0.13707,
+              "18": 0.14041,
+              "19": 0.14374,
+              "21": 0.13374,
+              "26": 0.13707,
+              "28": 0.15707,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.13707,
+              "45": 0.15041
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/120",
+            "targetDate": "12/11/2026",
+            "actualMain": [
+              20,
+              24,
+              33,
+              37,
+              42,
+              46
+            ],
+            "actualSpecial": 13,
+            "mainHits": 0,
+            "matchedMain": [],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/119",
+            "targetDate": "10/11/2026",
+            "cutoffDraw": "26/118",
+            "cutoffDate": "07/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              17,
+              18,
+              19,
+              21,
+              26,
+              28,
+              29,
+              32,
+              34,
+              35,
+              45
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              11,
+              19,
+              7,
+              34,
+              32,
+              4,
+              18,
+              35,
+              29,
+              26,
+              6,
+              17,
+              21
+            ],
+            "shrunkRates": {
+              "4": 0.14041,
+              "6": 0.13707,
+              "7": 0.14707,
+              "11": 0.14707,
+              "17": 0.13374,
+              "18": 0.14041,
+              "19": 0.14707,
+              "21": 0.13374,
+              "26": 0.13707,
+              "28": 0.16041,
+              "29": 0.13707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.14041,
+              "45": 0.15041
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/119",
+            "targetDate": "10/11/2026",
+            "actualMain": [
+              3,
+              11,
+              13,
+              15,
+              17,
+              24
+            ],
+            "actualSpecial": 19,
+            "mainHits": 2,
+            "matchedMain": [
+              11,
+              17
+            ],
+            "specialHit": true
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/118",
+            "targetDate": "07/11/2026",
+            "cutoffDraw": "26/117",
+            "cutoffDate": "05/11/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              18,
+              19,
+              26,
+              28,
+              29,
+              32,
+              34,
+              35,
+              37,
+              45,
+              47
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              19,
+              7,
+              11,
+              18,
+              34,
+              32,
+              4,
+              35,
+              26,
+              6,
+              29,
+              47,
+              37
+            ],
+            "shrunkRates": {
+              "4": 0.14041,
+              "6": 0.13707,
+              "7": 0.14707,
+              "11": 0.14374,
+              "18": 0.14374,
+              "19": 0.14707,
+              "26": 0.13707,
+              "28": 0.16041,
+              "29": 0.13374,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.14041,
+              "37": 0.13374,
+              "45": 0.15041,
+              "47": 0.13374
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/118",
+            "targetDate": "07/11/2026",
+            "actualMain": [
+              11,
+              14,
+              17,
+              21,
+              22,
+              29
+            ],
+            "actualSpecial": 40,
+            "mainHits": 2,
+            "matchedMain": [
+              11,
+              29
+            ],
+            "specialHit": false
+          }
+        },
+        {
+          "candidate": {
+            "targetDraw": "26/117",
+            "targetDate": "05/11/2026",
+            "cutoffDraw": "26/116",
+            "cutoffDate": "31/10/2026",
+            "strategyId": "fixed_window_freq",
+            "strategyKey": "fixed_w250",
+            "strategyLabel": "固定視窗頻率（近 250 期）",
+            "strategyParams": {
+              "window": 250
+            },
+            "k": 15,
+            "candidates": [
+              4,
+              6,
+              7,
+              11,
+              18,
+              19,
+              21,
+              26,
+              28,
+              32,
+              34,
+              35,
+              37,
+              44,
+              45
+            ],
+            "rankedOrder": [
+              28,
+              45,
+              19,
+              7,
+              18,
+              34,
+              32,
+              11,
+              4,
+              35,
+              26,
+              44,
+              6,
+              37,
+              21
+            ],
+            "shrunkRates": {
+              "4": 0.14041,
+              "6": 0.13707,
+              "7": 0.14707,
+              "11": 0.14041,
+              "18": 0.14374,
+              "19": 0.14707,
+              "21": 0.13041,
+              "26": 0.13707,
+              "28": 0.15707,
+              "32": 0.14374,
+              "34": 0.14374,
+              "35": 0.14041,
+              "37": 0.13374,
+              "44": 0.13707,
+              "45": 0.15374
+            },
+            "dataVersion": "v1-3457-02/001_26/128-b7c9bcde6b70",
+            "seed": 20261206
+          },
+          "score": {
+            "targetDraw": "26/117",
+            "targetDate": "05/11/2026",
+            "actualMain": [
+              11,
+              20,
+              28,
+              29,
+              42,
+              47
+            ],
+            "actualSpecial": 46,
+            "mainHits": 2,
+            "matchedMain": [
+              11,
+              28
+            ],
+            "specialHit": false
+          }
+        }
+      ]
+    }
+  ],
+  "pairExploration": {
+    "totalPairs": 1176,
+    "drawsEvaluated": 3457,
+    "expectedPerPair": 44.09438775510204,
+    "observedMaxPair": "30-34",
+    "observedMaxCount": 67,
+    "observedMaxZ": 3.4716648884212344,
+    "nullMaxP50": 67,
+    "nullMaxP95": 72,
+    "nullMaxMax": 81,
+    "empiricalPValue": 0.5788423153692615
+  }
+}
