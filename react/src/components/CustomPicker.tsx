@@ -2,17 +2,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Hand, Shuffle, RefreshCw, Copy, Check, Trash2, Minus, Plus, BarChart3,
-  Info, CheckCircle2, Bookmark, ChevronDown, ChevronUp,
+  Info, CheckCircle2, Bookmark, ChevronDown, ChevronUp, Share2,
 } from 'lucide-react';
 import { Card } from './Card';
 import { WaveBall } from './WaveBall';
 import { checkTicketAgainstDraw, comb, countConsec, systemProbFushi } from '../lib/analyzer';
 import type { Draw } from '../lib/analyzer';
+import type { PayoutRecord } from '../hooks/useMarksix';
 import { waveColor, waveCombo } from '../lib/colors';
 import { hypergeomDistribution, sampleWithoutReplacement } from '../lib/backtest';
 
 interface Props {
   history: Draw[];
+  payouts?: readonly PayoutRecord[];
 }
 
 interface SavedTicket {
@@ -40,6 +42,18 @@ function fmtOdds(p: number): string {
 
 function loadSaved(): { targetCount: number; selected: number[] } {
   try {
+    if (typeof window !== 'undefined' && window.location.search) {
+      const params = new URLSearchParams(window.location.search);
+      const numsParam = params.get('nums');
+      if (numsParam) {
+        const fromUrl = [...new Set(
+          numsParam.split(/[\s,]+/).map(s => Number(s.trim())).filter(n => Number.isInteger(n) && n >= 1 && n <= 49),
+        )].slice(0, MAX_COUNT).sort((a, b) => a - b);
+        if (fromUrl.length > 0) {
+          return { targetCount: Math.max(6, fromUrl.length), selected: fromUrl };
+        }
+      }
+    }
     if (typeof localStorage === 'undefined') return { targetCount: 6, selected: [] };
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { targetCount: 6, selected: [] };
@@ -69,7 +83,7 @@ function loadSavedTickets(): SavedTicket[] {
   }
 }
 
-export function CustomPicker({ history }: Props) {
+export function CustomPicker({ history, payouts = [] }: Props) {
   const initial = useMemo(() => loadSaved(), []);
   const [targetCount, setTargetCount] = useState<number>(initial.targetCount);
   const [selected, setSelected] = useState<number[]>(initial.selected);
@@ -80,6 +94,13 @@ export function CustomPicker({ history }: Props) {
   const [showRecent20, setShowRecent20] = useState<boolean>(false);
   const [scope, setScope] = useState<HistoryScope>('recent402');
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const payoutMap = useMemo(() => {
+    const m = new Map<string, PayoutRecord>();
+    for (const p of payouts) m.set(p.draw, p);
+    return m;
+  }, [payouts]);
 
   useEffect(() => {
     try {
@@ -159,6 +180,16 @@ export function CustomPicker({ history }: Props) {
     } catch {}
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
+  };
+
+  const copyShareLink = async () => {
+    if (!selected.length || typeof window === 'undefined') return;
+    const url = `${window.location.origin}${window.location.pathname}?tab=pick&nums=${selected.join(',')}`;
+    try {
+      await navigator.clipboard?.writeText(url);
+    } catch {}
+    setLinkCopied(true);
+    window.setTimeout(() => setLinkCopied(false), 2000);
   };
 
   const saveCurrentTicket = () => {
@@ -371,7 +402,11 @@ export function CustomPicker({ history }: Props) {
           </button>
           <button type="button" className="dim-btn" onClick={copyNumbers} disabled={selected.length === 0}>
             {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-            {copied ? '已複製' : '複製號碼'}
+            <span aria-live="polite">{copied ? '已複製' : '複製號碼'}</span>
+          </button>
+          <button type="button" className="dim-btn" onClick={copyShareLink} disabled={selected.length === 0}>
+            {linkCopied ? <Check size={14} aria-hidden="true" /> : <Share2 size={14} aria-hidden="true" />}
+            <span aria-live="polite">{linkCopied ? '已複製連結' : '分享連結'}</span>
           </button>
           <button type="button" className="dim-btn" onClick={clearAll} disabled={selected.length === 0}>
             <Trash2 size={14} aria-hidden="true" /> 清空
@@ -594,19 +629,36 @@ export function CustomPicker({ history }: Props) {
                           </tr>
                         </thead>
                         <tbody>
-                          {liveCheck.tiers.filter(t => t.notes > 0).map(t => (
-                            <tr key={t.name} className="bt-row-winner">
-                              <td><b>{t.name}</b></td>
-                              <td>{t.reqMain} 主號{t.reqSpecial ? ' + 特別號' : ''}</td>
-                              <td className="mono"><b>{t.notes.toLocaleString()} 注</b></td>
-                              <td className="mono">
-                                {t.fixedUnitPrize === null ? '彩池浮動' : `$${t.fixedUnitPrize.toLocaleString()}`}
-                              </td>
-                              <td className="mono">
-                                <b>{t.fixedUnitPrize === null ? '依該期派彩' : `$${t.fixedSubtotal.toLocaleString()}`}</b>
-                              </td>
-                            </tr>
-                          ))}
+                          {liveCheck.tiers.filter(t => t.notes > 0).map(t => {
+                            const drawPayout = activeDraw ? payoutMap.get(activeDraw.draw) : undefined;
+                            const scale = unitPrice / 10;
+                            const realDiv = t.name === '頭獎' && drawPayout?.first
+                              ? Math.round(drawPayout.first * scale)
+                              : t.name === '二獎' && drawPayout?.second
+                                ? Math.round(drawPayout.second * scale)
+                                : t.name === '三獎' && drawPayout?.third
+                                  ? Math.round(drawPayout.third * scale)
+                                  : null;
+                            const unitStr = t.fixedUnitPrize !== null
+                              ? `$${t.fixedUnitPrize.toLocaleString()}`
+                              : realDiv
+                                ? `$${realDiv.toLocaleString()}（官方派彩）`
+                                : '彩池浮動';
+                            const subStr = t.fixedUnitPrize !== null
+                              ? `$${t.fixedSubtotal.toLocaleString()}`
+                              : realDiv
+                                ? `$${(realDiv * t.notes).toLocaleString()}`
+                                : '依該期派彩';
+                            return (
+                              <tr key={t.name} className="bt-row-winner">
+                                <td><b>{t.name}</b></td>
+                                <td>{t.reqMain} 主號{t.reqSpecial ? ' + 特別號' : ''}</td>
+                                <td className="mono"><b>{t.notes.toLocaleString()} 注</b></td>
+                                <td className="mono">{unitStr}</td>
+                                <td className="mono"><b>{subStr}</b></td>
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>

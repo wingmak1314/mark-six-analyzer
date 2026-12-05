@@ -1,55 +1,58 @@
-# 🎱 六合彩大數據分析 WebApp
+# 六合彩回測研究室（Mark Six Reproducible Backtesting Lab）
 
-基於 **3,457+ 期真實開獎數據（2002–2026）** 嘅六合彩分析儀表板 — 純 GitHub Pages 托管,零 backend、零 token、每小時自動更新。
+基於 **3,457+ 期真實香港六合彩開獎紀錄（2002–2026）** 嘅可重現統計回測與數據分析平台 — 純 GitHub Pages 靜態託管、零後端伺服器、每小時自動同步馬會官方數據。
 
-**Live site:** https://wingmak1314.github.io/mark-six-analyzer/
+🌐 **Live Site:** https://wingmak1314.github.io/mark-six-analyzer/
 
-## 功能（精簡 6 大分頁，零重複）
+---
 
-- 📊 **總覽**: 最新開獎、AI 7 字主打速覽、最近 5 期、49 號碼熱力圖
-- 📅 **開獎**: 年份 / 月份 / 期號 / 日期搜尋，25 年全部開獎紀錄
-- 📈 **統計**: 頻率冷熱（主號/特別號/最久未出/組合連號）、波色與單號走勢、派彩與金多寶 EV、歷年金多寶紀錄
-- 🎯 **選號**: AI 大數據推薦（7 字主打 + 10/15 字複式 + 命中率回顧）+ 智能條件隨機選號器
-- 🧮 **計算**: 複式注數、3/4/5 膽拖比較、覆蓋設計縮水輪三合一
-- 🧾 **核對**: 輸入 6 個號碼 → 對比最新一期（含馬會官方 $10 一注四至七獎固定獎金）→ 自動計獎級
-- ⏰ 下次開獎倒數 (二四六 21:30 香港時間) · 🌙 黑夜模式 · 📱 PWA 離線可用
+## 核心功能（7 大清晰分頁，零重複、零誇大預測）
 
-## 架構 (GitHub-only)
+- **總覽**：最新開獎舞台（官方紅／藍／綠 3D 立體波色球）、可重現回測結論速覽、最近 5 期開獎、49 號碼互動熱力圖（支援冷熱／波色篩選及即時排名檢視）。
+- **開獎**：年份／月份／期號／日期／包含號碼搜尋，查閱 2002 年至今全部開獎紀錄。
+- **統計**：頻率冷熱（主號／特別號／最久未出／雙號三號連號）、波色與單號走勢、派彩走勢與金多寶 EV 臨界分析、歷年金多寶全紀錄。
+- **回測**：凍結實驗規格（`v1.0.0`，見 [`mark-six-backtesting/SKILL.md`](mark-six-backtesting/SKILL.md)）：
+  - 第一層：**精確超幾何分布基準**（主比較 $k=7$，探索 $k=10, 15$，比較 0–6 粒命中實測比例 vs 理論比例，附 95% 誤差區間）。
+  - 第二層：**公平開獎全流程模擬分布圖（Null Distribution）** — 離線執行 $S=500$ 次公平開獎全流程搜尋與揀選，檢驗選號策略勝出有幾大機會純屬隨機波動。
+  - 附 **1,176 組雙號最大偏差多重比較探索** 及 **逐期選號輸出／開獎評分分離審計表**。
+- **自選**：
+  - **手動自選號碼**：自由設定 `1–20` 個號碼、49 球官方波色互動鍵盤、隨機補齊剩餘、**一鍵複製分享連結**、**保存心水飛（最多 10 組）**。
+  - **即時開獎核對**：任選最新或過往期數，逐粒亮圈顯示真實命中幾多粒主號＋特別號，並以馬會官方精確組合公式自動結算單式／複式各獎級中獎注數、固定獎金與真實頭／二獎派彩（支援 `$10` 全注／`$5` 半注）。
+  - **條件選號**：支援自定每組 `6–15` 個字及單雙／大細／波色／排除近期條件隨機生成。
+- **計算**：複式注數試算（6–16 字快捷掣）、3／4／5 膽拖方案比較、貪婪 Set Cover 覆蓋縮水輪。
+- **核對**：官方 6 字單式核對（支援選擇過往期數、一鍵載入自選心水、接入馬會真實派彩數據）。
 
+---
+
+## 專案架構
+
+```text
+mark-six-backtesting/SKILL.md  # 凍結回測實驗規格與統計規範 (v1.0.0)
+react/
+  ├── scripts/run-backtest.ts  # 離線全流程公平模擬器 → 產出 public/backtest_report.json
+  └── src/
+      ├── lib/backtest.ts      # 純函式回測引擎 (generateCandidate / scorePrediction 分離)
+      ├── lib/analyzer.ts      # 統計與單式／複式精確獎級核對引擎 (checkTicketAgainstDraw)
+      └── components/          # React 19 + TypeScript 介面元件（分頁懶載入）
+scripts/update_data.py         # 每小時自動同步 HKJC GraphQL API + lottery.hk
+history_full.json              # 全部開獎紀錄 (3,457+ 期)
+payouts.json                   # 每期頭獎／二獎／三獎派彩與總投注額
+jdb.json                       # 歷年金多寶紀錄
 ```
-react/src/            # React + TypeScript + Vite 源碼
-  ├── lib/analyzer.ts # 分析引擎 (static mode, 前端直接計算)
-  └── components/     # UI 元件
-scripts/update_data.py# 數據抓取 (GitHub Actions 執行)
-scripts/backfill_payouts.py # 派彩 backfill (禮貌增量, 可選)
-history_full.json     # 全部開獎數據 (3457+ 期)
-jdb.json              # 歷年金多寶開獎記錄 (154+ 期)
-payouts.json          # 每期派彩數據 (頭獎/二獎每注 + 總投注額)
-assets/ index.html sw.js ...  # CI build 產物 (自動生成, 唔好手改)
-```
 
-- **前端**: GitHub Actions (`build-frontend.yml`) 收到 `react/**` push 後自動跑 `lint` + `typecheck` + `vitest` + `build` → 產物複製到 repo root → GitHub Pages 上線,全程 `GITHUB_TOKEN`,唔使 PAT。
-- **數據**: GitHub Actions (`update-data.yml`) 每小時正點自動更新 — 同時合併 lottery.hk 同 HKJC 官方 GraphQL API，自動同步最新開獎、金多寶 (`jdb.json`) 同派彩 (`payouts.json`)。
-- **分析**: 全部喺瀏覽器做 (`analyzeStatic`),冇任何 API server,數據唔會離開用戶裝置。
-
-### 一鍵更新數據（Windows，零 token）
-
-雙擊 repo root 嘅 **`更新金多寶.bat`** → 由 HKJC 官方 API 拉最新開獎／金多寶／派彩，有新數據自動 `commit` + `push`，網站幾分鐘後更新。正常情況乜都唔使做（GitHub Actions 每小時自動更新一次），呢個 script 係想「即刻」見到新期數（例如開完金多寶當晚）先跑。
-
-## 本地開發
+## 本地開發與驗證
 
 ```bash
 cd react
-npm install
-npm run dev        # http://localhost:5173
-npm run lint       # oxlint
+npm ci
+npm run backtest   # 離線執行可重現回測與公平模擬
+npm run dev        # 啟動本地開發伺服器
+npm run lint       # oxlint (0 warnings / 0 errors)
 npm run typecheck  # tsc --noEmit
-npm test           # vitest run
-npm run build      # 產出 dist/
+npm test           # vitest run (含公平合成、注入偏差、防偷睇未來三類測試)
+npm run build      # 產出分拆後嘅靜態資源至 react/dist/
 ```
 
-改完 `react/**` → commit + push → CI 自動 build + deploy (約 2 分鐘)。
+## 統計與博彩風險聲明
 
-## 誠實聲明
-
-六合彩每期獨立隨機,任何統計方法都唔會增加中獎機率(每注 1/13,983,816)。呢個 app 嘅統計係幫你了解歷史形態同組合結構,唔係預測工具。博彩有風險,切勿沉迷賭博。
+香港六合彩每期攪珠獨立隨機，單注頭獎機率恆為 $1 / 13,983,816$。本站所有回測、圖表與選號工具只供統計驗證與結構參考，**絕不提高中獎機率亦不保證中獎**。博彩有風險，切勿沉迷賭博；未滿 18 歲人士不得參與博彩（平和基金熱線：1834 633）。

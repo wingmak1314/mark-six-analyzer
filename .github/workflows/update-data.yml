@@ -1,12 +1,12 @@
 name: 自動更新六合彩數據
 
-# ⚠️ GitHub Actions schedule 有延遲/skip 嘅已知 limitation (2026-08-27 26/094 + 2026-08-29 26/095 都漏咗)
-# 解決: 每個鐘跑一次 — update_data.py 係冪等 (已最新就唔 commit), 所以唔會重複 commit
-# 開獎日 21:30 攪珠 → 下一個正點 (22:00) 必補到, 就算 skip 幾次都追得返
+# 每小時正點檢查 HKJC 官方 GraphQL API 與 lottery.hk：
+# - 已係最新就零 commit 結束（冪等）
+# - 一旦有新開獎期數，自動重算離線可重現回測報告 (backtest_report.json)，保持全站數據同步
 on:
   schedule:
-    - cron: '0 * * * *'   # 每個鐘正點跑一次
-  workflow_dispatch:  # 可以手動觸發
+    - cron: '0 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -23,21 +23,34 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 抓取 lottery.hk 最新數據
+      - name: 抓取 HKJC / lottery.hk 最新數據
         timeout-minutes: 5
         run: python scripts/update_data.py
 
+      - name: Setup Node (僅喺有新開獎號碼時重算回測報告)
+        if: success()
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: 有新開獎期數時自動更新 backtest_report.json
+        run: |
+          if ! git diff --quiet history_full.json; then
+            echo "📊 偵測到新開獎期數，重新執行離線回測與公平模擬..."
+            node react/scripts/run-backtest.ts
+            cp react/public/backtest_report.json ./backtest_report.json
+          fi
+
       - name: Commit + Push (有更新先 commit)
         run: |
-          if ! git diff --quiet history_full.json payouts.json jdb.json; then
+          if ! git diff --quiet history_full.json payouts.json jdb.json backtest_report.json react/public/backtest_report.json; then
             git config user.name "marksix-bot"
             git config user.email "marksix-bot@users.noreply.github.com"
-            git add history_full.json payouts.json jdb.json
+            git add history_full.json payouts.json jdb.json backtest_report.json react/public/backtest_report.json
             git commit -m "data: auto-update $(date -u +'%Y-%m-%d %H:%M UTC')"
-            # 同 frontend bot 有機會同時 commit — push 前先 rebase, 避免 push 失敗
             git pull --rebase origin main
             git push
-            echo "✅ 數據已更新"
+            echo "✅ 數據與回測報告已同步更新"
           else
             echo "✅ 已係最新, 無需更新"
           fi

@@ -5,6 +5,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+  color-scheme: light;
   --bg: #f4f5f7;
   --bg-elev: #ffffff;
   --bg-subtle: #f8fafc;
@@ -33,6 +34,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #090d16;
   --bg-elev: #111827;
   --bg-subtle: #162032;
@@ -879,8 +881,10 @@ footer {
 .bt-hit-bg { fill: transparent; transition: fill 0.12s; }
 .bt-hit-bg.active { fill: var(--blue-tint); }
 .bt-bar-obs { fill: var(--blue); }
-.bt-bar-theory { fill: #94a3b8; opacity: 0.72; }
-[data-theme="dark"] .bt-bar-theory { fill: #64748b; }
+.bt-bar-theory { fill: #94a3b8; opacity: 0.72; stroke: #64748b; stroke-width: 1; stroke-dasharray: 2 2; }
+[data-theme="dark"] .bt-bar-theory { fill: #64748b; stroke: #94a3b8; }
+.bt-bar-theory-cap { stroke: #475569; stroke-width: 2; }
+[data-theme="dark"] .bt-bar-theory-cap { stroke: #cbd5e1; }
 .bt-bar-val { fill: var(--text); font-size: 10px; font-family: var(--mono); font-weight: 700; }
 
 .bt-hist-bar { fill: #3b82f6; opacity: 0.65; cursor: pointer; transition: opacity 0.12s; }
@@ -1128,4 +1132,23 @@ footer {
   .cp-key { min-height: 38px; font-size: 13px; }
   .cp-draw-search { width: 100%; }
   .cp-legend-inline { margin-left: 0; }
+}
+
+/* ── Web Interface Guidelines: Accessibility, Touch & Native Dark Controls ── */
+.skip-link {
+  position: absolute; top: -60px; left: 16px; z-index: 9999;
+  padding: 8px 14px; border-radius: var(--radius-sm);
+  background: var(--blue); color: #fff; font-weight: 700; font-size: 13px;
+  text-decoration: none; transition: top 0.15s ease;
+}
+.skip-link:focus-visible { top: 10px; outline: 2px solid #f59e0b; outline-offset: 2px; }
+
+button, .nav-btn, .dim-btn, .gen-btn, .cp-key, .keypad-ball, .heat-cell {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+select, select option {
+  background-color: var(--bg-elev);
+  color: var(--text);
 }

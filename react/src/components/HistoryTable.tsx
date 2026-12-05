@@ -55,30 +55,39 @@ export function HistoryTable({ draws }: { draws: Draw[] }) {
   return (
     <>
       <div className="filter-bar">
-        <select value={year} onChange={e => setYear(e.target.value)}>
+        <select value={year} aria-label="篩選年份" onChange={e => setYear(e.target.value)}>
           <option value="all">全部年份</option>
           {years.map(y => <option key={y} value={y}>{y}</option>)}
         </select>
-        <select value={month} onChange={e => setMonth(e.target.value)}>
+        <select value={month} aria-label="篩選月份" onChange={e => setMonth(e.target.value)}>
           <option value="all">全部月份</option>
           {months.map(m => <option key={m} value={m}>{Number(m)}月</option>)}
         </select>
         <input
           type="text"
-          placeholder="期號搜尋 (如: 26/128)"
+          aria-label="搜尋期號"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="期號搜尋 (如: 26/128)…"
           value={drawNo}
           onChange={e => setDrawNo(e.target.value)}
         />
         <input
           type="text"
-          placeholder="日期 (如: 05/12)"
+          aria-label="搜尋日期"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="日期 (如: 05/12)…"
           value={dateQ}
           onChange={e => setDateQ(e.target.value)}
           className="date-search"
         />
         <input
           type="text"
-          placeholder="含號碼 (如: 30 或 15,28)"
+          aria-label="搜尋包含號碼"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="含號碼 (如: 30 或 15,28)…"
           value={numQ}
           onChange={e => setNumQ(e.target.value)}
           className="date-search"

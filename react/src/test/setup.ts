@@ -24,6 +24,8 @@ function createMemoryStorage(): Storage {
   };
 }
 
+import { afterEach } from 'vitest';
+
 if (typeof globalThis.localStorage?.getItem !== 'function') {
   const mem = createMemoryStorage();
   Object.defineProperty(globalThis, 'localStorage', { value: mem, configurable: true, writable: true });
@@ -31,3 +33,11 @@ if (typeof globalThis.localStorage?.getItem !== 'function') {
     Object.defineProperty(window, 'localStorage', { value: mem, configurable: true, writable: true });
   }
 }
+
+afterEach(() => {
+  try {
+    if (typeof window !== 'undefined' && window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  } catch {}
+});

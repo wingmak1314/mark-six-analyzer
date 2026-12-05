@@ -125,7 +125,7 @@ function HitDistributionChart({
                   rx="4"
                   className="bt-bar-obs"
                 />
-                {/* Exact Hypergeometric theory bar */}
+                {/* Exact Hypergeometric theory bar (dashed stroke + top marker so non-color cue works in grayscale) */}
                 <rect
                   x={cx + 2}
                   y={padT + plotH - thH}
@@ -133,6 +133,13 @@ function HitDistributionChart({
                   height={Math.max(1.5, thH)}
                   rx="4"
                   className="bt-bar-theory"
+                />
+                <line
+                  x1={cx + 2}
+                  y1={padT + plotH - thH}
+                  x2={cx + 2 + barW}
+                  y2={padT + plotH - thH}
+                  className="bt-bar-theory-cap"
                 />
                 {obsProps[h] >= 0.015 && (
                   <text x={cx - barW / 2 - 2} y={padT + plotH - obsH - 5} textAnchor="middle" className="bt-bar-val">
@@ -521,7 +528,7 @@ export function BacktestLab() {
             <span className="bt-kpi-label">鎖定測試期平均命中</span>
             <b className="bt-kpi-val">{activeReport.winner.test.meanMainHits.toFixed(3)} 粒</b>
             <small>
-              較公平基準 {fmtSigned(activeReport.winner.test.diffVsTheory, 3)}（共 {fmtSigned(activeReport.winner.test.totalExtraHits, 1)} 粒）
+              較基準 {fmtSigned(activeReport.winner.test.diffVsTheory, 3)}（±{(1.96 * activeReport.theory.std / Math.sqrt(Math.max(1, activeReport.winner.test.draws))).toFixed(3)} 95% 誤差）
             </small>
           </div>
           <div className="bt-kpi">

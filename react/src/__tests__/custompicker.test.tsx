@@ -151,6 +151,19 @@ describe('CustomPicker（手動自選號碼 + 即時開獎核對 + 保存心水�
     fireEvent.click(screen.getByText('清空'));
     expect(screen.getByText('已揀 0 / 9 個')).toBeTruthy();
   });
+
+  it('支援 URL ?nums=... 分享連結自動載入號碼，並顯示馬會官方頭／二獎真實派彩金額', () => {
+    const latest = history[0];
+    window.history.replaceState(null, '', `/?tab=pick&nums=${latest.main.join(',')}`);
+    const payouts = [
+      { draw: latest.draw, date: latest.date, first: 99_453_020, second: 1_063_250, turnover: 212_335_010, total_fund: 169_583_973 },
+    ];
+    render(<CustomPicker history={history} payouts={payouts} />);
+    expect(screen.getByText('已揀 6 / 6 個')).toBeTruthy();
+    const body = document.body.textContent || '';
+    expect(body).toContain('真實中咗 6 個主號');
+    expect(body).toContain('$99,453,020（官方派彩）');
+  });
 });
 
 describe('SmartGenerator（條件選號自定每組號碼數）', () => {

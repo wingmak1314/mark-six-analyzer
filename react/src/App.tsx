@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
@@ -6,26 +6,29 @@ import {
   Sun, Moon, Flame, Star, Clock, Snowflake, Users, Link2, Layers, Hash,
   Palette, Coins, Trophy, Shuffle, Grid3X3, ArrowRight, ShieldCheck, AlertTriangle,
 } from 'lucide-react';
-import { useDashboard, useHistory, useBacktestReport } from './hooks/useMarksix';
+import { useDashboard, useHistory, useBacktestReport, usePayouts } from './hooks/useMarksix';
 import type { Draw } from './lib/analyzer';
 import type { BacktestReport } from './lib/backtest';
 import { WaveBall } from './components/WaveBall';
 import { Ball } from './components/Ball';
 import { Card } from './components/Card';
 import { Hero } from './components/Hero';
-import { HistoryTable } from './components/HistoryTable';
 import { Heatmap } from './components/Heatmap';
 import { SmartGenerator } from './components/SmartGenerator';
 import { TicketChecker } from './components/TicketChecker';
 import { Countdown } from './components/Countdown';
-import { PayoutTrend } from './components/PayoutTrend';
-import { TrendChart } from './components/TrendChart';
 import { BetCalc } from './components/BetCalc';
-import { ColorAnalysis } from './components/ColorAnalysis';
-import { JdbHistory } from './components/JdbHistory';
-import { BacktestLab } from './components/BacktestLab';
 import { CustomPicker } from './components/CustomPicker';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import './App.css';
+
+// Lazy-load heavy secondary tab views to shrink initial homepage JS bundle (vercel-react-best-practices: bundle-dynamic-imports)
+const HistoryTable = lazy(() => import('./components/HistoryTable').then(m => ({ default: m.HistoryTable })));
+const ColorAnalysis = lazy(() => import('./components/ColorAnalysis').then(m => ({ default: m.ColorAnalysis })));
+const TrendChart = lazy(() => import('./components/TrendChart').then(m => ({ default: m.TrendChart })));
+const PayoutTrend = lazy(() => import('./components/PayoutTrend').then(m => ({ default: m.PayoutTrend })));
+const JdbHistory = lazy(() => import('./components/JdbHistory').then(m => ({ default: m.JdbHistory })));
+const BacktestLab = lazy(() => import('./components/BacktestLab').then(m => ({ default: m.BacktestLab })));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1 } },
@@ -34,6 +37,28 @@ const queryClient = new QueryClient({
 type Tab = 'dashboard' | 'history' | 'stats' | 'backtest' | 'pick' | 'calc' | 'checker';
 type StatsSub = 'freq' | 'color' | 'payout' | 'jdb';
 type PickSub = 'manual' | 'gen';
+
+const VALID_TABS = new Set<Tab>(['dashboard', 'history', 'stats', 'backtest', 'pick', 'calc', 'checker']);
+
+function readInitialTab(): Tab {
+  try {
+    if (typeof window === 'undefined') return 'dashboard';
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('nums')) return 'pick';
+    const t = params.get('tab') as Tab | null;
+    if (t && VALID_TABS.has(t)) return t;
+  } catch {}
+  return 'dashboard';
+}
+
+function TabFallback() {
+  return (
+    <div className="loading" style={{ minHeight: 180 }}>
+      <div className="spinner" />
+      <div>載入分頁模組…</div>
+    </div>
+  );
+}
 
 // ── 頻率與冷熱統計 ──
 function StatsTable({ title, icon, headers, rows, renderRow }: {
@@ -128,7 +153,7 @@ function TongjiView({ data }: { data: NonNullable<ReturnType<typeof useDashboard
   );
 }
 
-// ── 2026 Bento 首頁總覽（開獎焦點 + 可重現回測結論速覽 + 最近 5 期 + 49 號互動熱力圖）──
+// ── 2026 Bento 首頁總覽 ──
 function DashboardView({ data, history, report, onGoBacktest, onGoPick, onGoHistory }: {
   data: ReturnType<typeof useDashboard>['data'];
   history: Draw[];
@@ -178,10 +203,10 @@ function DashboardView({ data, history, report, onGoBacktest, onGoPick, onGoHist
               </div>
             )}
             <div className="dash-cta-row">
-              <button className="gen-btn" onClick={onGoBacktest}>
+              <button type="button" className="gen-btn" onClick={onGoBacktest}>
                 <FlaskConical size={15} aria-hidden="true" /> 進入回測研究室
               </button>
-              <button className="dim-btn dash-pick-btn" onClick={onGoPick}>
+              <button type="button" className="dim-btn dash-pick-btn" onClick={onGoPick}>
                 <Hand size={15} aria-hidden="true" /> 手動自選號碼
               </button>
             </div>
@@ -191,7 +216,7 @@ function DashboardView({ data, history, report, onGoBacktest, onGoPick, onGoHist
             title="最近 5 期開獎"
             icon={<CalendarDays size={16} />}
             action={
-              <button className="inline-link-btn" onClick={onGoHistory}>
+              <button type="button" className="inline-link-btn" onClick={onGoHistory}>
                 全部 {data.total_draws} 期 <ArrowRight size={14} aria-hidden="true" />
               </button>
             }
@@ -221,7 +246,7 @@ function DashboardView({ data, history, report, onGoBacktest, onGoPick, onGoHist
 }
 
 function MainApp() {
-  const [tab, setTab] = useState<Tab>('dashboard');
+  const [tab, setTab] = useState<Tab>(() => readInitialTab());
   const [statsSub, setStatsSub] = useState<StatsSub>('freq');
   const [pickSub, setPickSub] = useState<PickSub>('manual');
   const [dark, setDark] = useState<boolean>(() => {
@@ -234,6 +259,27 @@ function MainApp() {
   const dashboard = useDashboard();
   const history = useHistory();
   const backtestReport = useBacktestReport();
+  const payouts = usePayouts();
+
+  const selectTab = (next: Tab) => {
+    setTab(next);
+    try {
+      const url = new URL(window.location.href);
+      if (next === 'dashboard') {
+        url.searchParams.delete('tab');
+      } else {
+        url.searchParams.set('tab', next);
+      }
+      if (next !== 'pick') url.searchParams.delete('nums');
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch {}
+  };
+
+  useEffect(() => {
+    const onPop = () => setTab(readInitialTab());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -266,9 +312,10 @@ function MainApp() {
 
   return (
     <div className="app">
+      <a href="#main-content" className="skip-link">跳至主內容</a>
       <header className="topbar">
         <div className="topbar-inner">
-          <button type="button" className="logo" onClick={() => setTab('dashboard')}>
+          <button type="button" className="logo" onClick={() => selectTab('dashboard')}>
             <span className="logo-mark" aria-hidden="true">6</span>
             <span className="logo-text">六合彩回測研究室</span>
           </button>
@@ -279,7 +326,8 @@ function MainApp() {
                 key={item.id}
                 type="button"
                 className={tab === item.id ? 'nav-btn active' : 'nav-btn'}
-                onClick={() => setTab(item.id)}
+                aria-current={tab === item.id ? 'page' : undefined}
+                onClick={() => selectTab(item.id)}
               >
                 {item.icon}
                 <span>{item.label}</span>
@@ -301,75 +349,89 @@ function MainApp() {
 
       <Countdown />
 
-      <main className="main-content">
+      <main id="main-content" className="main-content">
         {tab === 'dashboard' && (
           <DashboardView
             data={data}
             history={history.data || []}
             report={backtestReport.data}
-            onGoBacktest={() => setTab('backtest')}
-            onGoPick={() => { setPickSub('manual'); setTab('pick'); }}
-            onGoHistory={() => setTab('history')}
+            onGoBacktest={() => selectTab('backtest')}
+            onGoPick={() => { setPickSub('manual'); selectTab('pick'); }}
+            onGoHistory={() => selectTab('history')}
           />
         )}
 
         {tab === 'history' && (
           <div className="page-shell">
-            <Card title="歷史開獎記錄" icon={<CalendarDays size={16} />}>
-              <HistoryTable draws={history.data || []} />
-            </Card>
+            <Suspense fallback={<TabFallback />}>
+              <Card title="歷史開獎記錄" icon={<CalendarDays size={16} />}>
+                <HistoryTable draws={history.data || []} />
+              </Card>
+            </Suspense>
           </div>
         )}
 
         {tab === 'stats' && (
           <div className="page-shell">
             <div className="subnav-wrap">
-              <div className="dim-tabs" role="tablist">
-                <button className={statsSub === 'freq' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('freq')}>
+              <div className="dim-tabs" role="tablist" aria-label="統計子分頁">
+                <button type="button" className={statsSub === 'freq' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('freq')}>
                   <Flame size={14} aria-hidden="true" /> 頻率冷熱
                 </button>
-                <button className={statsSub === 'color' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('color')}>
+                <button type="button" className={statsSub === 'color' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('color')}>
                   <Palette size={14} aria-hidden="true" /> 波色走勢
                 </button>
-                <button className={statsSub === 'payout' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('payout')}>
+                <button type="button" className={statsSub === 'payout' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('payout')}>
                   <Coins size={14} aria-hidden="true" /> 派彩與 EV
                 </button>
-                <button className={statsSub === 'jdb' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('jdb')}>
+                <button type="button" className={statsSub === 'jdb' ? 'dim-btn active' : 'dim-btn'} onClick={() => setStatsSub('jdb')}>
                   <Trophy size={14} aria-hidden="true" /> 金多寶
                 </button>
               </div>
             </div>
             {statsSub === 'freq' && <TongjiView data={data} />}
             {statsSub === 'color' && (
-              <div className="section-stack">
-                <ColorAnalysis history={history.data || []} />
-                <TrendChart history={history.data || []} />
-              </div>
+              <Suspense fallback={<TabFallback />}>
+                <div className="section-stack">
+                  <ColorAnalysis history={history.data || []} />
+                  <TrendChart history={history.data || []} />
+                </div>
+              </Suspense>
             )}
-            {statsSub === 'payout' && <PayoutTrend />}
-            {statsSub === 'jdb' && <JdbHistory />}
+            {statsSub === 'payout' && (
+              <Suspense fallback={<TabFallback />}>
+                <PayoutTrend />
+              </Suspense>
+            )}
+            {statsSub === 'jdb' && (
+              <Suspense fallback={<TabFallback />}>
+                <JdbHistory />
+              </Suspense>
+            )}
           </div>
         )}
 
         {tab === 'backtest' && (
           <div className="page-shell">
-            <BacktestLab />
+            <Suspense fallback={<TabFallback />}>
+              <BacktestLab />
+            </Suspense>
           </div>
         )}
 
         {tab === 'pick' && (
           <div className="page-shell">
             <div className="subnav-wrap">
-              <div className="dim-tabs" role="tablist">
-                <button className={pickSub === 'manual' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('manual')}>
+              <div className="dim-tabs" role="tablist" aria-label="選號子分頁">
+                <button type="button" className={pickSub === 'manual' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('manual')}>
                   <Hand size={14} aria-hidden="true" /> 手動自選
                 </button>
-                <button className={pickSub === 'gen' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('gen')}>
+                <button type="button" className={pickSub === 'gen' ? 'dim-btn active' : 'dim-btn'} onClick={() => setPickSub('gen')}>
                   <Shuffle size={14} aria-hidden="true" /> 條件選號
                 </button>
               </div>
             </div>
-            {pickSub === 'manual' && <CustomPicker history={history.data || []} />}
+            {pickSub === 'manual' && <CustomPicker history={history.data || []} payouts={payouts.data || []} />}
             {pickSub === 'gen' && (
               <SmartGenerator lastNumbers={data.last_numbers} history={history.data || []} />
             )}
@@ -404,8 +466,10 @@ export default function App() {
     }
   }, []);
   return (
-    <QueryClientProvider client={queryClient}>
-      <MainApp />
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <MainApp />
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }

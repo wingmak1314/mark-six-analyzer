@@ -186,11 +186,11 @@ export function ColorAnalysis({ history }: Props) {
 
       <Card title={`📋 全部逐期波色分析（${filtered.length.toLocaleString()} 期）`} icon="📋">
         <div className="color-filters">
-          <select value={year} onChange={e => setYear(e.target.value)}>
+          <select value={year} aria-label="波色統計年份篩選" onChange={e => setYear(e.target.value)}>
             <option value="all">全部年份</option>
             {years.map(y => <option key={y} value={y}>{y} 年</option>)}
           </select>
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="搜尋期號 / 日期（例如 083）" />
+          <input value={query} aria-label="搜尋期號或日期" autoComplete="off" spellCheck={false} onChange={e => setQuery(e.target.value)} placeholder="搜尋期號 / 日期（例如 083）…" />
           <span className="filter-count">顯示 {visible.length.toLocaleString()} / {filtered.length.toLocaleString()} 期{year === 'all' && !query && filtered.length > 100 && !showAll ? '（最近 100 期）' : ''}</span>
         </div>
         <div className="color-table color-draw-table">

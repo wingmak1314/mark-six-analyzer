@@ -175,7 +175,7 @@ export function TicketChecker({ latestDraw, draws }: Props) {
         ))}
       </div>
 
-      {result && <div className="check-result">{result}</div>}
+      {result && <div className="check-result" role="status" aria-live="polite">{result}</div>}
       <div className="check-prizes">
         <table>
           <thead><tr><th>中獎條件</th><th>$10 一注獎金</th><th>單注機率</th></tr></thead>
